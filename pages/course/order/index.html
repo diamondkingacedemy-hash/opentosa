@@ -23,6 +23,7 @@
   .card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); padding: var(--s5); box-shadow: var(--shadow); }
   .order h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1; margin: 0 0 var(--s3); }
   .sum-line { display: flex; justify-content: space-between; gap: var(--s3); font-weight: 700; padding: var(--s3) 0; border-top: 1px solid var(--rule); }
+  .sum-line[hidden] { display: none; }
   .sum-line.total { font: 800 1.35rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; border-top: 2px solid var(--ink); }
   .gets { margin: var(--s3) 0 var(--s4); padding-left: 1.2em; }
   .gets li { margin: 0 0 var(--s2); }
@@ -53,8 +54,7 @@
 <main class="wrap">
   <ol class="steps" aria-label="Checkout steps">
     <li class="on" aria-current="step"><span>1</span>Order</li>
-    <li><span>2</span>Add-on</li>
-    <li><span>3</span>Access</li>
+    <li><span>2</span>Access</li>
   </ol>
 
   <div class="order">
@@ -80,8 +80,9 @@
           <input type="checkbox" id="bump">
           <span>Yes, add the Remote Interview Pack for R149</span>
         </label>
-        <p>40 remote-interview questions with what the interviewer is really checking and how to answer, scripts for booking interview times from SAST, and a load-shedding-proof video setup checklist. Same 14-day refund.</p>
+        <p>40 remote-interview questions with what the interviewer is really checking and how to answer, scripts for booking interview times from SAST, and a load-shedding-ready video setup checklist. Same 14-day refund.</p>
       </div>
+      <p id="failed" class="loading" hidden role="alert"><strong>Your payment did not go through.</strong> No money was taken. You can try again below.</p>
       <div id="checkout"><p class="loading">Loading secure checkout…</p></div>
       <ul class="assure">
         <li>Pay by card, Apple Pay or Google Pay. Payments are processed by Whop.</li>
@@ -110,7 +111,10 @@
 <script type="module">
   const COURSE = "plan_WqlYOjNpm3OBG";
   const BUMP = "plan_iJvmzvbK6ovr4";
-  const NEXT = new URL("../offer/", location.href).href;
+  const NEXT = new URL("../../course-apply/", location.href).href;
+  const RET = new URL("./", location.href).href;
+  const st = new URLSearchParams(location.search).get("status");
+  if (st === "succeeded") location.replace(NEXT);
   const box = document.getElementById("bump");
   const mountEl = document.getElementById("checkout");
   let handle = null;
@@ -123,18 +127,20 @@
     mountEl.innerHTML = "";
     const items = withBump ? [{ plan: COURSE }, { plan: BUMP }] : [{ plan: COURSE }];
     const next = NEXT + "?bump=" + (withBump ? "1" : "0");
+    const ret = RET + "?bump=" + (withBump ? "1" : "0");
     try {
       handle = window.WhopElements().checkout.create({
         items,
         metadata: { funnel: "order_v1", bump: withBump ? "yes" : "no" },
-        returnUrl: next,
-        onComplete: (c) => { if (c && c.result === "payment") location.href = next + "&payment=" + encodeURIComponent(c.paymentId || "") + "&status=succeeded"; },
+        returnUrl: ret,
+        onComplete: (c) => { if (c && c.result === "payment") location.href = next; },
       });
       handle.create("checkout").mount("#checkout");
     } catch (e) {
       mountEl.innerHTML = '<p class="loading">Checkout could not load here. Use the Whop checkout page link below.</p>';
     }
   }
+  if (st === "failed" || st === "canceled") document.getElementById("failed").hidden = false;
   box.addEventListener("change", render);
   if (window.WhopElements) render(); else window.addEventListener("load", render);
 </script>

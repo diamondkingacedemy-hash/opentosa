@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your order is confirmed: one add-on before you start</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=../../course-apply/">
+<script>location.replace("../../course-apply/" + location.search);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../../assets/route.css">
 <link rel="icon" href="../../assets/brand/remote-ready/favicon.svg" type="image/svg+xml">
@@ -25,9 +27,9 @@
   .offer h1 { font-size: clamp(2rem, 6.4vw, 3rem); line-height: 1; margin: 0 0 var(--s4); max-width: 18ch; }
   .sheet { border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; margin: var(--s4) 0; font-size: .88rem; }
   .sheet table { width: 100%; border-collapse: collapse; }
-  .sheet th { background: var(--ink); color: #fff; text-align: left; padding: 8px 10px; font-weight: 700; }
-  .sheet td { padding: 8px 10px; border-top: 1px solid var(--rule); }
-  .sheet caption { caption-side: bottom; text-align: left; padding: 8px 10px; color: var(--ink-2); font-size: .82rem; background: var(--mist); }
+  .sheet th { background: var(--ink); color: #fff; text-align: left; padding: 10px 12px; font-weight: 700; }
+  .sheet td { padding: 10px 12px; border-top: 1px solid var(--rule); }
+  .sheet caption { caption-side: bottom; text-align: left; padding: 10px 12px; color: var(--ink-2); font-size: .82rem; background: var(--mist); }
   .benefits { margin: var(--s4) 0; padding-left: 1.2em; }
   .benefits li { margin: 0 0 var(--s3); }
   .price { display: flex; align-items: baseline; gap: var(--s3); margin: 0 0 var(--s4); }
@@ -86,7 +88,7 @@
         <ul class="benefits">
           <li><strong>The company list as a spreadsheet:</strong> careers page link, hiring platform, how many roles are open to South Africans today and the location lines each company uses. Sort it, filter it, work through it.</li>
           <li><strong>20 outreach templates:</strong> LinkedIn notes under 300 characters, referral asks, follow-ups and a short note to a hiring manager.</li>
-          <li><strong>A 30-minute weekly routine</strong> for working the list so applications go out every week.</li>
+          <li><strong>A step-by-step weekly routine</strong> for working the list, so careful applications go out every week.</li>
         </ul>
       </section>
 
@@ -132,6 +134,7 @@
           returnUrl: DONE,
           onComplete: (c) => { if (c && c.result === "payment") location.href = DONE; },
         });
+        document.getElementById("checkout").innerHTML = "";
         h.create("checkout").mount("#checkout");
       } catch (e) {
         document.getElementById("checkout").innerHTML = '<p class="loading">Checkout could not load. <a href="https://whop.com/checkout/' + UPSELL + '">Add it on the Whop checkout page</a>.</p>';
