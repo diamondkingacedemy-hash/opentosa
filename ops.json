@@ -1,11 +1,41 @@
 {
   "businesses": [
-    { "name": "Job board (OpenToSA)", "stage": "Live", "money": "Featured posts R900–5,400, ads", "next": "Post weekly roundups (distribution kit ready); custom domain later" },
-    { "name": "Remote-Ready Score (free tool)", "stage": "Live", "money": "Lead magnet for the course", "next": "Connect email sign-up (needs your email-tool account)" },
-    { "name": "Course: Remote-Ready SA", "stage": "Built, not live", "money": "R699 + R4,500–7,500 cohort", "next": "Paystack account (you), then sales page goes live" },
-    { "name": "Hiring-signal feed (recruiters)", "stage": "Building", "money": "R5,000/mo per agency", "next": "Approve permission emails to agencies" },
-    { "name": "Rank & rent lead sites", "stage": "Validating", "money": "Monthly rent per trade + city", "next": "NotebookLM check running (replaces Etsy POD)" },
-    { "name": "Etsy print-on-demand", "stage": "Dropped", "money": "-", "next": "Failed the notebook check: Etsy reserves + upfront Printify costs exceed the R2,000 budget" }
+    {
+      "name": "Job board (OpenToSA)",
+      "stage": "Live",
+      "money": "Featured posts R900–5,400, ads",
+      "next": "Post weekly roundups (distribution kit ready); custom domain later"
+    },
+    {
+      "name": "Remote-Ready Score (free tool)",
+      "stage": "Live",
+      "money": "Lead magnet for the course",
+      "next": "Connect email sign-up (needs your email-tool account)"
+    },
+    {
+      "name": "Course: Remote-Ready SA",
+      "stage": "Built, not live",
+      "money": "R699 + R4,500–7,500 cohort",
+      "next": "Paystack account (you), then sales page goes live"
+    },
+    {
+      "name": "Hiring-signal feed (recruiters)",
+      "stage": "Building",
+      "money": "R5,000/mo per agency",
+      "next": "Approve permission emails to agencies"
+    },
+    {
+      "name": "Rank & rent lead sites",
+      "stage": "Building",
+      "money": "Monthly rent per trade + city",
+      "next": "Site #1 being built (passed 50-source check: $2k–$192k/mo cited)"
+    },
+    {
+      "name": "Etsy print-on-demand",
+      "stage": "Dropped",
+      "money": "-",
+      "next": "Failed the notebook check: Etsy reserves + upfront Printify costs exceed the R2,000 budget"
+    }
   ],
   "needsYou": [
     "Plug the laptop into a UPS. Battery is dead, so every power cut stops the laptop (the website keeps running on GitHub)",
