@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Remote-Ready SA</title>
+<meta name="description" content="Checkout for Remote-Ready SA, R699 once.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/route.css">
+<link rel="icon" href="../../assets/brand/remote-ready/favicon.svg" type="image/svg+xml">
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
+<style>
+  body { background: var(--mist); }
+  .steps { display: flex; gap: var(--s2); list-style: none; margin: 0; padding: var(--s4) 0; font: 800 .82rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .steps li { display: flex; align-items: center; gap: var(--s2); }
+  .steps li + li::before { content: ""; width: 18px; height: 2px; background: var(--rule); }
+  .steps .on { color: var(--ink); }
+  .steps .on span { background: var(--ochre); color: var(--ink); }
+  .steps span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); color: var(--ink); border: 2px solid var(--ink-2); }
+  .order { display: grid; gap: var(--s6); padding: var(--s3) 0 var(--s8); }
+  @media (min-width: 960px) { .order { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; } }
+  .card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); padding: var(--s5); box-shadow: var(--shadow); }
+  .order h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1; margin: 0 0 var(--s3); }
+  .sum-line { display: flex; justify-content: space-between; gap: var(--s3); font-weight: 700; padding: var(--s3) 0; border-top: 1px solid var(--rule); }
+  .sum-line.total { font: 800 1.35rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; border-top: 2px solid var(--ink); }
+  .gets { margin: var(--s3) 0 var(--s4); padding-left: 1.2em; }
+  .gets li { margin: 0 0 var(--s2); }
+  .bump { position: relative; border: 3px dashed var(--ochre); background: #fff8ec; border-radius: var(--r); padding: var(--s4); margin: 0 0 var(--s5); }
+  .bump label { display: flex; gap: var(--s3); align-items: flex-start; cursor: pointer; font-weight: 800; font-size: 1.05rem; line-height: 1.35; }
+  .bump input { width: 26px; height: 26px; flex: none; margin: 1px 0 0; accent-color: var(--sky); cursor: pointer; }
+  .bump .arrow { display: inline-block; background: var(--ochre); color: var(--ink); font: 800 .75rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; margin-bottom: var(--s3); }
+  .bump p { margin: var(--s3) 0 0; font-size: .95rem; }
+  #checkout { min-height: 420px; }
+  .loading { color: var(--ink-2); font-size: .95rem; }
+  .assure { display: grid; gap: var(--s2); margin: var(--s4) 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--ink-2); }
+  .assure li { display: flex; gap: var(--s2); }
+  .assure li::before { content: "✓"; color: var(--sky); font-weight: 800; }
+  .fallback { font-size: .9rem; margin-top: var(--s3); }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8902f"/><circle cx="15" cy="15" r="7" fill="#14213d"/><rect x="2" y="13.5" width="26" height="3" fill="#14213d"/></svg>
+      Remote-Ready SA
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <ol class="steps" aria-label="Checkout steps">
+    <li class="on" aria-current="step"><span>1</span>Order</li>
+    <li><span>2</span>Add-on</li>
+    <li><span>3</span>Access</li>
+  </ol>
+
+  <div class="order">
+    <section class="card" aria-labelledby="sum-title">
+      <h1 id="sum-title">Your order</h1>
+      <p>Remote-Ready SA: the route from your first search to your first foreign payday.</p>
+      <ul class="gets">
+        <li>13 modules, 86-page PDF, read online or offline</li>
+        <li>5 editable CV files and the CV template pack</li>
+        <li>Message templates, application tracker, invoice template and rand calculator</li>
+        <li>14-day money-back guarantee, no reasons needed</li>
+      </ul>
+      <div class="sum-line"><span>Remote-Ready SA</span><span>R699</span></div>
+      <div class="sum-line" id="bump-line" hidden><span>Remote Interview Pack</span><span>R149</span></div>
+      <div class="sum-line total"><span>Total</span><span id="total">R699</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="pay-title">
+      <h2 id="pay-title" class="sr-only">Payment</h2>
+      <div class="bump">
+        <span class="arrow">One-time add-on</span>
+        <label for="bump">
+          <input type="checkbox" id="bump">
+          <span>Yes, add the Remote Interview Pack for R149</span>
+        </label>
+        <p>40 remote-interview questions with what the interviewer is really checking and how to answer, scripts for booking interview times from SAST, and a load-shedding-proof video setup checklist. Same 14-day refund.</p>
+      </div>
+      <div id="checkout"><p class="loading">Loading secure checkout…</p></div>
+      <ul class="assure">
+        <li>Pay by card, Apple Pay or Google Pay. Payments are processed by Whop.</li>
+        <li>You pay once. No subscription.</li>
+        <li>Your access link arrives by email straight after payment.</li>
+      </ul>
+      <p class="fallback">Checkout not loading? <a href="https://whop.com/checkout/ch_t9pL6mzJpQizlDp/">Use the Whop checkout page instead</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><strong>Remote-Ready SA</strong>, by <a href="../../">OpenToSA</a>.</p>
+      <p>Shu S. Ambe t/a OpenToSA · Pinnacle Building, 8 Burg Street, Cape Town, 8001</p>
+    </div>
+    <nav aria-label="Legal">
+      <a href="../../legal/terms/">Terms</a>
+      <a href="../../legal/refunds/">Refunds</a>
+      <a href="../../legal/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module">
+  const COURSE = "plan_WqlYOjNpm3OBG";
+  const BUMP = "plan_iJvmzvbK6ovr4";
+  const NEXT = new URL("../offer/", location.href).href;
+  const box = document.getElementById("bump");
+  const mountEl = document.getElementById("checkout");
+  let handle = null;
+
+  function render() {
+    const withBump = box.checked;
+    document.getElementById("bump-line").hidden = !withBump;
+    document.getElementById("total").textContent = withBump ? "R848" : "R699";
+    if (handle) { try { handle.destroy(); } catch (e) {} }
+    mountEl.innerHTML = "";
+    const items = withBump ? [{ plan: COURSE }, { plan: BUMP }] : [{ plan: COURSE }];
+    const next = NEXT + "?bump=" + (withBump ? "1" : "0");
+    try {
+      handle = window.WhopElements().checkout.create({
+        items,
+        metadata: { funnel: "order_v1", bump: withBump ? "yes" : "no" },
+        returnUrl: next,
+        onComplete: (c) => { if (c && c.result === "payment") location.href = next + "&payment=" + encodeURIComponent(c.paymentId || "") + "&status=succeeded"; },
+      });
+      handle.create("checkout").mount("#checkout");
+    } catch (e) {
+      mountEl.innerHTML = '<p class="loading">Checkout could not load here. Use the Whop checkout page link below.</p>';
+    }
+  }
+  box.addEventListener("change", render);
+  if (window.WhopElements) render(); else window.addEventListener("load", render);
+</script>
+</body>
+</html>

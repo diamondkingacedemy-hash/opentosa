@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your order is confirmed: one add-on before you start</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/route.css">
+<link rel="icon" href="../../assets/brand/remote-ready/favicon.svg" type="image/svg+xml">
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
+<style>
+  body { background: var(--mist); }
+  .steps { display: flex; gap: var(--s2); list-style: none; margin: 0; padding: var(--s4) 0; font: 800 .82rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .steps li { display: flex; align-items: center; gap: var(--s2); }
+  .steps li + li::before { content: ""; width: 18px; height: 2px; background: var(--rule); }
+  .steps .on { color: var(--ink); }
+  .steps span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); color: var(--ink); border: 2px solid var(--ink-2); }
+  .steps .on span, .steps .done span { background: var(--ochre); border-color: var(--ochre); }
+  .confirm { display: flex; gap: var(--s3); align-items: center; background: #e7f3ea; border: 1px solid #9cc9a6; color: #1d4d2a; border-radius: var(--r); padding: var(--s3) var(--s4); font-weight: 700; margin: 0 0 var(--s5); }
+  .offer { display: grid; gap: var(--s6); padding: 0 0 var(--s8); }
+  @media (min-width: 960px) { .offer { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; } }
+  .card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); padding: var(--s5); box-shadow: var(--shadow); }
+  .kicker { font: 800 .9rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--sky); margin: 0 0 var(--s3); }
+  .offer h1 { font-size: clamp(2rem, 6.4vw, 3rem); line-height: 1; margin: 0 0 var(--s4); max-width: 18ch; }
+  .sheet { border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; margin: var(--s4) 0; font-size: .88rem; }
+  .sheet table { width: 100%; border-collapse: collapse; }
+  .sheet th { background: var(--ink); color: #fff; text-align: left; padding: 8px 10px; font-weight: 700; }
+  .sheet td { padding: 8px 10px; border-top: 1px solid var(--rule); }
+  .sheet caption { caption-side: bottom; text-align: left; padding: 8px 10px; color: var(--ink-2); font-size: .82rem; background: var(--mist); }
+  .benefits { margin: var(--s4) 0; padding-left: 1.2em; }
+  .benefits li { margin: 0 0 var(--s3); }
+  .price { display: flex; align-items: baseline; gap: var(--s3); margin: 0 0 var(--s4); }
+  .price .num { font: 800 3rem/1 var(--display); }
+  .price .note { color: var(--ink-2); font-size: .95rem; }
+  #checkout { min-height: 380px; }
+  .loading { color: var(--ink-2); font-size: .95rem; }
+  .no { display: block; text-align: center; margin: var(--s5) 0 0; color: var(--ink-2); font-size: 1rem; padding: 12px; }
+  .small { font-size: .9rem; color: var(--ink-2); margin: var(--s3) 0 0; }
+  .fail { display: none; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8902f"/><circle cx="15" cy="15" r="7" fill="#14213d"/><rect x="2" y="13.5" width="26" height="3" fill="#14213d"/></svg>
+      Remote-Ready SA
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <ol class="steps" aria-label="Checkout steps">
+    <li class="done"><span>1</span>Order</li>
+    <li class="on" aria-current="step"><span>2</span>Add-on</li>
+    <li><span>3</span>Access</li>
+  </ol>
+
+  <section class="card fail" id="fail">
+    <h1>Your payment did not go through</h1>
+    <p>No money was taken. You can try again, with the same card or another one.</p>
+    <a class="btn dark" href="../order/">Back to checkout</a>
+  </section>
+
+  <div id="ok">
+    <p class="confirm" role="status"><span aria-hidden="true">✓</span> Payment received. Your course access link is on its way to your email.</p>
+
+    <div class="offer">
+      <section class="card" aria-labelledby="offer-title">
+        <p class="kicker">One add-on, only on this page</p>
+        <h1 id="offer-title">Skip the hunt for companies that hire South Africans</h1>
+        <p>The course shows you how to find SA-friendly employers. This is the list already built: every company OpenToSA tracks, with its careers page, and the scripts to reach the people hiring there.</p>
+        <div class="sheet" aria-hidden="true">
+          <table>
+            <thead><tr><th>Company</th><th>Open to SA</th><th>Location line</th></tr></thead>
+            <tbody>
+              <tr><td>Company A</td><td>12 roles</td><td>Remote, EMEA</td></tr>
+              <tr><td>Company B</td><td>7 roles</td><td>South Africa</td></tr>
+              <tr><td>Company C</td><td>4 roles</td><td>Worldwide</td></tr>
+            </tbody>
+            <caption>Layout preview. The real sheet lists every tracked company by name.</caption>
+          </table>
+        </div>
+        <ul class="benefits">
+          <li><strong>The company list as a spreadsheet:</strong> careers page link, hiring platform, how many roles are open to South Africans today and the location lines each company uses. Sort it, filter it, work through it.</li>
+          <li><strong>20 outreach templates:</strong> LinkedIn notes under 300 characters, referral asks, follow-ups and a short note to a hiring manager.</li>
+          <li><strong>A 30-minute weekly routine</strong> for working the list so applications go out every week.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="buy-title">
+        <h2 id="buy-title" class="sr-only">Add the Target Company List</h2>
+        <div class="price"><span class="num">R399</span><span class="note">once, added to your purchase</span></div>
+        <div id="checkout"><p class="loading">Loading secure checkout…</p></div>
+        <p class="small">Covered by the same 14-day money-back guarantee as the course.</p>
+        <a class="no" id="no" href="../../course-apply/">No thanks, take me to my course</a>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><strong>Remote-Ready SA</strong>, by <a href="../../">OpenToSA</a>.</p>
+      <p>Shu S. Ambe t/a OpenToSA · Pinnacle Building, 8 Burg Street, Cape Town, 8001</p>
+    </div>
+    <nav aria-label="Legal">
+      <a href="../../legal/terms/">Terms</a>
+      <a href="../../legal/refunds/">Refunds</a>
+      <a href="../../legal/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module">
+  const UPSELL = "plan_VL61X4YU5cj0F";
+  const p = new URLSearchParams(location.search);
+  const status = p.get("status");
+  if (status === "failed" || status === "canceled") {
+    document.getElementById("ok").style.display = "none";
+    document.getElementById("fail").style.display = "block";
+  } else {
+    const DONE = new URL("../../course-apply/?upsell=1", location.href).href;
+    function mount() {
+      try {
+        const h = window.WhopElements().checkout.create({
+          plan: UPSELL,
+          metadata: { funnel: "offer_v1" },
+          returnUrl: DONE,
+          onComplete: (c) => { if (c && c.result === "payment") location.href = DONE; },
+        });
+        h.create("checkout").mount("#checkout");
+      } catch (e) {
+        document.getElementById("checkout").innerHTML = '<p class="loading">Checkout could not load. <a href="https://whop.com/checkout/' + UPSELL + '">Add it on the Whop checkout page</a>.</p>';
+      }
+    }
+    if (window.WhopElements) mount(); else window.addEventListener("load", mount);
+  }
+</script>
+</body>
+</html>
