@@ -14,8 +14,6 @@ jobs:
         shell: powershell
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
-          New-Item -ItemType Directory -Force site\ops | Out-Null
-          Copy-Item dash\index.html site\ops\index.html
           Get-Content data\runs.jsonl -Tail 3
       - name: Ping IndexNow (Bing/Yandex) with new pages
         continue-on-error: true

@@ -16,13 +16,13 @@
       "name": "Course: Remote-Ready SA",
       "stage": "Built, not live",
       "money": "R699 + R4,500–7,500 cohort",
-      "next": "Paystack account (you), then sales page goes live"
+      "next": "Whop checkout (needs your OK), then sales page goes live"
     },
     {
       "name": "Hiring-signal feed (recruiters)",
       "stage": "Built, not live",
       "money": "R5,000/mo per agency",
-      "next": "Runs daily 05:30 on laptop (881 SA roles, 172 new today). Needs Paystack + your OK to email 86 agencies"
+      "next": "Runs daily 05:30 on laptop (881 SA roles, 172 new today). Needs Whop checkout + your OK to email 86 agencies"
     },
     {
       "name": "Rank & rent: Borehole drilling Polokwane",
@@ -39,7 +39,7 @@
   ],
   "needsYou": [
     "Plug the laptop into a UPS. Battery is dead, so every power cut stops the laptop (the website keeps running on GitHub)",
-    "Create a Paystack account (ID check) so the course and recruiter invoices can take money",
+    "Approve Whop checkout (you already have SA Whop businesses) for the R699 course and R5,000/mo feed",
     "Choose the phone/WhatsApp number that borehole-site leads go to (or a form email)",
     "Create a free email-tool account (MailerLite or beehiiv) so the site can collect sign-ups",
     "Create a free PostHog account so we can see where visitors drop off",

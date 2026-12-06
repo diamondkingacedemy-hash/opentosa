@@ -91,8 +91,13 @@ foreach ($j in $jobs) {
         directApply = $false
     }
     if ($isSA) { $ld.jobLocation = @{ '@type' = 'Place'; address = @{ '@type' = 'PostalAddress'; addressCountry = 'ZA'; addressLocality = $j.location } } }
-    else { $ld.jobLocationType = 'TELECOMMUTE'; $ld.applicantLocationRequirements = @{ '@type' = 'Country'; name = 'South Africa' } }
-    $ldJson = ($ld | ConvertTo-Json -Depth 6 -Compress) -replace '</', '<\/'
+    else {
+        $ld.jobLocationType = 'TELECOMMUTE'
+        # only claim SA eligibility to Google when the employer's own location text names SA/Africa
+        if ($j.location -match '(?i)south africa|africa') { $ld.applicantLocationRequirements = @{ '@type' = 'Country'; name = 'South Africa' } }
+        else { $ld = $null }
+    }
+    $ldJson = if ($ld) { ($ld | ConvertTo-Json -Depth 6 -Compress) -replace '</', '<\/' } else { '' }
     $body = @"
 <p><a href="$base/">&larr; All jobs</a></p>
 <article><h1>$(E $j.title)</h1><p class="meta"><b>$(E $j.company)</b> &middot; $(E (ShortLoc $j.location)) &middot; $(E $j.category) &middot; posted $(Ago $j.posted)</p>
@@ -100,7 +105,7 @@ foreach ($j in $jobs) {
 <div class="desc">$(E $j.description)</div>
 <p><a class="btn" href="$(E $j.url)" rel="nofollow noopener" target="_blank">Apply now</a></p></article>$(Cta)
 "@
-    Save (Join-Path $out "jobs\$slug.html") (Page "$($j.title) at $($j.company) | $($cfg.name)" "$($j.title) at $($j.company), open to applicants in South Africa. $($j.location)." $url $body "<script type=""application/ld+json"">$ldJson</script>")
+    Save (Join-Path $out "jobs\$slug.html") (Page "$($j.title) at $($j.company) | $($cfg.name)" "$($j.title) at $($j.company), open to applicants in South Africa. $($j.location)." $url $body $(if ($ldJson) { "<script type=""application/ld+json"">$ldJson</script>" } else { '' }))
     $items += $j
 }
 

@@ -110,9 +110,10 @@ foreach ($kind in 'greenhouse','lever','ashby') {
     }
 }
 
-# keep old jobs from sources that failed this run (don't wipe on a network blip)
+$carried = @{}
+# keep old jobs from sources that failed this run (max 48h, see lastSeen below) (don't wipe on a network blip)
 foreach ($id in $old.Keys) {
-    foreach ($p in $failedSources.Keys) { if ($id.StartsWith($p) -and -not $fresh.ContainsKey($id)) { $fresh[$id] = $old[$id] } }
+    foreach ($p in $failedSources.Keys) { if ($id.StartsWith($p) -and -not $fresh.ContainsKey($id)) { $fresh[$id] = $old[$id]; $carried[$id] = $true } }
 }
 
 # firstSeen, expiry, dedupe (company + title + location)
@@ -122,6 +123,9 @@ $seen = @{}; $out = @()
 foreach ($j in ($fresh.Values | Sort-Object posted -Descending)) {
     $first = if ($old.ContainsKey($j.id) -and $old[$j.id].firstSeen) { $old[$j.id].firstSeen } else { $now.ToString('o') }
     $j | Add-Member -NotePropertyName firstSeen -NotePropertyValue $first -Force
+    $last = if ($carried.ContainsKey($j.id)) { if ($j.lastSeen) { $j.lastSeen } else { $first } } else { $now.ToString('o') }
+    $j | Add-Member -NotePropertyName lastSeen -NotePropertyValue $last -Force
+    if (([datetime]$last).ToUniversalTime() -lt $now.AddHours(-48)) { continue }   # source down >48h: drop, never show stale jobs
     $postedDate = [datetime]::MinValue
     if (-not [datetime]::TryParse([string]$j.posted, [ref]$postedDate)) { $postedDate = [datetime]$first }
     if ($postedDate.ToUniversalTime() -lt $cut) { continue }
