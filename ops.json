@@ -1,16 +1,18 @@
 {
   "businesses": [
-    { "name": "Job board (OpenToSA)", "stage": "Built, not live", "money": "Featured posts R900–5,400, ads", "next": "Go live: domain + hosting approval" },
-    { "name": "Weekly jobs newsletter", "stage": "Planned", "money": "Sponsors, beehiiv ads", "next": "Pick email tool (free tier)" },
-    { "name": "Hiring-signal feed (recruiters)", "stage": "Planned", "money": "R5,000/mo per agency", "next": "Build SA-company hiring tracker" },
-    { "name": "Course: Remote-Ready SA", "stage": "Planned", "money": "R699 + R4,500–7,500 cohort", "next": "Paystack account (you)" },
-    { "name": "Etsy print-on-demand", "stage": "Planned", "money": "Margin per sale", "next": "Etsy + Printify accounts (you)" }
+    { "name": "Job board (OpenToSA)", "stage": "Live", "money": "Featured posts R900–5,400, ads", "next": "Post weekly roundups (distribution kit ready); custom domain later" },
+    { "name": "Remote-Ready Score (free tool)", "stage": "Live", "money": "Lead magnet for the course", "next": "Connect email sign-up (needs your email-tool account)" },
+    { "name": "Course: Remote-Ready SA", "stage": "Built, not live", "money": "R699 + R4,500–7,500 cohort", "next": "Paystack account (you), then sales page goes live" },
+    { "name": "Hiring-signal feed (recruiters)", "stage": "Building", "money": "R5,000/mo per agency", "next": "Approve permission emails to agencies" },
+    { "name": "Rank & rent lead sites", "stage": "Validating", "money": "Monthly rent per trade + city", "next": "NotebookLM check running (replaces Etsy POD)" },
+    { "name": "Etsy print-on-demand", "stage": "Dropped", "money": "-", "next": "Failed the notebook check: Etsy reserves + upfront Printify costs exceed the R2,000 budget" }
   ],
   "needsYou": [
-    "Plug the laptop into a UPS. Battery is dead, so every power cut stops everything",
-    "Approve a domain (~R200/yr) and free hosting so the job board goes live",
-    "Create a Paystack account (ID check) for the course and recruiter invoices",
-    "Create Etsy + Printify accounts (Etsy setup fee: check on screen)",
-    "Set the AnyDesk unattended password"
+    "Plug the laptop into a UPS. Battery is dead, so every power cut stops the laptop (the website keeps running on GitHub)",
+    "Create a Paystack account (ID check) so the course and recruiter invoices can take money",
+    "Create a free email-tool account (MailerLite or beehiiv) so the site can collect sign-ups",
+    "Create a free PostHog account so we can see where visitors drop off",
+    "Approve posting the first community posts and recruiter permission emails (drafts are ready)",
+    "Optional: approve a domain (~R200/yr) to replace the github.io address"
   ]
 }
