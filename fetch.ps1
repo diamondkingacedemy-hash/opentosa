@@ -26,6 +26,12 @@ function Get-PlainText($html) {
     $t
 }
 
+# A title that names another region (e.g. "Account Executive, ASEAN", "BDR DACH") means SA applicants won't be hired.
+function Test-OtherRegionTitle([string]$title) {
+    $t = $title.ToLower()
+    if ($t -match 'africa|emea|global|worldwide') { return $false }
+    return $t -match '\b(asean|apac|dach|nordics?|benelux|uk ?& ?i(reland)?|uki|latam|north america|americas|usa?|us-based|canada|india|japan|anz|australia|germany|france|spain|italy|poland|turkey|mena|gcc|middle east|brazil|mexico)\b'
+}
 function Test-OpenToSA([string]$loc, [bool]$isRemote) {
     $l = $loc.ToLower()
     if ($l -match $SA_PLACE) { return $true }
@@ -100,7 +106,7 @@ foreach ($kind in 'greenhouse','lever','ashby') {
     foreach ($t in $cfg.$kind) {
         try {
             $all = @(& $fetchers[$kind] $t)
-            $keep = @($all | Where-Object { Test-OpenToSA $_.location $_.remote })
+            $keep = @($all | Where-Object { (Test-OpenToSA $_.location $_.remote) -and -not (Test-OtherRegionTitle $_.title) })
             foreach ($j in $keep) { $fresh[$j.id] = $j }
             $stats += "{0}/{1}: {2} total, {3} open to SA" -f $kind, $t, $all.Count, $keep.Count
         } catch {
