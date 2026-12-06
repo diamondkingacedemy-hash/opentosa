@@ -137,7 +137,6 @@ $rss = "<?xml version=""1.0"" encoding=""UTF-8""?><rss version=""2.0""><channel>
 Save (Join-Path $out 'feed.xml') $rss
 Save (Join-Path $out 'robots.txt') "User-agent: *`nAllow: /`nDisallow: /ops/`nSitemap: $base/sitemap.xml`n"
 $fresh = @($items | Where-Object { ([datetime]$_.firstSeen) -gt (Get-Date).AddHours(-2) } | ForEach-Object { "$base/jobs/$($_.slug).html" })
-[IO.File]::WriteAllText((Join-Path $root 'data
-ew-urls.txt'), ((@("$base/") + $fresh) -join "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $root 'data/new-urls.txt'), ((@("$base/") + $fresh) -join "`n"), $utf8)
 if (Test-Path (Join-Path $root 'indexnow.key')) { $k = (Get-Content (Join-Path $root 'indexnow.key') -Raw).Trim(); Save (Join-Path $out "$k.txt") $k }
 "built $($items.Count) job pages -> $out"

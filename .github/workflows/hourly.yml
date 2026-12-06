@@ -21,8 +21,7 @@ jobs:
         shell: powershell
         run: |
           $k = (Get-Content indexnow.key -Raw).Trim()
-          $urls = @(Get-Content data
-ew-urls.txt | Where-Object { $_ })
+          $urls = @(Get-Content data/new-urls.txt | Where-Object { $_ })
           $body = @{ host = 'diamondkingacedemy-hash.github.io'; key = $k; keyLocation = "https://diamondkingacedemy-hash.github.io/opentosa/$k.txt"; urlList = $urls } | ConvertTo-Json
           try { Invoke-WebRequest -Uri 'https://api.indexnow.org/indexnow' -Method Post -ContentType 'application/json; charset=utf-8' -Body $body -UseBasicParsing | Select-Object StatusCode } catch { "indexnow: $($_.Exception.Message)" }
           "pinged $($urls.Count) urls"
