@@ -1,0 +1,6 @@
+site/
+dash/
+signal/
+course/
+data/fetch.log
+data/*.tmp

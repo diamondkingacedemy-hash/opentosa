@@ -1,0 +1,2 @@
+{"step":"Fetch jobs","start":"2026-12-06T09:06:17.3060649+02:00","secs":184,"ok":true,"msg":"2026-12-06 09:09:21Z fetch done: 165 live jobs, 0 new, 0 sources failed"}
+{"step":"Build site","start":"2026-12-06T09:09:21.5583242+02:00","secs":4,"ok":true,"msg":"built 165 job pages -\u003e C:\\Users\\user\\Fixing My House Things\\jobboard\\site"}

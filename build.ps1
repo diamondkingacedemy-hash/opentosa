@@ -1,0 +1,139 @@
+# Renders data\jobs.json into a static site in .\site (index, job pages with
+# Google for Jobs JSON-LD, sitemap, RSS, robots). PowerShell 5.1, no installs.
+$ErrorActionPreference = 'Stop'
+$root = $PSScriptRoot
+$cfg  = Get-Content (Join-Path $root 'site.json') -Raw | ConvertFrom-Json
+$jobs = @((Get-Content (Join-Path $root 'data\jobs.json') -Raw | ConvertFrom-Json) | ForEach-Object { $_ })
+$out  = Join-Path $root 'site'
+$base = $cfg.baseUrl.TrimEnd('/')
+if (Test-Path $out) { Remove-Item $out -Recurse -Force }
+New-Item -ItemType Directory -Force (Join-Path $out 'jobs') | Out-Null
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+
+function E([string]$s) { [System.Net.WebUtility]::HtmlEncode($s) }
+function Save($path, $text) { [IO.File]::WriteAllText($path, $text, $utf8) }
+function Slug([string]$s) { (($s.ToLower() -replace '[^a-z0-9]+', '-').Trim('-')) -replace '^(.{0,60}).*', '$1' }
+$SA_RX = '(?i)south africa|cape town|johannesburg|durban|pretoria|stellenbosch|sandton|centurion'
+function Test-SABased([string]$loc) { ($loc -match $SA_RX) -and ($loc -notmatch '(?i)remote|home based') }
+function ShortLoc([string]$loc) {
+    $parts = @($loc -split '\s*[/;]\s*' | Where-Object { $_ })
+    if ($parts.Count -le 2) { return $loc }
+    $sa = @($parts | Where-Object { $_ -match $SA_RX })
+    $first = if ($sa.Count) { $sa[0] } else { $parts[0] }
+    "$first + $($parts.Count - 1) more locations"
+}
+function Ago($iso) {
+    $d = [datetime]::MinValue
+    if (-not [datetime]::TryParse([string]$iso, [ref]$d)) { return '' }
+    $days = [int]((Get-Date) - $d).TotalDays
+    if ($days -le 0) { 'today' } elseif ($days -eq 1) { '1 day ago' } else { "$days days ago" }
+}
+
+$css = @'
+:root{--ink:#14161a;--mute:#5d6470;--line:#e4e6eb;--bg:#fbfaf7;--acc:#0e6b57;--acc2:#e6f2ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 24px}header .brand{font:700 15px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);text-decoration:none}
+h1{font:600 clamp(28px,5vw,42px)/1.12 Georgia,serif;margin:14px 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.bar input,.bar select{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+.bar input{flex:1 1 260px}.count{color:var(--mute);font-size:14px;margin:10px 0}
+ul.jobs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.jobs li{border-bottom:1px solid var(--line)}
+ul.jobs a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 4px;text-decoration:none}
+ul.jobs a:hover{background:#fff}.t{font-weight:600}.c{color:var(--mute);font-size:14px;grid-column:1}
+.when{color:var(--mute);font-size:13px;grid-row:1/span 2;grid-column:2;align-self:center;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);margin-left:6px;vertical-align:2px}
+.cta{background:var(--ink);color:#fff;border-radius:12px;padding:22px;margin:30px 0}
+.cta h2{font:600 22px/1.2 Georgia,serif;margin:0 0 6px}.cta p{margin:0 0 12px;color:#cfd3da}
+.cta form{display:flex;gap:8px;flex-wrap:wrap}.cta input{flex:1 1 220px;font:inherit;padding:11px 13px;border-radius:8px;border:0}
+.btn{display:inline-block;font:600 15px system-ui;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 18px;text-decoration:none;cursor:pointer}
+article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin:10px 0 30px}
+article .meta{color:var(--mute);margin:0 0 16px}.desc{white-space:pre-line}
+footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid var(--line);margin-top:30px}
+@media (max-width:560px){ul.jobs a{grid-template-columns:1fr}.when{grid-row:auto;grid-column:1}}
+'@
+
+function Cta() {
+    $html = ''
+    if ($cfg.newsletterAction) {
+        $html += "<section class=""cta""><h2>New jobs open to SA, every Monday</h2><p>One email a week. Only roles you can actually get from South Africa.</p><form method=""post"" action=""$(E $cfg.newsletterAction)""><input type=""email"" name=""email"" required placeholder=""you@email.com"" aria-label=""Email address""><button class=""btn"">Get the list</button></form></section>"
+    }
+    if ($cfg.courseUrl) {
+        $html += "<section class=""cta""><h2>$(E $cfg.courseName)</h2><p>The step-by-step way to land a remote role and get paid in dollars from South Africa.</p><a class=""btn"" href=""$(E $cfg.courseUrl)"">See the course</a></section>"
+    }
+    $html
+}
+
+function Page($title, $desc, $canonical, $body, $head = '') {
+@"
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$(E $title)</title><meta name="description" content="$(E $desc)"><link rel="canonical" href="$canonical">
+<link rel="alternate" type="application/rss+xml" title="$(E $cfg.name)" href="$base/feed.xml"><style>$css</style>$head</head>
+<body><div class="wrap"><header><a class="brand" href="$base/">$(E $cfg.name)</a></header>$body
+<footer>$(E $cfg.name) lists public job posts from company career pages. Apply directly with the employer. Updated hourly.</footer></div></body></html>
+"@
+}
+
+# --- job pages ---
+$items = @()
+foreach ($j in $jobs) {
+    $slug = "$(Slug "$($j.title) $($j.company)")-$(($j.id -split '-')[-1])"
+    $url  = "$base/jobs/$slug.html"
+    $j | Add-Member -NotePropertyName slug -NotePropertyValue $slug -Force
+    $isSA = Test-SABased $j.location
+    $ld = [ordered]@{
+        '@context' = 'https://schema.org'; '@type' = 'JobPosting'; title = $j.title
+        description = ($j.description -replace "`n", '<br>'); datePosted = $j.posted
+        validThrough = ([datetime]$j.firstSeen).AddDays(60).ToString('yyyy-MM-dd')
+        hiringOrganization = @{ '@type' = 'Organization'; name = $j.company }
+        directApply = $false
+    }
+    if ($isSA) { $ld.jobLocation = @{ '@type' = 'Place'; address = @{ '@type' = 'PostalAddress'; addressCountry = 'ZA'; addressLocality = $j.location } } }
+    else { $ld.jobLocationType = 'TELECOMMUTE'; $ld.applicantLocationRequirements = @{ '@type' = 'Country'; name = 'South Africa' } }
+    $ldJson = ($ld | ConvertTo-Json -Depth 6 -Compress) -replace '</', '<\/'
+    $body = @"
+<p><a href="$base/">&larr; All jobs</a></p>
+<article><h1>$(E $j.title)</h1><p class="meta"><b>$(E $j.company)</b> &middot; $(E (ShortLoc $j.location)) &middot; $(E $j.category) &middot; posted $(Ago $j.posted)</p>
+<p><a class="btn" href="$(E $j.url)" rel="nofollow noopener" target="_blank">Apply on $(E $j.company)'s site</a></p>
+<div class="desc">$(E $j.description)</div>
+<p><a class="btn" href="$(E $j.url)" rel="nofollow noopener" target="_blank">Apply now</a></p></article>$(Cta)
+"@
+    Save (Join-Path $out "jobs\$slug.html") (Page "$($j.title) at $($j.company) | $($cfg.name)" "$($j.title) at $($j.company), open to applicants in South Africa. $($j.location)." $url $body "<script type=""application/ld+json"">$ldJson</script>")
+    $items += $j
+}
+
+# --- index ---
+$cats = $items.category | Sort-Object -Unique
+$opts = ($cats | ForEach-Object { "<option>$(E $_)</option>" }) -join ''
+$rows = ($items | ForEach-Object {
+    $sa = if (Test-SABased $_.location) { '<span class="tag">SA-based</span>' } else { '<span class="tag">Remote</span>' }
+    "<li data-c=""$(E $_.category)"" data-s=""$(E ("$($_.title) $($_.company) $($_.location)".ToLower()))""><a href=""jobs/$($_.slug).html""><span class=""t"">$(E $_.title)$sa</span><span class=""c"">$(E $_.company) &middot; $(E (ShortLoc $_.location))</span><span class=""when"">$(Ago $_.posted)</span></a></li>"
+}) -join "`n"
+$js = @'
+<script>
+const q=document.getElementById('q'),c=document.getElementById('cat'),n=document.getElementById('n'),li=[...document.querySelectorAll('ul.jobs li')];
+function f(){const s=q.value.toLowerCase().trim(),k=c.value;let v=0;for(const e of li){const ok=(!k||e.dataset.c===k)&&(!s||e.dataset.s.includes(s));e.hidden=!ok;if(ok)v++}n.textContent=v+' jobs'}
+q.oninput=f;c.onchange=f;f();
+</script>
+'@
+$body = @"
+<h1>Jobs you can get from South Africa</h1><p class="sub">$(E $cfg.tagline) $($items.Count) live roles from $(($items.company | Sort-Object -Unique).Count) companies, refreshed every hour.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search title, company, location" aria-label="Search jobs"><select id="cat" aria-label="Category"><option value="">All categories</option>$opts</select></div>
+<p class="count" id="n" aria-live="polite"></p><ul class="jobs">$rows</ul>$(Cta)$js
+"@
+Save (Join-Path $out 'index.html') (Page "$($cfg.name): remote and SA jobs open to South Africans" $cfg.tagline "$base/" $body)
+
+# --- sitemap, rss, robots ---
+$now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
+$sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url>" +
+      (($items | ForEach-Object { "<url><loc>$base/jobs/$($_.slug).html</loc></url>" }) -join '') + '</urlset>'
+Save (Join-Path $out 'sitemap.xml') $sm
+$rss = "<?xml version=""1.0"" encoding=""UTF-8""?><rss version=""2.0""><channel><title>$(E $cfg.name)</title><link>$base/</link><description>$(E $cfg.tagline)</description>" +
+       (($items | Sort-Object firstSeen -Descending | Select-Object -First 50 | ForEach-Object {
+           "<item><title>$(E "$($_.title) at $($_.company)")</title><link>$base/jobs/$($_.slug).html</link><guid>$(E $_.id)</guid><category>$(E $_.category)</category><pubDate>$(([datetime]$_.firstSeen).ToUniversalTime().ToString('r'))</pubDate><description>$(E $_.location)</description></item>"
+       }) -join '') + '</channel></rss>'
+Save (Join-Path $out 'feed.xml') $rss
+Save (Join-Path $out 'robots.txt') "User-agent: *`nAllow: /`nDisallow: /ops/`nSitemap: $base/sitemap.xml`n"
+"built $($items.Count) job pages -> $out"
