@@ -165,3 +165,8 @@ details > div { padding-top: var(--s3); color: var(--ink-2); max-width: 66ch; }
 .arrive { animation: arrive .9s var(--ease) both; }
 .arrive.d2 { animation-delay: .12s; }
 .arrive.d3 { animation-delay: .24s; }
+/* Mobile tap targets: links at least 44px tall on phones */
+@media (max-width: 720px) {
+  .foot a { display: inline-block; min-height: 44px; padding: 12px 4px; line-height: 20px; }
+  a.role { display: inline-block; padding: 9px 0; }
+}
