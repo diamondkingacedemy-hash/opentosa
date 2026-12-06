@@ -20,9 +20,9 @@
     },
     {
       "name": "Hiring-signal feed (recruiters)",
-      "stage": "Building",
+      "stage": "Built, not live",
       "money": "R5,000/mo per agency",
-      "next": "Approve permission emails to agencies"
+      "next": "Runs daily 05:30 on laptop (881 SA roles, 172 new today). Needs Paystack + your OK to email 86 agencies"
     },
     {
       "name": "Rank & rent: Borehole drilling Polokwane",
