@@ -4,25 +4,25 @@
       "name": "Job board (OpenToSA)",
       "stage": "Live",
       "money": "Featured posts R900–5,400, ads",
-      "next": "Post weekly roundups (distribution kit ready); custom domain later"
+      "next": "Weekly list sign-ups saving (Supabase). Post roundups (drafts ready)"
     },
     {
       "name": "Remote-Ready Score (free tool)",
       "stage": "Live",
       "money": "Lead magnet for the course",
-      "next": "Connect email sign-up (needs your email-tool account)"
+      "next": "Sign-up form saves to Supabase; links to course"
     },
     {
       "name": "Course: Remote-Ready SA",
-      "stage": "Built, not live",
+      "stage": "Live",
       "money": "R699 + R4,500–7,500 cohort",
-      "next": "Whop checkout (needs your OK), then sales page goes live"
+      "next": "Live at /course/, Whop checkout R699 verified to pay screen, PDF auto-delivered"
     },
     {
       "name": "Hiring-signal feed (recruiters)",
-      "stage": "Built, not live",
+      "stage": "Live",
       "money": "R5,000/mo per agency",
-      "next": "Runs daily 05:30 on laptop (881 SA roles, 172 new today). Needs Whop checkout + your OK to email 86 agencies"
+      "next": "Live at /recruiters/, Whop 7-day trial then R5,000/mo verified; digest emailing not automated yet"
     },
     {
       "name": "Rank & rent: Borehole drilling Polokwane",
@@ -38,12 +38,11 @@
     }
   ],
   "needsYou": [
-    "Plug the laptop into a UPS. Battery is dead, so every power cut stops the laptop (the website keeps running on GitHub)",
-    "Approve Whop checkout (you already have SA Whop businesses) for the R699 course and R5,000/mo feed",
-    "Choose the phone/WhatsApp number that borehole-site leads go to (or a form email)",
-    "Create a free email-tool account (MailerLite or beehiiv) so the site can collect sign-ups",
-    "Create a free PostHog account so we can see where visitors drop off",
-    "Approve posting the first community posts and recruiter permission emails (drafts are ready)",
-    "Optional: approve a domain (~R200/yr) to replace the github.io address"
+    "Send your physical address: SA law (ECT Act s43) requires it on the sales pages",
+    "Verify identity on the new OpenToSA Whop business so payouts can be released (your WinningVariants verification is approved; reuse it in Whop)",
+    "Approve how digests and the weekly jobs email are sent (e.g. from your Gmail), so trials get their feed every morning",
+    "Approve the first community posts and the 86 recruiter permission emails (drafts ready)",
+    "Plug the laptop into a UPS (battery dead)",
+    "Borehole site: choose the lead phone/WhatsApp and approve a domain (~R200)"
   ]
 }
