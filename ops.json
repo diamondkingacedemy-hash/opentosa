@@ -25,10 +25,10 @@
       "next": "Approve permission emails to agencies"
     },
     {
-      "name": "Rank & rent lead sites",
-      "stage": "Building",
-      "money": "Monthly rent per trade + city",
-      "next": "Site #1 being built (passed 50-source check: $2k–$192k/mo cited)"
+      "name": "Rank & rent: Borehole drilling Polokwane",
+      "stage": "Built, not live",
+      "money": "R1,500–5,000/mo rent from 1 driller",
+      "next": "Domain (~R200) + lead phone/form, then pitch 24 drillers"
     },
     {
       "name": "Etsy print-on-demand",
@@ -40,6 +40,7 @@
   "needsYou": [
     "Plug the laptop into a UPS. Battery is dead, so every power cut stops the laptop (the website keeps running on GitHub)",
     "Create a Paystack account (ID check) so the course and recruiter invoices can take money",
+    "Choose the phone/WhatsApp number that borehole-site leads go to (or a form email)",
     "Create a free email-tool account (MailerLite or beehiiv) so the site can collect sign-ups",
     "Create a free PostHog account so we can see where visitors drop off",
     "Approve posting the first community posts and recruiter permission emails (drafts are ready)",
