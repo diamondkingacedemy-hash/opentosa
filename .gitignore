@@ -1,7 +1,7 @@
-site/
-dash/
-signal/
-course/
+/site/
+/dash/
+/signal/
+/course/
 data/fetch.log
 data/*.tmp
 data/new-urls.txt
