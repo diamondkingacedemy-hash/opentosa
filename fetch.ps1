@@ -32,6 +32,17 @@ function Test-OtherRegionTitle([string]$title) {
     if ($t -match 'africa|emea|global|worldwide') { return $false }
     return $t -match '\b(asean|apac|dach|nordics?|benelux|uk ?& ?i(reland)?|uki|latam|north america|americas|usa?|us-based|canada|india|japan|anz|australia|germany|france|spain|italy|poland|turkey|mena|gcc|middle east|brazil|mexico)\b'
 }
+# A description that limits hiring to named regions ("open to candidates based in the UK or Ireland only") excludes SA.
+$OTHER_REGIONS = 'the us|the united states|united states|usa|the uk|uk|united kingdom|ireland|canada|the eu|eu|europe|the european union|germany|france|spain|the netherlands|poland|portugal|india|australia|latin america|latam|north america|the americas'
+function Test-RestrictedDescription([string]$desc) {
+    if (-not $desc) { return $false }
+    $d = $desc.ToLower()
+    if ($d -match 'south africa|africa\b') { return $false }
+    $r = "(?:$OTHER_REGIONS)"
+    return ($d -match "(?:based|located|residing|reside|living|resident)\s+in\s+$r(?:\s*(?:,|or|and|/)\s*$r)*\s+only") -or
+           ($d -match "(?:must|need to|required to)\s+(?:be\s+)?(?:based|located|reside|live)\s+in\s+$r\b") -or
+           ($d -match "only\s+(?:open|available)\s+to\s+(?:candidates|applicants|people)\s+(?:based|located|residing)\s+in\s+$r\b")
+}
 function Test-OpenToSA([string]$loc, [bool]$isRemote) {
     $l = $loc.ToLower()
     if ($l -match $SA_PLACE) { return $true }
@@ -106,7 +117,7 @@ foreach ($kind in 'greenhouse','lever','ashby') {
     foreach ($t in $cfg.$kind) {
         try {
             $all = @(& $fetchers[$kind] $t)
-            $keep = @($all | Where-Object { (Test-OpenToSA $_.location $_.remote) -and -not (Test-OtherRegionTitle $_.title) })
+            $keep = @($all | Where-Object { (Test-OpenToSA $_.location $_.remote) -and -not (Test-OtherRegionTitle $_.title) -and -not (Test-RestrictedDescription $_.description) })
             foreach ($j in $keep) { $fresh[$j.id] = $j }
             $stats += "{0}/{1}: {2} total, {3} open to SA" -f $kind, $t, $all.Count, $keep.Count
         } catch {
