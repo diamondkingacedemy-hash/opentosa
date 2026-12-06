@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA Hiring Signals – Today's Sample</title>
+<meta name="description" content="Real South African companies that started hiring today, by niche. A free sample of the daily hiring-signal feed for recruitment agencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#14213d; --muted:#5b6475; --line:#e3e1da; --bg:#f7f6f2; --card:#fff; --green:#0b6e4f; --amber:#b54708; --blue:#3b5bdb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 16px; }
+  header { padding:40px 0 24px; border-bottom:1px solid var(--line); }
+  .eyebrow { font:500 12px/1 "IBM Plex Mono", monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-size:clamp(28px,4.5vw,42px); line-height:1.15; margin:12px 0 12px; max-width:22ch; }
+  .lede { max-width:62ch; color:var(--muted); margin:0; }
+  .stats { display:flex; flex-wrap:wrap; gap:28px; margin:24px 0 0; }
+  .stat b { display:block; font:600 26px/1.1 "IBM Plex Mono", monospace; }
+  .stat span { font-size:13px; color:var(--muted); }
+  section.niche { padding:28px 0 8px; }
+  h2 { font-size:20px; margin:0 0 12px; }
+  .tbl { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); }
+  .tbl th { text-align:left; font:500 12px "IBM Plex Mono", monospace; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:10px 14px; border-bottom:1px solid var(--line); }
+  .tbl td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top; font-size:15px; }
+  .tbl tr:last-child td { border-bottom:0; }
+  .co { font-weight:600; }
+  .sector { display:block; font-size:13px; color:var(--muted); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:3px; color:#fff; font:600 11px "IBM Plex Mono", monospace; white-space:nowrap; }
+  .b-new { background:var(--green); } .b-spike { background:var(--amber); } .b-role { background:var(--blue); }
+  .empty { padding:14px; background:var(--card); border:1px dashed var(--line); color:var(--muted); }
+  .offer { margin:40px 0; padding:28px; background:var(--ink); color:#fff; }
+  .offer h2 { font-size:24px; }
+  .offer ul { margin:12px 0 20px; padding-left:20px; }
+  .btn { display:inline-block; background:#fff; color:var(--ink); padding:12px 20px; font-weight:600; text-decoration:none; border-radius:4px; }
+  .btn:focus-visible { outline:3px solid #8fb8ff; outline-offset:2px; }
+  footer { padding:24px 0 48px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
+  @media (max-width:700px) {
+    .tbl thead { display:none; }
+    .tbl, .tbl tbody, .tbl tr, .tbl td { display:block; width:100%; }
+    .tbl tr { border-bottom:1px solid var(--line); padding:6px 0; }
+    .tbl td { border:0; padding:4px 14px; }
+    .tbl td[data-label]::before { content:attr(data-label) ": "; font:500 12px "IBM Plex Mono", monospace; color:var(--muted); text-transform:uppercase; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">SA hiring signals · sample for <span id="date">today</span></div>
+    <h1>South African companies that just started hiring.</h1>
+    <p class="lede">Every morning we read the public careers pages of South African employers and list the companies that opened new roles since yesterday, by niche and city. Below are 3 real companies per niche from today's run. Each name links to the live job post.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main class="wrap" id="niches">
+  <p class="empty">Sample data did not load. Open this page from the same folder as <code>sample-data.js</code>.</p>
+</main>
+
+<div class="wrap">
+  <div class="offer">
+    <h2>Get your territory's list in your inbox by 7am</h2>
+    <ul>
+      <li>One niche + one city, for example IT &amp; Software in Cape Town.</li>
+      <li>Daily email digest plus a CSV you can drop into your CRM.</li>
+      <li>Exclusive: one agency per niche + city. Nobody else in your territory gets the same list.</li>
+      <li>R5,000 a month excl. VAT, month to month. 7-day free trial, no card.</li>
+    </ul>
+    <a class="btn" href="landing.html">Check if your territory is free</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    Source: employers' public job posts on their own careers pages (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Breezy). We only use company-level job-ad data: company, role, city, date and the public link. No personal information about candidates or employees is collected or sent (POPIA).
+    Signals: <b>NEW COMPANY</b> = first SA role we have seen from this employer · <b>HIRING SPIKE</b> = 3+ new roles in a day or open roles up 50%+ · <b>NEW ROLE</b> = any other new opening.
+  </div>
+</footer>
+
+<script src="sample-data.js"></script>
+<script>
+(function () {
+  var d = window.SIGNAL_DATA;
+  if (!d) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+  function badge(s) { var c = s === 'NEW COMPANY' ? 'b-new' : s === 'HIRING SPIKE' ? 'b-spike' : 'b-role'; return '<span class="badge ' + c + '">' + esc(s) + '</span>'; }
+  document.getElementById('date').textContent = d.date;
+  var week = d.firstRun ? 'new roles (last 7 days, first run)' : 'new roles since yesterday';
+  document.getElementById('stats').innerHTML =
+    '<div class="stat"><b>' + d.employersTracked + '</b><span>SA employers tracked</span></div>' +
+    '<div class="stat"><b>' + d.saRolesOpen + '</b><span>SA roles open today</span></div>' +
+    '<div class="stat"><b>' + d.newRoles + '</b><span>' + week + '</span></div>';
+  var html = '';
+  Object.keys(d.niches).forEach(function (k) {
+    var rows = d.sample[k] || [];
+    html += '<section class="niche"><h2>' + esc(d.niches[k]) + '</h2>';
+    if (!rows.length) { html += '<p class="empty">No new companies in this niche in the four metros today.</p></section>'; return; }
+    html += '<table class="tbl"><thead><tr><th>Company</th><th>City</th><th>Signal</th><th>New roles</th><th>Example role</th><th>Posted</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      html += '<tr><td><span class="co">' + esc(r.company) + '</span><span class="sector">' + esc(r.sector) + '</span></td><td data-label="City">' + esc(r.city) + '</td><td>' + badge(r.signal) +
+              '</td><td data-label="New roles">' + esc(r.roles) + '</td><td data-label="Example"><a href="' + esc(r.url) + '" rel="nofollow noopener" target="_blank">' + esc(r.example) + '</a></td><td data-label="Posted">' + esc(r.posted) + '</td></tr>';
+    });
+    html += '</tbody></table></section>';
+  });
+  document.getElementById('niches').innerHTML = html;
+})();
+</script>
+</body>
+</html>

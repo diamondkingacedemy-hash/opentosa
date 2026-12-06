@@ -1,0 +1,101 @@
+/* Remote-Ready SA: shared styles for sales, scorecard and cohort pages. Palette matches OpenToSA. */
+:root {
+  --ink: #16181c;
+  --mute: #555b65;
+  --line: #e2e3e0;
+  --bg: #fbfaf7;
+  --card: #ffffff;
+  --acc: #0e6b57;
+  --acc-ink: #0a5444;
+  --acc-soft: #e7f1ed;
+  --warm: #f3efe6;
+  --danger: #a3361f;
+  --radius: 12px;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); }
+::selection { background: var(--acc); color: #fff; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--acc); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--acc-ink); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--acc) 55%, transparent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.narrow { max-width: 720px; }
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; letter-spacing: -0.012em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.9rem); }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-bottom: 18px; }
+h3 { font-size: 1.25rem; margin-bottom: 6px; }
+p { margin: 0 0 14px; max-width: 68ch; }
+.lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--mute); max-width: 56ch; }
+.small { font-size: 0.9rem; color: var(--mute); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Top bar */
+.top { padding: 22px 0; }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { font-weight: 700; font-size: 0.95rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--acc); display: grid; place-items: center; }
+
+/* Sections */
+section { padding: 64px 0; }
+@media (min-width: 900px) { section { padding: 88px 0; } }
+.band { background: var(--card); border-block: 1px solid var(--line); }
+.band-warm { background: var(--warm); }
+.band-acc { background: var(--acc); color: #f2f7f5; }
+.band-acc h2, .band-acc h3 { color: #fff; }
+.band-acc p, .band-acc .small { color: #dcebe5; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 26px; border-radius: 999px;
+  background: var(--acc); color: #fff; font: 650 1.05rem/1.2 var(--sans); text-decoration: none; border: 0; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(10, 60, 48, .18), 0 8px 22px -10px rgba(10, 84, 68, .55); transition: background .2s ease, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease; }
+.btn:hover { background: var(--acc-ink); color: #fff; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(10, 60, 48, .2), 0 14px 28px -12px rgba(10, 84, 68, .6); }
+.btn:active { transform: translateY(0); }
+.btn[disabled], .btn[aria-disabled="true"] { background: #9aa6a2; box-shadow: none; cursor: not-allowed; transform: none; }
+.btn-light { background: #fff; color: var(--acc-ink); }
+.btn-light:hover { background: var(--acc-soft); color: var(--acc-ink); }
+.btn-ghost { background: transparent; color: var(--acc); box-shadow: inset 0 0 0 1.5px var(--acc); }
+.btn-ghost:hover { background: var(--acc-soft); color: var(--acc-ink); }
+.btn-block { width: 100%; }
+
+/* Lists with drawn ticks */
+.ticks { list-style: none; padding: 0; margin: 0 0 16px; }
+.ticks li { position: relative; padding-left: 30px; margin: 0 0 10px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .42em; width: 18px; height: 18px; border-radius: 50%; background: var(--acc-soft); }
+.ticks li::after { content: ""; position: absolute; left: 6px; top: calc(.42em + 4px); width: 5px; height: 9px; border: solid var(--acc); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.crosses li::before { background: #f4e7e2; }
+.crosses li::after { left: 5px; top: calc(.42em + 8px); width: 8px; height: 0; border: 0; border-top: 2px solid var(--danger); transform: none; }
+
+/* Grid helpers */
+.grid-2 { display: grid; gap: 28px; }
+@media (min-width: 820px) { .grid-2 { grid-template-columns: 1fr 1fr; gap: 48px; } }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+details summary { list-style: none; cursor: pointer; padding: 16px 36px 16px 0; font-weight: 650; position: relative; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; border: solid var(--mute); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); transition: transform .25s ease; }
+details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+details p { color: var(--mute); }
+
+/* Forms */
+label { font-weight: 600; display: block; margin-bottom: 6px; }
+input[type="text"], input[type="email"], input[type="url"], input[type="tel"], select, textarea {
+  width: 100%; font: inherit; padding: 12px 14px; border: 1px solid #cfd2cc; border-radius: 10px; background: #fff; color: var(--ink); caret-color: var(--acc); }
+textarea { min-height: 110px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+.field { margin-bottom: 18px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .95rem; color: var(--mute); }
+.check input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--acc); flex: none; }
+.error { color: var(--danger); font-size: .92rem; margin-top: 6px; }
+
+footer { padding: 36px 0 48px; color: var(--mute); font-size: .9rem; }
+.placeholder-hidden { display: none !important; }

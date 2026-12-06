@@ -89,11 +89,11 @@
     <div class="invite">
       <h2>Want the full playbook?</h2>
       <p>Remote-Ready SA covers every area above in 9 practical modules, with templates, a 30-day plan, and the SARB and SARS basics for getting paid. The course opens soon; your score and next steps above are free. Not a recruiter; no job guaranteed.</p>
-      <a class="btn btn-light" href="../" data-event="scorecard_to_jobs">Browse jobs open to South Africans</a>
+      <a class="btn btn-light" href="../course/" data-event="scorecard_to_sales">See what's in the course</a>
     </div>
 
-    <form class="optin" id="optin" action="{{OPTIN_FORM_ACTION}}" method="post" novalidate>
-      <h3>Email me my results and the weekly jobs list</h3>
+    <form class="optin" id="optin" action="#" method="post" novalidate>
+      <h3>Get the weekly list of jobs open to South Africans</h3>
       <p class="small">Optional. Tick only what you want.</p>
       <div class="field">
         <label for="email">Email address</label>
@@ -107,8 +107,9 @@
         <label class="check" style="margin-top:10px"><input type="checkbox" name="consent_course" value="yes"> Send me tips and offers about the Remote-Ready SA course.</label>
         <p class="error" id="consent-err" hidden>Tick at least one box so we know what you'd like to receive.</p>
       </div>
-      <button class="btn" type="submit">Send my results</button>
-      <p class="note">We use your email only for what you ticked, in line with POPIA. Every email has an unsubscribe link and we never sell your details. <a href="{{PRIVACY_URL}}">Privacy notice</a>.</p>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn" type="submit">Join the list</button>
+      <p class="note">We use your email only for what you ticked, in line with POPIA. Every email has an unsubscribe link and we never sell your details. <a href="../legal/privacy/">Privacy notice</a>.</p>
       <p class="note" id="optin-msg" role="status" hidden></p>
     </form>
   </section>
@@ -204,7 +205,7 @@
     res.focus(); window.scrollTo({ top: 0 });
   }
 
-  // Opt-in: validates; refuses to post while the form action is still a placeholder.
+  // Opt-in: validates, then saves to the OpenToSA leads table (insert-only).
   document.getElementById('optin').addEventListener('submit', function (e) {
     var f = e.target, ok = true;
     var email = f.email.value.trim(), valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -213,10 +214,23 @@
     document.getElementById('consent-err').hidden = ticked; if (!ticked) ok = false;
     var msg = document.getElementById('optin-msg');
     if (!ok) { e.preventDefault(); return; }
-    if (f.getAttribute('action').indexOf('{{') !== -1) {
-      e.preventDefault(); msg.hidden = false;
-      msg.textContent = 'Email sign-up is not connected yet. Your score above is complete; please check back soon.';
-    }
+    e.preventDefault();
+    if (f.website.value) return;  // bot trap
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Saving...';
+    var consent = [f.consent_jobs.checked ? 'weekly jobs list' : null, f.consent_course.checked ? 'course tips and offers' : null].filter(Boolean).join(', ');
+    fetch('https://ezyysveycgvoyfxyxked.supabase.co/rest/v1/opentosa_leads', {
+      method: 'POST',
+      headers: { 'apikey': 'sb_publishable_snuZt-I9KrzTZ1m1Ph1h6A_liKovJKI', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ form: 'scorecard', email: email, consent_marketing: true, consent_text: 'Agreed to: ' + consent,
+        data: { score: f.score.value, weakest: f.weakest.value, jobs: f.consent_jobs.checked, course: f.consent_course.checked }, page: location.pathname })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      msg.hidden = false; msg.textContent = "You're on the list. The first weekly email goes out in January 2027. Unsubscribe anytime.";
+      f.reset(); btn.textContent = 'Joined';
+    }).catch(function () {
+      msg.hidden = false; msg.textContent = 'That did not save. Check your connection and try again.';
+      btn.disabled = false; btn.textContent = 'Join the list';
+    });
   });
   show();
 })();
