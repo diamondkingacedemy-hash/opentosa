@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote-Ready Score: free 2-minute check for South Africans</title>
+<meta name="description" content="10 quick questions. Find out how ready you are to land a remote job paid in dollars from South Africa, and get your 3 next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .intro { padding: 28px 0 40px; }
+  .intro h1 { max-width: 16ch; margin: 12px 0 16px; }
+  .quiz { padding: 0 0 72px; }
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 0 0 10px; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--acc); border-radius: 99px; transition: width .4s cubic-bezier(.2,.8,.2,1); }
+  .count { font-size: .9rem; color: var(--mute); margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.2; margin-bottom: 20px; padding: 0; text-wrap: balance; }
+  .opt { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin-bottom: 10px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; font-weight: 400; transition: border-color .15s ease, background .15s ease; }
+  .opt:hover { border-color: #b9c9c2; }
+  .opt input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--acc); flex: none; }
+  .opt:has(input:checked) { border-color: var(--acc); background: var(--acc-soft); }
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+  .q { display: none; }
+  .q.on { display: block; animation: rise .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rise { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .result { display: none; padding: 0 0 80px; }
+  .result.on { display: block; }
+  .score { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 4px; }
+  .score b { font-family: var(--serif); font-size: clamp(4rem, 14vw, 6rem); line-height: 1; color: var(--acc-ink); font-variant-numeric: tabular-nums; }
+  .score span { font-size: 1.3rem; color: var(--mute); }
+  .band-label { font-weight: 650; font-size: 1.1rem; margin-bottom: 26px; }
+  .bars { display: grid; gap: 10px; margin: 0 0 34px; }
+  .bar-row { display: grid; grid-template-columns: minmax(130px, 38%) 1fr 34px; align-items: center; gap: 12px; font-size: .93rem; }
+  .bar-row .track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar-row .track, .bar-row .fill { display: block; }
+  .bar-row .fill { height: 100%; background: var(--acc); border-radius: 99px; }
+  .bar-row.weak > span:first-child { color: #8a4a17; font-weight: 650; }
+  .bar-row .n { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .steps { list-style: none; padding: 0; margin: 0 0 36px; counter-reset: s; }
+  .steps li { position: relative; padding: 18px 0 18px 52px; border-bottom: 1px solid var(--line); }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .steps h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+  .steps p { margin: 0; color: var(--mute); }
+  .invite { background: var(--acc); color: #eef6f2; border-radius: 20px; padding: 30px 26px; margin-bottom: 30px; }
+  .invite h2 { color: #fff; font-size: clamp(1.5rem, 3.4vw, 2rem); }
+  .invite p { color: #dcebe5; }
+  .optin { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .optin h3 { margin-bottom: 8px; }
+  .note { font-size: .88rem; color: var(--mute); margin-top: 10px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap narrow">
+    <span class="brand"><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Remote-Ready Score</span>
+  </div>
+</header>
+
+<main class="wrap narrow">
+  <div class="intro" id="intro">
+    <h1>How ready are you for a remote job paid in dollars?</h1>
+    <p class="lead">10 quick questions, about 2 minutes. You get a score out of 100, your weakest areas, and the 3 next steps that matter most for you. Nothing is sent anywhere unless you choose to.</p>
+  </div>
+
+  <form class="quiz" id="quiz" novalidate>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <div class="count" id="count" aria-live="polite">Question 1 of 10</div>
+    <div id="questions"></div>
+    <p class="error" id="err" hidden>Choose one answer to continue.</p>
+    <div class="nav">
+      <button type="button" class="btn btn-ghost" id="back">Back</button>
+      <button type="button" class="btn" id="next">Next</button>
+    </div>
+  </form>
+
+  <section class="result" id="result" aria-live="polite" tabindex="-1">
+    <h2 style="margin-bottom:0">Your Remote-Ready Score</h2>
+    <div class="score"><b id="score">0</b><span>/ 100</span></div>
+    <p class="band-label" id="band"></p>
+
+    <h3>By area</h3>
+    <div class="bars" id="bars"></div>
+
+    <h3>Your 3 next steps</h3>
+    <ol class="steps" id="steps"></ol>
+
+    <div class="invite">
+      <h2>Want the full playbook?</h2>
+      <p>Remote-Ready SA covers every area above in 9 practical modules, with templates, a 30-day plan, and the SARB and SARS basics for getting paid. R699 once-off, 14-day money-back guarantee. Not a recruiter; no job guaranteed.</p>
+      <a class="btn btn-light" href="../" data-event="scorecard_to_jobs">Browse jobs open to South Africans</a>
+    </div>
+
+    <form class="optin" id="optin" action="{{OPTIN_FORM_ACTION}}" method="post" novalidate>
+      <h3>Email me my results and the weekly jobs list</h3>
+      <p class="small">Optional. Tick only what you want.</p>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <p class="error" id="email-err" hidden>Enter a valid email address.</p>
+      </div>
+      <input type="hidden" name="score" id="f-score">
+      <input type="hidden" name="weakest" id="f-weak">
+      <div class="field">
+        <label class="check"><input type="checkbox" name="consent_jobs" value="yes"> Send me the weekly list of SA-eligible remote jobs.</label>
+        <label class="check" style="margin-top:10px"><input type="checkbox" name="consent_course" value="yes"> Send me tips and offers about the Remote-Ready SA course.</label>
+        <p class="error" id="consent-err" hidden>Tick at least one box so we know what you'd like to receive.</p>
+      </div>
+      <button class="btn" type="submit">Send my results</button>
+      <p class="note">We use your email only for what you ticked, in line with POPIA. Every email has an unsubscribe link and we never sell your details. <a href="{{PRIVACY_URL}}">Privacy notice</a>.</p>
+      <p class="note" id="optin-msg" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap narrow">Remote-Ready SA, by OpenToSA. This score is a self-check, not a prediction of whether you will be hired.</div></footer>
+
+<script>
+(function () {
+  // Each question maps to one area and one course module. Points: 0 / 5 / 10.
+  var Q = [
+    { area: 'Target role', mod: 1, q: 'Do you know which remote role you are aiming for?',
+      a: ['Not yet, I just want "a remote job"', 'I have a few ideas', 'Yes, one clear role family that matches my experience'] },
+    { area: 'Finding SA-eligible jobs', mod: 1, q: 'When you see a "remote" job, can you tell if it accepts people in South Africa?',
+      a: ['No, I apply and hope', 'Sometimes; I check the location line', 'Yes: I filter for worldwide, EMEA or SA and look for EOR or SA staff'] },
+    { area: 'International CV', mod: 2, q: 'Is your CV set up for international recruiters?',
+      a: ['It has my ID number, age or photo, and lists duties', 'It is clean but mostly lists duties', 'Yes: one or two pages, results with numbers, time-zone line'] },
+    { area: 'LinkedIn', mod: 2, q: 'How would a recruiter find you on LinkedIn today?',
+      a: ['I have no profile or it is outdated', 'Profile exists but headline and About are generic', 'Clear headline with role and "remote", results in About, Open to work on'] },
+    { area: 'Applications', mod: 3, q: 'How do you apply and follow up?',
+      a: ['Lots of quick applications, no tracking', 'Some tailoring, occasional follow-up', 'Tailored message, tracker, follow-up after a week, referral asks'] },
+    { area: 'Remote interviews', mod: 4, q: 'How ready are you for a video interview with someone in another time zone?',
+      a: ['Not ready: no headset, never tested my setup', 'Mostly ready but I have not practised answers', 'Tested setup, time-zone confirmed in SAST, STAR stories prepared'] },
+    { area: 'Salary in USD', mod: 5, q: 'If a recruiter asked your salary expectation in dollars, what would you say?',
+      a: ["I would have no idea", 'I would guess a number', 'A researched USD range, already worked out in rand'] },
+    { area: 'Contracts', mod: 5, q: 'Do you know the difference between employee, contractor and EOR employment?',
+      a: ['No', 'Roughly', 'Yes, and I know which questions to ask before signing'] },
+    { area: 'Getting paid and tax', mod: 6, q: 'Do you know how foreign pay would reach your SA bank and what SARS expects?',
+      a: ['No idea', 'I know one option (e.g. PayPal) but not the costs or tax', 'I have compared routes on rand cost and know about provisional tax'] },
+    { area: 'Power and internet backup', mod: 8, q: 'If load-shedding hit during an interview, what would happen?',
+      a: ['I would drop off', 'My laptop has battery, but the router would go down', 'Router on backup power plus a mobile-data fallback'] }
+  ];
+  var STEPS = {
+    1: ['Pick one role family and filter for SA-eligible jobs', 'Choose the role closest to work you have already done. Then filter every ad by its location line: worldwide, EMEA or South Africa only. Course Module 1.'],
+    2: ['Rebuild your CV and LinkedIn for international readers', 'Remove ID number, age and photo. Add a time-zone line and rewrite duties as results with numbers. Update your LinkedIn headline. Module 2.'],
+    3: ['Apply fewer, better, and track everything', 'Two tailored applications a day, a referral note, and a follow-up after 5 to 7 business days. Log it all in a tracker. Module 3.'],
+    4: ['Make your interview setup and stories bulletproof', 'Test camera, headset and link a day before, confirm times in SAST, and prepare six STAR stories. Module 4.'],
+    5: ['Know your number in dollars and rand before the call', 'Collect five salary data points, convert at three exchange rates, and learn the employee vs contractor vs EOR questions. Module 5.'],
+    6: ['Choose how you will get paid, and learn the SARS basics', 'Get real quotes on receiving USD 2,000, and read up on provisional tax and the 30-day exchange-control point. Modules 6 and 7.'],
+    8: ['Keep your internet alive through load-shedding', 'Put the router on a mini UPS and keep a mobile-data fallback ready. Write a 4-line outage script. Module 8.']
+  };
+  var answers = new Array(Q.length).fill(null), i = 0;
+  var host = document.getElementById('questions');
+  host.innerHTML = Q.map(function (item, n) {
+    return '<fieldset class="q" id="q' + n + '"><legend>' + item.q + '</legend>' +
+      item.a.map(function (txt, k) {
+        return '<label class="opt"><input type="radio" name="q' + n + '" value="' + (k * 5) + '"><span>' + txt + '</span></label>';
+      }).join('') + '</fieldset>';
+  }).join('');
+
+  var err = document.getElementById('err'), back = document.getElementById('back'), next = document.getElementById('next');
+  host.addEventListener('change', function (e) {
+    var n = +e.target.name.slice(1); answers[n] = +e.target.value; err.hidden = true;
+  });
+  function show() {
+    document.querySelectorAll('.q').forEach(function (f, n) { f.classList.toggle('on', n === i); });
+    document.getElementById('count').textContent = 'Question ' + (i + 1) + ' of ' + Q.length;
+    document.getElementById('bar').style.width = (i / Q.length * 100) + '%';
+    back.style.visibility = i === 0 ? 'hidden' : 'visible';
+    next.textContent = i === Q.length - 1 ? 'See my score' : 'Next';
+  }
+  back.addEventListener('click', function () { if (i > 0) { i--; show(); } });
+  next.addEventListener('click', function () {
+    if (answers[i] === null) { err.hidden = false; return; }
+    if (i < Q.length - 1) { i++; show(); var f = document.querySelector('#q' + i + ' input'); if (f) f.focus(); }
+    else finish();
+  });
+
+  function finish() {
+    var total = answers.reduce(function (s, v) { return s + v; }, 0);
+    document.getElementById('quiz').hidden = true;
+    document.getElementById('intro').hidden = true;
+    var res = document.getElementById('result'); res.classList.add('on');
+    document.getElementById('score').textContent = total;
+    document.getElementById('band').textContent =
+      total >= 80 ? 'Strong foundation. Your next gains come from volume, referrals and negotiation.' :
+      total >= 50 ? 'Good start. A few gaps are likely costing you replies or offers.' :
+      'Early stage. Fixing the basics below will make every application count for more.';
+    document.getElementById('bars').innerHTML = Q.map(function (item, n) {
+      var v = answers[n];
+      return '<div class="bar-row' + (v === 0 ? ' weak' : '') + '"><span>' + item.area + '</span><span class="track"><span class="fill" style="width:' + (v * 10) + '%"></span></span><span class="n">' + v + '</span></div>';
+    }).join('');
+    // Weakest areas first (lowest score, then question order); one step per module, top 3.
+    var order = Q.map(function (item, n) { return { n: n, v: answers[n], mod: item.mod }; })
+      .sort(function (a, b) { return a.v - b.v || a.n - b.n; });
+    var seen = {}, picks = [];
+    order.forEach(function (o) { if (!seen[o.mod] && picks.length < 3) { seen[o.mod] = 1; picks.push(o); } });
+    document.getElementById('steps').innerHTML = picks.map(function (p) {
+      var s = STEPS[p.mod]; return '<li><h3>' + s[0] + '</h3><p>' + s[1] + '</p></li>';
+    }).join('');
+    document.getElementById('f-score').value = total;
+    document.getElementById('f-weak').value = picks.map(function (p) { return Q[p.n].area; }).join('; ');
+    res.focus(); window.scrollTo({ top: 0 });
+  }
+
+  // Opt-in: validates; refuses to post while the form action is still a placeholder.
+  document.getElementById('optin').addEventListener('submit', function (e) {
+    var f = e.target, ok = true;
+    var email = f.email.value.trim(), valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    document.getElementById('email-err').hidden = valid; if (!valid) ok = false;
+    var ticked = f.consent_jobs.checked || f.consent_course.checked;
+    document.getElementById('consent-err').hidden = ticked; if (!ticked) ok = false;
+    var msg = document.getElementById('optin-msg');
+    if (!ok) { e.preventDefault(); return; }
+    if (f.getAttribute('action').indexOf('{{') !== -1) {
+      e.preventDefault(); msg.hidden = false;
+      msg.textContent = 'Email sign-up is not connected yet. Your score above is complete; please check back soon.';
+    }
+  });
+  show();
+})();
+</script>
+</body>
+</html>

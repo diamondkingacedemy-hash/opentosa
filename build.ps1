@@ -56,7 +56,7 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
 '@
 
 function Cta() {
-    $html = ''
+    $html = "<section class=""cta""><h2>Are you remote-ready?</h2><p>Free 2-minute check: get your score and the 3 next steps to land a remote job from South Africa.</p><a class=""btn"" href=""$base/remote-ready-score/"">Get my score</a></section>"
     if ($cfg.newsletterAction) {
         $html += "<section class=""cta""><h2>New jobs open to SA, every Monday</h2><p>One email a week. Only roles you can actually get from South Africa.</p><form method=""post"" action=""$(E $cfg.newsletterAction)""><input type=""email"" name=""email"" required placeholder=""you@email.com"" aria-label=""Email address""><button class=""btn"">Get the list</button></form></section>"
     }
@@ -125,9 +125,13 @@ $body = @"
 "@
 Save (Join-Path $out 'index.html') (Page "$($cfg.name): remote and SA jobs open to South Africans" $cfg.tagline "$base/" $body)
 
+# --- static pages (pages\<name>\index.html -> site\<name>\) ---
+$pagesDir = Join-Path $root 'pages'
+if (Test-Path $pagesDir) { Copy-Item (Join-Path $pagesDir '*') $out -Recurse -Force }
+
 # --- sitemap, rss, robots ---
 $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
-$sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url>" +
+$sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url><url><loc>$base/remote-ready-score/</loc></url>" +
       (($items | ForEach-Object { "<url><loc>$base/jobs/$($_.slug).html</loc></url>" }) -join '') + '</urlset>'
 Save (Join-Path $out 'sitemap.xml') $sm
 $rss = "<?xml version=""1.0"" encoding=""UTF-8""?><rss version=""2.0""><channel><title>$(E $cfg.name)</title><link>$base/</link><description>$(E $cfg.tagline)</description>" +
