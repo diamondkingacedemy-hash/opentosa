@@ -20,12 +20,7 @@ jobs:
       - name: Ping IndexNow (Bing/Yandex) with new pages
         continue-on-error: true
         shell: bash
-        run: |
-          K=$(tr -d '
-' < indexnow.key)
-          URLS=$(tr -d '' < data/new-urls.txt | grep . | python -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin]))")
-          curl -s -o /dev/null -w "indexnow %{http_code}
-" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8"             -d "{\"host\":\"diamondkingacedemy-hash.github.io\",\"key\":\"$K\",\"keyLocation\":\"https://diamondkingacedemy-hash.github.io/opentosa/$K.txt\",\"urlList\":$URLS}"
+        run: bash indexnow.sh
       - name: Save state
         shell: bash
         run: |
