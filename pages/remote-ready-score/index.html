@@ -5,118 +5,213 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Remote-Ready Score: free 2-minute check for South Africans</title>
 <meta name="description" content="10 quick questions. Find out how ready you are to land a remote job paid in dollars from South Africa, and get your 3 next steps.">
+<meta name="theme-color" content="#14213d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="../assets/route.css">
 <style>
-  .intro { padding: 28px 0 40px; }
-  .intro h1 { max-width: 16ch; margin: 12px 0 16px; }
-  .quiz { padding: 0 0 72px; }
-  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 0 0 10px; }
-  .progress span { display: block; height: 100%; width: 0; background: var(--acc); border-radius: 99px; transition: width .4s cubic-bezier(.2,.8,.2,1); }
-  .count { font-size: .9rem; color: var(--mute); margin-bottom: 18px; font-variant-numeric: tabular-nums; }
-  fieldset { border: 0; padding: 0; margin: 0; }
-  legend { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.2; margin-bottom: 20px; padding: 0; text-wrap: balance; }
-  .opt { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin-bottom: 10px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; font-weight: 400; transition: border-color .15s ease, background .15s ease; }
-  .opt:hover { border-color: #b9c9c2; }
-  .opt input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--acc); flex: none; }
-  .opt:has(input:checked) { border-color: var(--acc); background: var(--acc-soft); }
-  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+  .nav a.btn, .nav a.btn:hover { color: var(--ink); }
+  body { background: var(--mist); }
+
+  /* Top band: a strip of poster sky with a ridge, the pass sits over it */
+  .sky { background: var(--sky); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+  .sky .land { position: absolute; inset: auto 0 0 0; z-index: -1; width: 100%; height: 120px; }
+  .sky .inner { padding: var(--s7) 0 150px; }
+  .sky h1 { font-size: clamp(2.6rem, 6.4vw, 4.8rem); max-width: 16ch; margin-bottom: var(--s4); color: #fff; }
+  .sky .lede { color: #e4edf7; margin: 0; }
+
+  .sky[hidden] + .narrow .pass { margin-top: var(--s6); }
+  .narrow { width: min(100% - 2 * var(--s4), 820px); margin-inline: auto; }
+
+  /* The boarding pass */
+  .pass { position: relative; margin-top: -110px; margin-bottom: var(--s8); background: var(--paper); border-radius: 10px; box-shadow: var(--shadow); display: grid; }
+  @media (min-width: 760px) { .pass { grid-template-columns: minmax(0, 1fr) 150px; } }
+  .pass:has(.stub[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .pass-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s3) var(--s5); background: var(--ink); color: #fff; border-radius: 10px 10px 0 0; font: 800 1rem/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+  .pass-head .count { color: var(--ochre); font-variant-numeric: tabular-nums; }
+  .pass-body { padding: var(--s6) var(--s5) var(--s6); }
+  @media (min-width: 760px) { .pass-body { padding: var(--s7) var(--s7) var(--s6); } }
+
+  /* Stub: one punch per question, and a rail that fills as you go */
+  .stub { position: relative; padding: var(--s4) var(--s5) var(--s5); border-top: 2px dashed var(--rule); }
+  .stub::before, .stub::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--mist); }
+  .stub::before { left: -12px; } .stub::after { right: -12px; }
+  @media (min-width: 760px) {
+    .stub { grid-column: 2; grid-row: 2; border-top: 0; border-left: 2px dashed var(--rule); padding: var(--s7) var(--s4); }
+    .stub::before, .stub::after { left: -13px; right: auto; }
+    .stub::before { top: -12px; } .stub::after { top: auto; bottom: -12px; }
+  }
+  .stub-label { display: block; font: 800 .85rem/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: var(--s3); }
+  .punches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; max-width: 320px; }
+  @media (min-width: 760px) { .punches { grid-template-columns: repeat(2, 22px); gap: 12px 18px; justify-content: center; max-width: none; } }
+  .punches li { aspect-ratio: 1; min-width: 14px; max-width: 22px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); transition: background .25s var(--ease), transform .25s var(--ease); }
+  .punches li.done { background: var(--mist); border-color: var(--ink-2); box-shadow: inset 0 2px 3px rgba(20, 33, 61, .35); }
+  .punches li.now { background: var(--ochre); transform: scale(1.12); }
+  .rail { position: relative; height: 6px; margin-top: var(--s4); background: var(--rule); border-radius: 3px; overflow: hidden; max-width: 320px; }
+  .rail span { display: block; height: 100%; width: 0; background: var(--green); transition: width .4s var(--ease); }
+  @media (min-width: 760px) { .rail { margin-inline: auto; max-width: 62px; } }
+
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font: 900 clamp(1.7rem, 4.4vw, 2.5rem)/1 var(--display); text-transform: uppercase; margin-bottom: var(--s5); padding: 0; text-wrap: balance; }
   .q { display: none; }
-  .q.on { display: block; animation: rise .35s cubic-bezier(.2,.8,.2,1); }
-  @keyframes rise { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .result { display: none; padding: 0 0 80px; }
+  .q.on { display: block; animation: slidein .4s var(--ease); }
+  @keyframes slidein { from { opacity: .3; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+  .opt { display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s4); margin-bottom: var(--s3); border: 2px solid var(--rule); border-radius: var(--r); cursor: pointer; font-weight: 500; font-size: 1rem; line-height: 1.45; transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: #9fb0c8; }
+  .opt input { appearance: none; flex: none; width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: #fff; cursor: pointer; }
+  .opt input:checked { background: var(--ochre); box-shadow: inset 0 0 0 4px #fff; }
+  .opt input:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; box-shadow: none; }
+  .opt input:checked:focus-visible { box-shadow: inset 0 0 0 4px #fff; }
+  .opt:has(input:checked) { border-color: var(--ink); background: var(--ochre-pale); }
+  .controls { display: flex; justify-content: space-between; gap: var(--s3); margin-top: var(--s5); }
+  .controls .btn.ghost { color: var(--ink); }
+  .controls .btn.ghost:hover { --bg: var(--mist); }
+  .error { color: var(--danger); font-weight: 600; margin: var(--s3) 0 0; }
+
+  /* Result: the stamped ticket */
+  .result { display: none; }
   .result.on { display: block; }
-  .score { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 4px; }
-  .score b { font-family: var(--serif); font-size: clamp(4rem, 14vw, 6rem); line-height: 1; color: var(--acc-ink); font-variant-numeric: tabular-nums; }
-  .score span { font-size: 1.3rem; color: var(--mute); }
-  .band-label { font-weight: 650; font-size: 1.1rem; margin-bottom: 26px; }
-  .bars { display: grid; gap: 10px; margin: 0 0 34px; }
-  .bar-row { display: grid; grid-template-columns: minmax(130px, 38%) 1fr 34px; align-items: center; gap: 12px; font-size: .93rem; }
-  .bar-row .track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .result:focus { outline: none; }
+  .result h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: var(--s3); }
+  .scoreline { position: relative; display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--s3) var(--s5); padding-bottom: var(--s5); margin-bottom: var(--s5); border-bottom: 2px dashed var(--rule); }
+  .score { display: flex; align-items: baseline; gap: var(--s2); }
+  .score b { font: 900 clamp(5rem, 18vw, 7.5rem)/.85 var(--display); color: var(--ink); }
+  .score span { font: 800 1.6rem/1 var(--display); color: var(--ink-2); }
+  .scoreline .stamp { font-size: 1.05rem; padding: 6px 12px; transform: rotate(-6deg); margin-bottom: var(--s3); }
+  .scoreline .stamp svg { width: 18px; height: 18px; }
+  .scoreline .stamp.mid { color: #7d4a10; border-color: #7d4a10; background: var(--ochre-pale); }
+  .scoreline .stamp.low { color: var(--danger); border-color: var(--danger); background: #f7e1dc; }
+  .band-label { font-weight: 600; font-size: 1.1rem; margin-bottom: var(--s6); max-width: 60ch; }
+  .result h3 { font-size: 1.5rem; }
+  .bars { display: grid; gap: 0; margin: 0 0 var(--s6); border-top: 2px solid var(--ink); }
+  .bar-row { display: grid; grid-template-columns: minmax(120px, 40%) 1fr 28px; align-items: center; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+  .bar-row .track { height: 10px; background: var(--mist); border-radius: 2px; overflow: hidden; }
   .bar-row .track, .bar-row .fill { display: block; }
-  .bar-row .fill { height: 100%; background: var(--acc); border-radius: 99px; }
-  .bar-row.weak > span:first-child { color: #8a4a17; font-weight: 650; }
-  .bar-row .n { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
-  .steps { list-style: none; padding: 0; margin: 0 0 36px; counter-reset: s; }
-  .steps li { position: relative; padding: 18px 0 18px 52px; border-bottom: 1px solid var(--line); }
-  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; font-weight: 700; }
-  .steps h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
-  .steps p { margin: 0; color: var(--mute); }
-  .invite { background: var(--acc); color: #eef6f2; border-radius: 20px; padding: 30px 26px; margin-bottom: 30px; }
-  .invite h2 { color: #fff; font-size: clamp(1.5rem, 3.4vw, 2rem); }
-  .invite p { color: #dcebe5; }
-  .optin { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
-  .optin h3 { margin-bottom: 8px; }
-  .note { font-size: .88rem; color: var(--mute); margin-top: 10px; }
+  .bar-row .fill { height: 100%; background: var(--green); }
+  .bar-row.weak > span:first-child { color: var(--danger); font-weight: 700; }
+  .bar-row .n { text-align: right; font: 800 1.1rem/1 var(--display); color: var(--ink-2); }
+  .steps { list-style: none; padding: 0; margin: 0 0 var(--s6); counter-reset: s; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 15px; top: 20px; bottom: 20px; width: 2px; background: var(--ink); opacity: .25; }
+  .steps li { position: relative; padding: var(--s3) 0 var(--s4) 52px; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 10px; width: 32px; height: 32px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); display: grid; place-items: center; font: 900 1.05rem/1 var(--display); }
+  .steps h3 { font: 700 1.05rem/1.35 var(--body); text-transform: none; margin-bottom: var(--s1); }
+  .steps p { margin: 0; color: var(--ink-2); }
+  .invite { background: var(--green); color: #fff; border-radius: var(--r); padding: var(--s6) var(--s5); margin-bottom: var(--s5); }
+  .invite h2 { color: #fff; margin-bottom: var(--s3); }
+  .invite p { color: #d9ebe2; max-width: 62ch; }
+  .optin { border: 2px solid var(--rule); border-radius: var(--r); padding: var(--s6) var(--s5); }
+  .optin h3 { font-size: 1.5rem; }
+  .check { display: flex; gap: var(--s3); align-items: flex-start; font-weight: 500; font-size: .98rem; cursor: pointer; }
+  .check input { appearance: none; flex: none; width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; padding: 0; border: 2px solid var(--ink); border-radius: 4px; background: #fff; cursor: pointer; }
+  .check input:checked { background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; border-color: var(--green); }
+  .check input:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; box-shadow: none; }
+  .note { font-size: .88rem; color: var(--ink-2); margin: var(--s3) 0 0; }
+  #optin-msg { font-weight: 600; color: var(--ink); }
+  .foot p { margin: 0; max-width: 60ch; }
+  .foot nav { display: flex; gap: var(--s4); flex-wrap: wrap; }
 </style>
 <link rel="icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/apple-touch-icon-180.png"><meta property="og:image" content="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/og-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/og-1200x630.png">
 </head>
 <body>
-<header class="top">
-  <div class="wrap narrow">
-    <span class="brand"><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Remote-Ready Score</span>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OpenToSA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="m"><circle cx="16" cy="16" r="14"/></clipPath></defs><circle cx="16" cy="16" r="15.2" fill="#fff"/><g clip-path="url(#m)"><rect width="32" height="32" fill="#d8902f"/><rect width="32" height="15" fill="#1d5c9e"/><path d="M0 15l7-5 5 3 6-6 6 5 8-3v6z" fill="#133f6e"/><path d="M14 15 9.5 32M18 15l4.5 17" stroke="#14213d" stroke-width="1.8"/><path d="M13 19.5h6M12 24h8M10.8 28.5h10.4" stroke="#14213d" stroke-width="1.5"/></g></svg>
+      OpenToSA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../">Jobs</a>
+      <a href="./" aria-current="page">Remote-Ready Score</a>
+      <a href="../recruiters/">For recruiters</a>
+      <a class="btn sm" href="../course/">Course</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap narrow">
-  <div class="intro" id="intro">
-    <h1>How ready are you for a remote job paid in dollars?</h1>
-    <p class="lead">10 quick questions, about 2 minutes. You get a score out of 100, your weakest areas, and the 3 next steps that matter most for you. Nothing is sent anywhere unless you choose to.</p>
+<main>
+  <div class="sky" id="intro">
+    <svg class="land" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 70 140 52 260 60 400 34 520 44 660 20 820 36 960 14 1120 34 1280 18 1440 30V120H0z" fill="#2a6aa8"/>
+      <path d="M0 92 90 80 170 86 250 62 320 66 380 50 460 54 520 74 640 70 720 46 800 42 860 64 960 70 1060 54 1160 60 1260 44 1360 52 1440 60V120H0z" fill="#133f6e"/>
+    </svg>
+    <div class="narrow inner">
+      <h1 class="arrive">How ready are you for a remote job paid in dollars?</h1>
+      <p class="lede arrive d2">10 quick questions, about 2 minutes. You get a score out of 100, your weakest areas, and the 3 next steps that matter most for you. Nothing is sent anywhere unless you choose to.</p>
+    </div>
   </div>
 
-  <form class="quiz" id="quiz" novalidate>
-    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-    <div class="count" id="count" aria-live="polite">Question 1 of 10</div>
-    <div id="questions"></div>
-    <p class="error" id="err" hidden>Choose one answer to continue.</p>
-    <div class="nav">
-      <button type="button" class="btn btn-ghost" id="back">Back</button>
-      <button type="button" class="btn" id="next">Next</button>
-    </div>
-  </form>
+  <div class="narrow">
+    <div class="pass">
+      <div class="pass-head" aria-hidden="true"><span>OpenToSA &middot; Remote-Ready Score</span></div>
 
-  <section class="result" id="result" aria-live="polite" tabindex="-1">
-    <h2 style="margin-bottom:0">Your Remote-Ready Score</h2>
-    <div class="score"><b id="score">0</b><span>/ 100</span></div>
-    <p class="band-label" id="band"></p>
+      <div class="pass-body">
+        <form class="quiz" id="quiz" novalidate>
+          <p class="sr-only" id="count" aria-live="polite">Question 1 of 10</p>
+          <div id="questions"></div>
+          <p class="error" id="err" hidden>Choose one answer to continue.</p>
+          <div class="controls">
+            <button type="button" class="btn ghost" id="back">Back</button>
+            <button type="button" class="btn" id="next">Next</button>
+          </div>
+        </form>
 
-    <h3>By area</h3>
-    <div class="bars" id="bars"></div>
+        <section class="result" id="result" aria-live="polite" tabindex="-1">
+          <h2>Your Remote-Ready Score</h2>
+          <div class="scoreline">
+            <div class="score"><b id="score">0</b><span>/ 100</span></div>
+            <span class="stamp" id="stamp"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="stamp-t">Checked</span></span>
+          </div>
+          <p class="band-label" id="band"></p>
 
-    <h3>Your 3 next steps</h3>
-    <ol class="steps" id="steps"></ol>
+          <h3>By area</h3>
+          <div class="bars" id="bars"></div>
 
-    <div class="invite">
-      <h2>Want the full playbook?</h2>
-      <p>Remote-Ready SA covers every area above in 9 practical modules, with templates, a 30-day plan, and the SARB and SARS basics for getting paid. The course opens soon; your score and next steps above are free. Not a recruiter; no job guaranteed.</p>
-      <a class="btn btn-light" href="../course/" data-event="scorecard_to_sales">See what's in the course</a>
-    </div>
+          <h3>Your 3 next steps</h3>
+          <ol class="steps" id="steps"></ol>
 
-    <form class="optin" id="optin" action="#" method="post" novalidate>
-      <h3>Get the weekly list of jobs open to South Africans</h3>
-      <p class="small">Optional. Tick only what you want.</p>
-      <div class="field">
-        <label for="email">Email address</label>
-        <input type="email" id="email" name="email" autocomplete="email" required>
-        <p class="error" id="email-err" hidden>Enter a valid email address.</p>
+          <div class="invite">
+            <h2>Want the full playbook?</h2>
+            <p>Remote-Ready SA covers every area above in 13 practical modules, with templates, a 30-day plan, and the SARB and SARS basics for getting paid. It costs R699 once and the PDF arrives straight after payment. Your score and next steps above stay free. We are not a recruiter, and no job is guaranteed.</p>
+            <a class="btn" href="../course/" data-event="scorecard_to_sales">See what's in the course</a>
+          </div>
+
+          <form class="optin" id="optin" action="#" method="post" novalidate>
+            <h3>Get the weekly list of jobs open to South Africans</h3>
+            <p class="small">Optional. Tick only what you want.</p>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <p class="error" id="email-err" hidden>Enter a valid email address.</p>
+            </div>
+            <input type="hidden" name="score" id="f-score">
+            <input type="hidden" name="weakest" id="f-weak">
+            <div class="field">
+              <label class="check"><input type="checkbox" name="consent_jobs" value="yes"> Send me the weekly list of SA-eligible remote jobs.</label>
+              <label class="check" style="margin-top:10px"><input type="checkbox" name="consent_course" value="yes"> Send me tips and offers about the Remote-Ready SA course.</label>
+              <p class="error" id="consent-err" hidden>Tick at least one box so we know what you'd like to receive.</p>
+            </div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <button class="btn dark" type="submit">Join the list</button>
+            <p class="note">We use your email only for what you ticked, in line with POPIA. Every email has an unsubscribe link and we never sell your details. <a href="../legal/privacy/">Privacy notice</a>.</p>
+            <p class="note" id="optin-msg" role="status" hidden></p>
+          </form>
+        </section>
       </div>
-      <input type="hidden" name="score" id="f-score">
-      <input type="hidden" name="weakest" id="f-weak">
-      <div class="field">
-        <label class="check"><input type="checkbox" name="consent_jobs" value="yes"> Send me the weekly list of SA-eligible remote jobs.</label>
-        <label class="check" style="margin-top:10px"><input type="checkbox" name="consent_course" value="yes"> Send me tips and offers about the Remote-Ready SA course.</label>
-        <p class="error" id="consent-err" hidden>Tick at least one box so we know what you'd like to receive.</p>
+
+      <div class="stub" id="stub" aria-hidden="true">
+        <span class="stub-label">Stops <span id="stop-n">1</span>/10</span>
+        <ol class="punches" id="punches"></ol>
+        <div class="rail"><span id="bar"></span></div>
       </div>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <button class="btn" type="submit">Join the list</button>
-      <p class="note">We use your email only for what you ticked, in line with POPIA. Every email has an unsubscribe link and we never sell your details. <a href="../legal/privacy/">Privacy notice</a>.</p>
-      <p class="note" id="optin-msg" role="status" hidden></p>
-    </form>
-  </section>
+    </div>
+  </div>
 </main>
 
-<footer><div class="wrap narrow">Remote-Ready SA, by OpenToSA. This score is a self-check, not a prediction of whether you will be hired.</div></footer>
+<footer class="foot">
+  <div class="wrap">
+    <p>Remote-Ready SA, by OpenToSA. This score is a self-check, not a prediction of whether you will be hired.</p>
+    <nav aria-label="Legal"><a href="../legal/terms/">Terms</a><a href="../legal/refunds/">Refunds</a><a href="../legal/privacy/">Privacy</a></nav>
+  </div>
+</footer>
 
 <script>
 (function () {
@@ -160,17 +255,26 @@
         return '<label class="opt"><input type="radio" name="q' + n + '" value="' + (k * 5) + '"><span>' + txt + '</span></label>';
       }).join('') + '</fieldset>';
   }).join('');
+  var punches = document.getElementById('punches');
+  punches.innerHTML = Q.map(function () { return '<li></li>'; }).join('');
 
   var err = document.getElementById('err'), back = document.getElementById('back'), next = document.getElementById('next');
   host.addEventListener('change', function (e) {
-    var n = +e.target.name.slice(1); answers[n] = +e.target.value; err.hidden = true;
+    var n = +e.target.name.slice(1); answers[n] = +e.target.value; err.hidden = true; paintPunches();
   });
+  function paintPunches() {
+    Array.prototype.forEach.call(punches.children, function (li, n) {
+      li.className = n === i ? 'now' : (answers[n] !== null ? 'done' : '');
+    });
+    document.getElementById('stop-n').textContent = i + 1;
+  }
   function show() {
     document.querySelectorAll('.q').forEach(function (f, n) { f.classList.toggle('on', n === i); });
     document.getElementById('count').textContent = 'Question ' + (i + 1) + ' of ' + Q.length;
     document.getElementById('bar').style.width = (i / Q.length * 100) + '%';
     back.style.visibility = i === 0 ? 'hidden' : 'visible';
     next.textContent = i === Q.length - 1 ? 'See my score' : 'Next';
+    paintPunches();
   }
   back.addEventListener('click', function () { if (i > 0) { i--; show(); } });
   next.addEventListener('click', function () {
@@ -183,12 +287,16 @@
     var total = answers.reduce(function (s, v) { return s + v; }, 0);
     document.getElementById('quiz').hidden = true;
     document.getElementById('intro').hidden = true;
+    document.getElementById('stub').hidden = true;
     var res = document.getElementById('result'); res.classList.add('on');
     document.getElementById('score').textContent = total;
     document.getElementById('band').textContent =
       total >= 80 ? 'Strong foundation. Your next gains come from volume, referrals and negotiation.' :
       total >= 50 ? 'Good start. A few gaps are likely costing you replies or offers.' :
       'Early stage. Fixing the basics below will make every application count for more.';
+    var stamp = document.getElementById('stamp');
+    stamp.className = 'stamp' + (total >= 80 ? '' : total >= 50 ? ' mid' : ' low');
+    document.getElementById('stamp-t').textContent = total >= 80 ? 'Strong foundation' : total >= 50 ? 'Good start' : 'Early stage';
     document.getElementById('bars').innerHTML = Q.map(function (item, n) {
       var v = answers[n];
       return '<div class="bar-row' + (v === 0 ? ' weak' : '') + '"><span>' + item.area + '</span><span class="track"><span class="fill" style="width:' + (v * 10) + '%"></span></span><span class="n">' + v + '</span></div>';
@@ -211,6 +319,7 @@
     var f = e.target, ok = true;
     var email = f.email.value.trim(), valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     document.getElementById('email-err').hidden = valid; if (!valid) ok = false;
+    f.email.setAttribute('aria-invalid', valid ? 'false' : 'true');
     var ticked = f.consent_jobs.checked || f.consent_course.checked;
     document.getElementById('consent-err').hidden = ticked; if (!ticked) ok = false;
     var msg = document.getElementById('optin-msg');

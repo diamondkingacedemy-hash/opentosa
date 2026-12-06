@@ -3,262 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SA Hiring Signals for Recruiters</title>
-<meta name="description" content="Every weekday morning: the South African companies that just started hiring in your niche and city. One agency per territory. R5,000/month, 7-day free trial.">
+<title>SA Hiring Signals for Recruitment Agencies · OpenToSA</title>
+<meta name="description" content="Every weekday morning: the South African employers that just opened roles in your niche and city, as an email and a CSV. R5,000/month per territory, 7-day trial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/route.css">
+<link rel="icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/signals/favicon.svg" type="image/svg+xml">
 <style>
-  :root { --ink:#14213d; --muted:#5b6475; --line:#e3e1da; --bg:#f7f6f2; --card:#fff; --green:#0b6e4f; --amber:#b54708; --blue:#3b5bdb; --soft:#eef3ef; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
-  a { color:inherit; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 16px; }
-  .mono { font-family:"IBM Plex Mono", monospace; }
-  nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; font-size:15px; }
-  nav b { font-weight:700; letter-spacing:-.01em; }
-  nav a { text-decoration:none; color:var(--muted); }
-  section { padding:64px 0; border-top:1px solid var(--line); }
-  .eyebrow { font:500 12px/1 "IBM Plex Mono", monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
-  h1 { font-size:clamp(32px,5.2vw,54px); line-height:1.08; letter-spacing:-.02em; margin:0 0 16px; max-width:17ch; }
-  h2 { font-size:clamp(24px,3.4vw,34px); line-height:1.2; letter-spacing:-.01em; margin:0 0 16px; max-width:24ch; }
-  h3 { font-size:22px; line-height:1.3; margin:0 0 6px; }
-  p { margin:0 0 14px; max-width:64ch; }
-  .muted { color:var(--muted); }
-  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:40px; padding:40px 0 72px; align-items:start; }
-  .checker { background:var(--card); border:1px solid var(--line); padding:24px; }
-  .checker label { display:block; font-size:14px; font-weight:600; margin:0 0 6px; }
-  select, input { width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1px solid #cfccc3; border-radius:4px; background:#fff; color:var(--ink); margin-bottom:14px; }
-  select:focus-visible, input:focus-visible, .btn:focus-visible { outline:3px solid #8fb8ff; outline-offset:2px; }
-  .result { min-height:72px; padding:12px 14px; background:var(--soft); border-left:4px solid var(--green); font-size:15px; margin-bottom:16px; }
-  .result.taken { background:#fbeee6; border-color:var(--amber); }
-  .result.unknown { background:#eef0f6; border-color:var(--blue); }
-  .btn { display:block; text-align:center; padding:13px 18px; border-radius:4px; font-weight:600; text-decoration:none; margin-bottom:10px; }
-  .btn-main { background:var(--ink); color:#fff; }
-  .btn-alt { border:1px solid var(--ink); color:var(--ink); background:transparent; }
-  .small { font-size:13px; color:var(--muted); }
-  .rows { display:grid; gap:12px; margin-top:20px; }
-  .row { background:var(--card); border:1px solid var(--line); padding:16px 18px; display:grid; grid-template-columns:1fr auto; gap:4px 16px; }
-  .row .co { font-weight:600; font-size:18px; }
-  .row .meta { font-size:14px; color:var(--muted); grid-column:1 / -1; }
-  .badge { display:inline-block; padding:2px 8px; border-radius:3px; color:#fff; font:600 11px "IBM Plex Mono", monospace; white-space:nowrap; align-self:start; }
-  .b-new { background:var(--green); } .b-spike { background:var(--amber); } .b-role { background:var(--blue); }
-  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; counter-reset:s; }
-  .step::before { counter-increment:s; content:"0" counter(s); display:block; font:600 14px "IBM Plex Mono", monospace; color:var(--green); margin-bottom:8px; }
-  .fields { display:grid; grid-template-columns:repeat(2,1fr); gap:6px 32px; padding:0; list-style:none; margin:16px 0 20px; }
-  .fields li { padding:8px 0; border-bottom:1px solid var(--line); font-size:15px; }
-  .fields code { font:500 14px "IBM Plex Mono", monospace; color:var(--green); }
-  .calc { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
-  .calc-out { background:var(--ink); color:#fff; padding:24px; }
-  .calc-out .big { font:600 clamp(28px,4vw,40px)/1.1 "IBM Plex Mono", monospace; display:block; margin:4px 0 14px; }
-  .calc-out .line { display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,.18); padding:8px 0; font-size:15px; }
-  .proof { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:16px; }
-  .proof div { background:var(--card); border:1px solid var(--line); padding:18px; }
-  .proof b { display:block; font:600 30px/1.1 "IBM Plex Mono", monospace; }
-  .proof span { font-size:14px; color:var(--muted); }
-  .price { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
-  .price-card { background:var(--card); border:2px solid var(--ink); padding:28px; }
-  .price-card .amt { font:600 44px/1 "IBM Plex Mono", monospace; }
-  .price-card ul { padding-left:20px; margin:14px 0 20px; }
-  details { border-bottom:1px solid var(--line); padding:14px 0; }
-  summary { font-weight:600; cursor:pointer; }
-  details p { margin:10px 0 0; }
-  footer { padding:32px 0 56px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
-  @media (max-width:860px) {
-    .hero, .calc, .price { grid-template-columns:1fr; }
-    .steps { grid-template-columns:1fr; }
-    .proof { grid-template-columns:repeat(2,1fr); }
-    .fields { grid-template-columns:1fr; }
+  /* Hero: denser than the job-seeker poster */
+  .poster .inner { padding: var(--s6) 0 clamp(130px, 14vw, 200px); display: grid; grid-template-columns: 1.25fr .75fr; gap: var(--s7); align-items: end; }
+  .poster h1 { font-size: clamp(2.6rem, 5.2vw, 4.5rem); max-width: 17ch; margin-bottom: var(--s5); }
+  .poster .lede { margin-bottom: var(--s5); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--s3); margin-bottom: var(--s4); }
+  .card-note { font-size: .92rem; color: #e4edf7; max-width: 52ch; margin: 0; }
+  .ticket { width: 100%; max-width: 360px; justify-self: end; }
+  .ticket .fare { font: 800 .85rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+  .ticket .num small { font-size: .4em; letter-spacing: .02em; }
+  .ticket dl { margin: var(--s3) 0 0; display: grid; grid-template-columns: auto 1fr; gap: var(--s2) var(--s4); border-top: 2px dashed rgba(20,33,61,.35); padding-top: var(--s4); font-size: .95rem; }
+  .ticket dt { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; }
+  .ticket dd { margin: 0; align-self: center; line-height: 1.3; }
+  @media (max-width: 860px) {
+    .poster .inner { grid-template-columns: 1fr; gap: var(--s6); }
+    .ticket { justify-self: start; }
   }
-.checker h2{font-size:22px;line-height:1.25;margin:0 0 .6rem}
+
+  /* Departures board */
+  .board-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s5); margin-bottom: var(--s5); }
+  .board-head h2 { margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s4); }
+  .filters .field { margin: 0; min-width: 200px; }
+  .board { background: var(--ink); border-radius: var(--r); padding: var(--s2); box-shadow: var(--shadow); }
+  .board .timetable { border-radius: 4px; overflow: hidden; }
+  .board .timetable caption { background: var(--ink); color: #fff; padding: var(--s3) var(--s4) var(--s4); font-size: 1.35rem; }
+  .board .timetable caption span { display: block; font: 400 .9rem/1.4 var(--body); text-transform: none; color: #cfd9e8; margin-top: var(--s2); }
+  .timetable td.emp b { display: block; font-weight: 700; }
+  .timetable td.emp span, .timetable td .sub { display: block; font-size: .85rem; color: var(--ink-2); }
+  .timetable td.n { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--sky-deep); text-align: right; }
+  .timetable th.n { text-align: right; }
+  .flag { display: inline-block; padding: 3px 8px; border-radius: 3px; font: 800 .78rem/1.1 var(--display); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .flag.spike { background: var(--ochre); color: var(--ink); }
+  .flag.newco { background: var(--green); color: #fff; }
+  .flag.role { background: var(--sky-pale); color: var(--sky-deep); }
+  .board-empty td { text-align: center; color: var(--ink-2); padding: var(--s6) var(--s4); }
+  .readout { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r); padding: var(--s4) var(--s5); }
+  .readout p { margin: 0; }
+  @media (max-width: 720px) {
+    .filters, .filters .field { width: 100%; }
+    .board .timetable caption { display: block; }
+    .timetable td.n { text-align: left; font-size: 1.15rem; }
+    .timetable td[data-l]::before { content: attr(data-l) " "; font: 800 .75rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-right: 6px; }
+    .timetable td.emp b { font-size: 1.1rem; }
+  }
+
+  /* Anatomy: one real row, labelled */
+  .slip { background: var(--paper); color: var(--ink); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+  .slip header { background: var(--sky); color: #fff; padding: var(--s4) var(--s5); font: 900 1.4rem/1 var(--display); text-transform: uppercase; display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
+  .slip header span { font: 600 .9rem/1.2 var(--body); text-transform: none; color: #e4edf7; align-self: center; }
+  .slip dl { margin: 0; display: grid; grid-template-columns: minmax(110px, auto) 1fr; }
+  .slip dt, .slip dd { padding: var(--s3) var(--s5); border-bottom: 1px solid var(--rule); margin: 0; }
+  .slip dt { font: 800 .82rem/1.6 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); background: var(--mist); }
+  .slip dd b { font-weight: 700; }
+  .signals { list-style: none; padding: 0; margin: var(--s5) 0 0; display: grid; gap: var(--s4); }
+  .signals li { display: grid; grid-template-columns: 130px 1fr; gap: var(--s4); align-items: baseline; }
+  @media (max-width: 480px) { .signals li { grid-template-columns: 1fr; gap: var(--s1); } .slip dl { grid-template-columns: 1fr; } .slip dt { padding-bottom: 0; border: 0; } }
+
+  /* Use cases: timetable stops, not cards */
+  .stops { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+  .stops li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s3) var(--s7); padding: var(--s5) 0; border-bottom: 1px solid var(--rule); }
+  .stops h3 { margin: 0; }
+  .stops p { margin: 0; color: var(--ink-2); max-width: 60ch; }
+  @media (max-width: 720px) { .stops li { grid-template-columns: 1fr; } }
+
+  /* Delivery */
+  .not { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--rule); }
+
+  /* Scale */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--s5) var(--s6); margin: 0 0 var(--s6); }
+  .facts div { border-top: 2px solid rgba(255,255,255,.4); padding-top: var(--s3); }
+  .facts .num { display: block; font-size: clamp(2.4rem, 4.4vw, 3.4rem); line-height: 1; color: #fff; }
+  .facts p { margin: var(--s2) 0 0; font-size: .97rem; }
+  .station.green a { color: #fff; }
+
+  /* Price */
+  .fare-card { background: var(--paper); color: var(--ink); border-radius: var(--r); padding: var(--s6); position: relative; }
+  .fare-card .num { font-size: clamp(3.4rem, 7vw, 5rem); line-height: .9; display: block; }
+  .fare-card .per { font: 800 1.1rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); display: block; margin: var(--s2) 0 var(--s5); }
+  .fare-card .btn { width: 100%; margin-bottom: var(--s3); }
+  .terr { width: 100%; border-collapse: collapse; font-size: .95rem; background: transparent; }
+  .terr th { text-align: left; font: 800 .8rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: #cfd9e8; padding: var(--s2) var(--s3); border-bottom: 2px solid rgba(255,255,255,.35); }
+  .terr td { padding: var(--s2) var(--s3); border-bottom: 1px solid rgba(255,255,255,.14); color: #fff; }
+  .terr td.c { font-family: var(--display); font-weight: 800; font-size: 1.1rem; text-align: right; }
+  .terr th.c { text-align: right; }
+  @media (max-width: 480px) { .terr .co { display: none; } .terr th, .terr td { padding: var(--s2); } }
+  .terr-wrap { max-height: 420px; overflow: auto; border-radius: var(--r); }
+
+  /* Request form */
+  #request .panel { max-width: 640px; }
+  .consent { display: flex; gap: var(--s3); align-items: flex-start; font-weight: 400; font-size: .92rem; color: var(--ink-2); }
+  .consent input { width: 22px; min-height: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--green); }
+
+  .foot p { margin: 0 0 var(--s2); }
+  .nav a.btn, .nav a.btn:hover { color: var(--ink); }
+  @media (min-width: 721px) { .timetable td[data-l="Posted"] { white-space: nowrap; } }
+  main section[id] { scroll-margin-top: 64px; }
 </style>
-<link rel="icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/signals/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/signals/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/signals/apple-touch-icon-180.png"><meta property="og:image" content="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/signals/og-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/signals/og-1200x630.png">
 </head>
 <body>
-<div class="wrap">
-  <nav><b>SA Hiring Signals</b><a href="sample.html">See today's sample</a></nav>
 
-  <!-- 1. HERO + TERRITORY CHECKER -->
-  <div class="hero">
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#d8902f" stroke-width="4"/><rect x="2" y="13" width="28" height="6" fill="#1d5c9e"/></svg>
+      OpenToSA
+    </a>
+    <nav class="nav" aria-label="Recruiter feed">
+      <a href="#sample">Today's sample</a>
+      <a href="#price">Price</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn sm" href="https://whop.com/checkout/plan_M1JlxP9Qo15xQ">Start trial</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="poster" aria-labelledby="hero-h">
+  <svg class="land" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 150 L120 118 L230 140 L360 92 L470 130 L600 104 L720 136 L860 86 L990 128 L1120 100 L1250 132 L1360 108 L1440 120 V300 H0Z" fill="#133f6e"/>
+    <path d="M0 196 C220 176 420 200 640 186 S1080 170 1440 190 V300 H0Z" fill="#d8902f"/>
+    <path d="M0 236 C300 226 620 240 940 230 S1300 226 1440 232 V300 H0Z" fill="#a9661a"/>
+    <rect x="0" y="262" width="1440" height="38" fill="#14213d"/>
+    <g fill="#d8902f" opacity=".85"><rect x="0" y="268" width="1440" height="3"/><rect x="0" y="286" width="1440" height="3"/></g>
+    <g fill="#3c4a66"><rect x="10" y="264" width="6" height="30"/><rect x="50" y="264" width="6" height="30"/><rect x="90" y="264" width="6" height="30"/><rect x="130" y="264" width="6" height="30"/><rect x="170" y="264" width="6" height="30"/><rect x="210" y="264" width="6" height="30"/><rect x="250" y="264" width="6" height="30"/><rect x="290" y="264" width="6" height="30"/><rect x="330" y="264" width="6" height="30"/><rect x="370" y="264" width="6" height="30"/><rect x="410" y="264" width="6" height="30"/><rect x="450" y="264" width="6" height="30"/><rect x="490" y="264" width="6" height="30"/><rect x="530" y="264" width="6" height="30"/><rect x="570" y="264" width="6" height="30"/><rect x="610" y="264" width="6" height="30"/><rect x="650" y="264" width="6" height="30"/><rect x="690" y="264" width="6" height="30"/><rect x="730" y="264" width="6" height="30"/><rect x="770" y="264" width="6" height="30"/><rect x="810" y="264" width="6" height="30"/><rect x="850" y="264" width="6" height="30"/><rect x="890" y="264" width="6" height="30"/><rect x="930" y="264" width="6" height="30"/><rect x="970" y="264" width="6" height="30"/><rect x="1010" y="264" width="6" height="30"/><rect x="1050" y="264" width="6" height="30"/><rect x="1090" y="264" width="6" height="30"/><rect x="1130" y="264" width="6" height="30"/><rect x="1170" y="264" width="6" height="30"/><rect x="1210" y="264" width="6" height="30"/><rect x="1250" y="264" width="6" height="30"/><rect x="1290" y="264" width="6" height="30"/><rect x="1330" y="264" width="6" height="30"/><rect x="1370" y="264" width="6" height="30"/><rect x="1410" y="264" width="6" height="30"/></g>
+  </svg>
+  <div class="wrap inner">
     <div>
-      <h1>For SA recruitment agencies: the companies that started hiring in your niche, every weekday morning.</h1>
-      <p class="muted">We read the public careers pages of South African employers every morning. You get the companies that opened new roles since yesterday in your niche and your city, with a link to each job post. One agency per territory.</p>
-      <p class="small">R5,000/month · 7-day free trial · pay nothing if you cancel before day 7 · cancel with 30 days' notice</p>
+      <h1 id="hero-h" class="arrive">Know which SA employers are hiring before your competitors call them.</h1>
+      <p class="lede arrive d2">Every weekday morning you get the South African companies that just opened roles in your niche and city, with a link to each job ad. Call them first. One agency per territory.</p>
+      <div class="hero-ctas arrive d3">
+        <a class="btn lg" href="https://whop.com/checkout/plan_M1JlxP9Qo15xQ">Start 7-day trial</a>
+        <a class="btn lg ghost" href="#sample">See today's sample</a>
+      </div>
+      <p class="card-note">The trial runs on Whop, and Whop asks for a card to start it. Cancel inside the 7 days if the feed is not worth R5,000 a month to you.</p>
     </div>
-    <div class="checker" id="checker">
-      <h2>Is your territory free?</h2>
-      <label for="niche">Niche</label>
-      <select id="niche"></select>
-      <label for="city">City</label>
-      <select id="city"></select>
-      <div class="result" id="result" aria-live="polite">Pick a niche and city.</div>
-      <a class="btn btn-main" id="cta-trial" href="#">Start 7-day free trial</a>
-      <a class="btn btn-alt" id="cta-sample" href="#">Send me today's 3 for free</a>
-      <p class="small">No form yet: both buttons open an email to us with your territory filled in.</p>
-    </div>
-  </div>
-</div>
-
-<!-- 2. TODAY'S SAMPLE -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Today's sample · <span id="sample-date"></span></div>
-    <h2>3 companies worth calling this morning</h2>
-    <p class="muted">Real rows from today's run for <b id="sample-label">your territory</b>. Change the niche above to see another list. <a href="sample.html">3 per niche on the sample page.</a></p>
-    <div class="rows" id="sample-rows"><p class="muted">Sample data did not load.</p></div>
-  </div>
-</section>
-
-<!-- 3. HOW IT WORKS -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">How it works</div>
-    <h2>It arrives in your inbox each weekday morning, with nothing to log in to or set up.</h2>
-    <div class="steps">
-      <div class="step"><h3>Choose a niche and city</h3><p class="muted">IT &amp; software, finance, sales, marketing, engineering, customer service or HR, in Johannesburg, Cape Town, Durban or Pretoria.</p></div>
-      <div class="step"><h3>We watch SA employers daily</h3><p class="muted">Careers pages of banks, insurers, fintechs, retailers, telcos, BPOs and tech firms, read every morning. New roles and hiring spikes are flagged.</p></div>
-      <div class="step"><h3>Email + CSV every weekday morning</h3><p class="muted">A short digest grouped by company, spikes first, plus a CSV for your CRM or spreadsheet.</p></div>
+    <div class="ticket arrive d3" aria-label="Fare and today's run">
+      <span class="fare">One territory, per month</span>
+      <span class="num">R5,000</span>
+      <dl id="hero-counts">
+        <dt>94</dt><dd>SA employers read every morning</dd>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- 4. WHAT'S IN EACH ROW -->
-<section>
+<div class="route">
+
+<section class="station" id="sample" aria-labelledby="sample-h">
   <div class="wrap">
-    <div class="eyebrow">What's in each row</div>
-    <h2>Company-level signals you can act on before the ad hits the job boards' front page</h2>
-    <ul class="fields">
-      <li><code>signal</code> NEW COMPANY · HIRING SPIKE · NEW ROLE</li>
-      <li><code>company</code> the employer's name</li>
-      <li><code>role_title</code> the exact role opened</li>
-      <li><code>city</code> and the location as posted</li>
-      <li><code>posted</code> date the role went live</li>
-      <li><code>job_url</code> link to the employer's own post</li>
-      <li><code>niche</code> our classification of the role</li>
-      <li><code>source</code> the careers system it came from</li>
-    </ul>
-    <a class="btn btn-alt" style="display:inline-block" id="cta-csv" href="#">Email me a sample CSV for my territory</a>
+    <div class="board-head">
+      <h2 id="sample-h">Departures</h2>
+      <div class="filters">
+        <div class="field"><label for="f-niche">Niche</label><select id="f-niche"><option value="">All niches</option></select></div>
+        <div class="field"><label for="f-city">City</label><select id="f-city"><option value="">All cities</option></select></div>
+      </div>
+    </div>
+    <div class="board">
+      <table class="timetable">
+        <caption id="board-cap">Hiring now<span>Sample data did not load. Open this page from a web server next to sample-data.js.</span></caption>
+        <thead><tr><th scope="col">Employer</th><th scope="col">Niche</th><th scope="col">City</th><th scope="col" class="n">New roles</th><th scope="col">Example role</th><th scope="col">Posted</th><th scope="col">Signal</th></tr></thead>
+        <tbody id="board-rows"></tbody>
+      </table>
+    </div>
+    <div class="readout" aria-live="polite">
+      <p id="readout">Pick a niche and a city to see your territory.</p>
+      <a class="btn dark sm" id="readout-cta" href="https://whop.com/checkout/plan_M1JlxP9Qo15xQ">Start 7-day trial</a>
+    </div>
+    <p class="small" style="margin-top:var(--s4)">This is a fixed snapshot, not a live feed: up to 3 companies per niche from one morning's run. Your digest lists every new role in your territory. <a href="sample.html">Full sample digest</a>.</p>
   </div>
 </section>
 
-<!-- 5. THE MATH -->
-<section>
-  <div class="wrap calc">
+<section class="station alt" aria-labelledby="anat-h">
+  <div class="wrap grid2">
     <div>
-      <div class="eyebrow">The math</div>
-      <h2>One placement pays for the year</h2>
-      <p class="muted">Fees vary by agency and role. Put in your own numbers.</p>
-      <label for="salary"><b>Typical annual package (R)</b></label>
-      <input id="salary" type="number" inputmode="numeric" min="0" step="10000" value="400000">
-      <label for="fee"><b>Your placement fee (%)</b></label>
-      <input id="fee" type="number" inputmode="decimal" min="0" max="50" step="1" value="15">
-      <label for="placements"><b>Extra placements a year from the feed</b></label>
-      <input id="placements" type="number" inputmode="numeric" min="0" step="1" value="1">
-    </div>
-    <div class="calc-out" aria-live="polite">
-      <span class="small" style="color:#c9cfdb">Fee income from the feed</span>
-      <span class="big" id="out-income">R60,000</span>
-      <div class="line"><span>Feed cost for 12 months</span><span class="mono">R60,000</span></div>
-      <div class="line"><span>One placement fee</span><span class="mono" id="out-one">R60,000</span></div>
-      <div class="line"><span>Months of feed one placement covers</span><span class="mono" id="out-months">12.0</span></div>
-      <div class="line"><span>Net after a year of the feed</span><span class="mono" id="out-net">R0</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. EXCLUSIVITY -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Exclusivity</div>
-    <h2>One agency per niche + city. Nobody else in your territory gets your list.</h2>
-    <p class="muted">When you start a trial, the territory is held for you for 7 days. If you subscribe, it stays yours for as long as you pay. If you don't, it opens again for the next agency on the waitlist. Want more ground? Add another city or niche as a second territory.</p>
-  </div>
-</section>
-
-<!-- 7. PROOF (real counts only) -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Coverage today · <span id="proof-date"></span></div>
-    <h2>What the feed sees right now</h2>
-    <p class="muted">Live counts from this morning's run. We're new, so no logos or testimonials yet. We'd rather show you the data.</p>
-    <div class="proof" id="proof"></div>
-  </div>
-</section>
-
-<!-- 8 + 9. PRICE + GUARANTEE -->
-<section id="price">
-  <div class="wrap price">
-    <div class="price-card">
-      <div class="eyebrow">One territory</div>
-      <div class="amt">R5,000<span class="small"> /month</span></div>
-      <ul>
-        <li>Daily email digest + CSV, 1 niche + 1 city</li>
-        <li>Exclusive to your agency</li>
-        <li>Month to month, cancel with 30 days' notice</li>
-        <li>Card payment, invoice monthly</li>
+      <h2 id="anat-h">What lands in your inbox</h2>
+      <p class="lede">One short email per territory, spikes first, grouped by company. The same rows come as a CSV you can open in Excel or import into your CRM yourself.</p>
+      <ul class="signals">
+        <li><span><span class="flag spike">Hiring spike</span></span><span>3 or more new roles from one employer in one run, or its open SA roles up 50% (and at least 3). A hiring push worth a call today.</span></li>
+        <li><span><span class="flag newco">New company</span></span><span>The first SA role we have ever seen from that employer. A door that was shut yesterday.</span></li>
+        <li><span><span class="flag role">New role</span></span><span>Any other opening, first seen this morning.</span></li>
       </ul>
-      <a class="btn btn-main" id="cta-trial-2" href="#">Start 7-day free trial</a>
-      <a class="small" id="cta-call" href="#">Prefer to talk? Book 15 minutes</a>
+    </div>
+    <article class="slip" aria-label="One row from the sample run">
+      <header>M-KOPA <span>One row, as it appears in the digest</span></header>
+      <dl>
+        <dt>Signal</dt><dd><span class="flag spike">Hiring spike</span></dd>
+        <dt>Company</dt><dd><b>M-KOPA</b>, fintech</dd>
+        <dt>Role</dt><dd>Senior Backend Engineer III (.NET)</dd>
+        <dt>City</dt><dd>Johannesburg</dd>
+        <dt>New roles</dt><dd>4 in IT &amp; Software</dd>
+        <dt>Posted</dt><dd>2026-12-01</dd>
+        <dt>Job link</dt><dd><a href="https://jobs.ashbyhq.com/M-KOPA/5c740320-d792-4b48-a56f-17b1e3cd5331" rel="nofollow noopener" target="_blank">Employer's own job post</a></dd>
+        <dt>Source</dt><dd>The careers system it came from (Ashby here)</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="station" aria-labelledby="use-h">
+  <div class="wrap">
+    <h2 id="use-h">What agencies do with it</h2>
+    <ul class="stops">
+      <li><h3>Win new clients</h3><p>A company that just opened four engineering roles has a hiring problem this week. Call the hiring team with candidates in hand, before they settle on an agency.</p></li>
+      <li><h3>Time your outreach</h3><p>Cold calls land better on the day a role opens than a month after. The posted date on every row tells you who to call first.</p></li>
+      <li><h3>Spot hiring spikes</h3><p>Several roles at once means a team is growing. That is the moment to pitch a bigger brief, not a single CV.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="station alt" aria-labelledby="del-h">
+  <div class="wrap grid2">
+    <div>
+      <h2 id="del-h">How it arrives</h2>
+      <p class="lede">Nothing to log in to and nothing to set up.</p>
     </div>
     <div>
-      <div class="eyebrow">Guarantee</div>
-      <h2>Too few signals in a month? Next month is free.</h2>
-      <p class="muted">Before you pay, we tell you in writing the minimum number of new hiring companies your territory should get per month, based on the last 30 days of real data. If a month comes in under that number, the next month costs nothing, and you only need to ask.</p>
-      <p class="muted">We only sell territories where the data shows enough volume. If your niche and city are too quiet, we'll tell you before the trial ends.</p>
+      <ul class="ticks">
+        <li><b>Email digest</b> every weekday morning, one per territory you hold.</li>
+        <li><b>CSV file</b> with the same rows: signal, company, role, city, posted date, job link, niche, source.</li>
+        <li><b>Territory</b> of one niche and one city: IT &amp; Software, Finance, Sales, Marketing, Engineering (non-IT), Customer Service or HR, in Johannesburg, Cape Town, Durban or Pretoria.</li>
+      </ul>
+      <p class="not small">Not included: CRM integrations, an API, webhooks or a dashboard. It is an email and a spreadsheet.</p>
     </div>
   </div>
 </section>
 
-<!-- 10. POPIA -->
-<section>
+<section class="station green" aria-labelledby="scale-h">
   <div class="wrap">
-    <div class="eyebrow">POPIA and your data</div>
-    <h2>Company-level job-ad data only, with no personal information about anyone.</h2>
-    <p class="muted">Every row comes from a job advert the employer published on its own public careers page: company, role, city, date and the link. We do not collect or send names, emails or phone numbers of candidates, employees or hiring managers. Your own email address is used only to send your feed and account messages, and you can unsubscribe from any email in one click.</p>
+    <h2 id="scale-h">What we cover, honestly</h2>
+    <div class="facts" id="facts">
+      <div><span class="num">94</span><p>SA employers checked every morning</p></div>
+      <div><span class="num">4</span><p>metros: Johannesburg, Cape Town, Durban, Pretoria</p></div>
+      <div><span class="num">0</span><p>personal details collected or sent</p></div>
+    </div>
+    <div class="grid2">
+      <p>Every row comes from a job ad the employer published on its own public careers page, read through Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Breezy. Big employers on Workday, SuccessFactors, Oracle or iCIMS, which includes most banks, are not covered yet. We add employers as we find them.</p>
+      <p><b>POPIA:</b> the feed holds company-level job-ad data only: company, role, city, date and the public link. No names, emails or phone numbers of candidates, employees or hiring managers. Your own email is used to send your feed and account messages, nothing else.</p>
+    </div>
   </div>
 </section>
 
-<!-- 11. FAQ -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">FAQ</div>
-    <h2>Questions agencies ask</h2>
-    <details><summary>Where does the data come from?</summary><p>From the public careers pages of South African employers and of global firms hiring in South Africa, read through the job systems they use (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Breezy). Every row links to the employer's own post. We add employers every week.</p></details>
-    <details><summary>How fresh is it?</summary><p>The run happens early every morning. A role shows as new the first day we see it on the employer's page, usually the day it is posted.</p></details>
-    <details><summary>How does exclusivity work?</summary><p>One agency per niche + city. Your trial holds the territory for 7 days. Subscribe and it stays yours. If you cancel, the territory is released after your notice period.</p></details>
-    <details><summary>What if my niche is small?</summary><p>We check the last 30 days of data for your territory before you pay and quote you the minimum monthly signals. If it is too thin, we will say so and suggest a wider city or niche.</p></details>
-    <details><summary>Is there a contract?</summary><p>Month to month at R5,000 per territory with no fixed term, cancel with 30 days' notice.</p></details>
-    <details><summary>Is this POPIA-compliant?</summary><p>The feed contains company-level job-ad data only, no personal information. We never send you candidate or employee contact details.</p></details>
+<section class="station ink" id="price" aria-labelledby="price-h">
+  <div class="wrap grid2">
+    <div class="fare-card">
+      <h2 id="price-h" style="margin-bottom:var(--s4)">Price</h2>
+      <span class="num">R5,000</span>
+      <span class="per">per territory, per month</span>
+      <ul class="ticks">
+        <li>Email digest and CSV, one niche in one city</li>
+        <li>One agency per territory</li>
+        <li>Month to month, no fixed term</li>
+        <li>7-day trial on Whop. Whop asks for a card.</li>
+        <li>Card, Apple Pay or Google Pay through Whop</li>
+      </ul>
+      <a class="btn lg" href="https://whop.com/checkout/plan_M1JlxP9Qo15xQ">Start 7-day trial</a>
+      <a class="btn dark" href="#request" data-req="call">Talk first: book 15 minutes</a>
+    </div>
+    <div>
+      <h3>28 territories</h3>
+      <p>7 niches across 4 cities. Counts below are new roles from the <span id="terr-date">sample</span> run, so you can see how busy a territory is before you pay.</p>
+      <div class="terr-wrap" tabindex="0" aria-label="Territories with counts from the sample run">
+        <table class="terr">
+          <thead><tr><th scope="col">Territory</th><th scope="col" class="c co">Companies</th><th scope="col" class="c">New roles</th><th scope="col">Status</th></tr></thead>
+          <tbody id="terr-rows"><tr><td colspan="4">Territory data did not load.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 12. FINAL CTA -->
-<section>
+<section class="station alt" id="request" aria-labelledby="req-h">
   <div class="wrap">
-    <h2>Check your territory before another agency takes it.</h2>
-    <a class="btn btn-main" style="display:inline-block" href="#checker">Check niche + city availability</a>
-  </div>
-</section>
-
-<section id="request" class="sec">
-  <div class="wrap" style="max-width:640px">
-    <h2>Request a sample, a call or a waitlist spot</h2>
-    <form id="req-form" novalidate>
-      <label for="rq-type">What would you like?</label>
-      <select id="rq-type"><option value="todays_3">Today's 3 companies for my territory (free)</option><option value="sample_csv">A sample CSV for my territory</option><option value="call">A 15-minute call</option><option value="waitlist">A waitlist spot for a taken territory</option></select>
-      <label for="rq-agency">Agency name</label><input id="rq-agency" required autocomplete="organization">
-      <label for="rq-email">Business email</label><input id="rq-email" type="email" required autocomplete="email">
-      <label for="rq-territory">Territory (niche + city)</label><input id="rq-territory" required>
-      <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="rq-consent" style="width:auto"> I agree that SA Hiring Signals may email me about this request (POPIA). No marketing sequences; unsubscribe anytime.</label>
-      <input type="text" id="rq-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <button class="btn btn-main" type="submit" style="margin-top:14px">Send request</button>
-      <p class="small" id="rq-msg" role="status" hidden></p>
+    <h2 id="req-h">Ask for a sample, a call or a waitlist spot</h2>
+    <form id="req-form" class="panel" novalidate>
+      <div class="field">
+        <label for="rq-type">What would you like?</label>
+        <select id="rq-type"><option value="todays_3">Today's 3 companies for my territory (free)</option><option value="sample_csv">A sample CSV for my territory</option><option value="call">A 15-minute call</option><option value="waitlist">A waitlist spot for a taken territory</option></select>
+      </div>
+      <div class="field"><label for="rq-agency">Agency name</label><input id="rq-agency" required autocomplete="organization"></div>
+      <div class="field"><label for="rq-email">Business email</label><input id="rq-email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="rq-territory">Territory (niche and city)</label><input id="rq-territory" required placeholder="e.g. IT & Software in Cape Town"></div>
+      <label class="consent" for="rq-consent"><input type="checkbox" id="rq-consent"> I agree that OpenToSA may email me about this request (POPIA). No marketing sequences; unsubscribe any time.</label>
+      <input type="text" id="rq-hp" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" style="margin-top:var(--s5)">Send request</button>
+      <p class="msg" id="rq-msg" role="status" hidden></p>
     </form>
   </div>
 </section>
+
+<section class="station" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions agencies ask</h2>
+    <div class="measure">
+      <details><summary>Where does the data come from?</summary><div>From the public careers pages of South African employers and global firms hiring in South Africa, read through the job systems they use (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Breezy). Every row links to the employer's own post.</div></details>
+      <details><summary>How fresh is it?</summary><div>The run happens early every morning. A role counts as new the first day we see it on the employer's page.</div></details>
+      <details><summary>Why does the sample say "last 7 days"?</summary><div>The sample comes from the feed's first run, when there was no history yet, so roles posted in the previous 7 days counted as new. From day two, the feed shows only what changed since the previous morning.</div></details>
+      <details><summary>How does one agency per territory work?</summary><div>A territory is one niche in one city. While your trial runs, it is held for you. Subscribe and it stays yours while you pay. If a territory is taken, ask for a waitlist spot.</div></details>
+      <details><summary>Do I need a card for the trial?</summary><div>Yes. The trial runs on Whop, and Whop asks for a card when you start it.</div></details>
+      <details><summary>Is there a contract?</summary><div>No fixed term. It is R5,000 per territory, month to month. Refunds follow the <a href="../legal/refunds/">refund policy</a>.</div></details>
+      <details><summary>Can it feed my CRM automatically?</summary><div>Not yet. You get an email and a CSV. Importing the CSV into your CRM is up to you.</div></details>
+      <details><summary>Is this POPIA-compliant?</summary><div>The feed contains company-level job-ad data only, no personal information. We never send you candidate, employee or hiring-manager contact details.</div></details>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><b style="color:#fff">OpenToSA</b> · SA hiring signals for recruitment agencies</p>
+      <p>Shu S. Ambe t/a OpenToSA · Pinnacle Building, 8 Burg Street, Cape Town, 8001</p>
+      <p>Questions: <a href="mailto:diamondkingacedemy@gmail.com">diamondkingacedemy@gmail.com</a></p>
+    </div>
+    <div>
+      <p><a href="sample.html">Full sample digest</a></p>
+      <p><a href="../legal/terms/">Terms</a> · <a href="../legal/privacy/">Privacy</a> · <a href="../legal/refunds/">Refunds</a></p>
+    </div>
+  </div>
+</footer>
+
 <script>
 (function () {
   var f = document.getElementById('req-form'), msg = document.getElementById('rq-msg');
+  function say(text, ok) { msg.hidden = false; msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-req]'); if (!a || !a.dataset.req) return;
     document.getElementById('rq-type').value = a.dataset.req;
@@ -268,108 +345,108 @@
     e.preventDefault(); if (document.getElementById('rq-hp').value) return;
     var g = function (id) { return document.getElementById(id).value.trim(); };
     var email = g('rq-email');
-    if (!g('rq-agency') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !g('rq-territory') || !document.getElementById('rq-consent').checked) {
-      msg.hidden = false; msg.textContent = 'Please fill in agency, a valid business email, territory, and tick the consent box.'; return; }
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    document.getElementById('rq-agency').setAttribute('aria-invalid', !g('rq-agency'));
+    document.getElementById('rq-email').setAttribute('aria-invalid', !okEmail);
+    document.getElementById('rq-territory').setAttribute('aria-invalid', !g('rq-territory'));
+    if (!g('rq-agency') || !okEmail || !g('rq-territory') || !document.getElementById('rq-consent').checked) {
+      say('Please fill in agency, a valid business email, territory, and tick the consent box.', false); return; }
     var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending...';
     fetch('https://ezyysveycgvoyfxyxked.supabase.co/rest/v1/opentosa_leads', { method: 'POST',
       headers: { 'apikey': 'sb_publishable_snuZt-I9KrzTZ1m1Ph1h6A_liKovJKI', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ form: 'signal_request', email: email, name: g('rq-agency'), consent_marketing: false,
         consent_text: 'Agreed to be emailed about this request', data: { type: g('rq-type'), territory: g('rq-territory') }, page: location.pathname }) })
-    .then(function (r) { if (!r.ok) throw 0; msg.hidden = false; msg.textContent = 'Request received. We reply within one working day.'; btn.textContent = 'Sent'; })
-    .catch(function () { msg.hidden = false; msg.textContent = 'That did not send. Try again or email diamondkingacedemy@gmail.com.'; btn.disabled = false; btn.textContent = 'Send request'; });
+    .then(function (r) { if (!r.ok) throw 0; say('Request received. We reply within one working day.', true); btn.textContent = 'Sent'; })
+    .catch(function () { say('That did not send. Try again or email diamondkingacedemy@gmail.com.', false); btn.disabled = false; btn.textContent = 'Send request'; });
   });
 })();
 </script>
 
-<footer>
-  <div class="wrap">SA Hiring Signals · Questions: <a href="mailto:diamondkingacedemy@gmail.com">diamondkingacedemy@gmail.com</a> · <a href="../legal/terms/">Terms</a> · <a href="../legal/privacy/">Privacy</a> · <a href="sample.html">Today's sample</a></div>
-</footer>
-
 <script src="sample-data.js"></script>
 <script>
 (function () {
-  var CONTACT = 'diamondkingacedemy@gmail.com';
-  var d = window.SIGNAL_DATA || null;
-  var NICHES = d ? d.niches : { 'it-dev':'IT & Software','finance':'Finance & Accounting','sales':'Sales','marketing':'Marketing','engineering':'Engineering (non-IT)','customer-service':'Customer Service','hr':'HR & Recruitment' };
-  var CITIES = d ? d.cities : { 'johannesburg':'Johannesburg','cape-town':'Cape Town','durban':'Durban','pretoria':'Pretoria' };
-  var taken;          // undefined = loading, null = could not load territories.json
+  var d = window.SIGNAL_DATA;
+  if (!d) return;
   var $ = function (id) { return document.getElementById(id); };
+  var TRIAL = 'https://whop.com/checkout/plan_M1JlxP9Qo15xQ';
+  var taken; // undefined = loading, null = could not load territories.json
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
-  function rand(n) { return 'R' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function mail(subject, body) { return 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
+  function flag(s) { var c = s === 'NEW COMPANY' ? 'newco' : s === 'HIRING SPIKE' ? 'spike' : 'role'; return '<span class="flag ' + c + '">' + esc(s.toLowerCase()) + '</span>'; }
+  function cityKey(name) { for (var k in d.cities) if (d.cities[k] === name) return k; return ''; }
+  var newLabel = d.firstRun ? 'new roles in the 7 days before ' + d.date + ' (first run)' : 'new roles since the previous run';
 
-  Object.keys(NICHES).forEach(function (k) { $('niche').add(new Option(NICHES[k], k)); });
-  Object.keys(CITIES).forEach(function (k) { $('city').add(new Option(CITIES[k], k)); });
+  // Hero ticket counts
+  $('hero-counts').innerHTML =
+    '<dt>' + d.employersTracked + '</dt><dd>SA employers read every morning</dd>' +
+    '<dt>' + d.newRoles + '</dt><dd>' + esc(newLabel) + '</dd>' +
+    '<dt>' + d.saRolesOpen + '</dt><dd>SA roles open on ' + esc(d.date) + '</dd>';
+  $('facts').firstElementChild.querySelector('.num').textContent = d.employersTracked;
 
-  function terrStats(n, c) {
-    if (!d) return null;
-    for (var i = 0; i < d.territories.length; i++) { var t = d.territories[i]; if (t.niche === n && t.city === c) return t; }
-    return null;
+  // Flatten the sample into departures rows
+  var rows = [];
+  Object.keys(d.sample).forEach(function (n) {
+    d.sample[n].forEach(function (r) { rows.push({ n: n, c: cityKey(r.city), r: r }); });
+  });
+  rows.sort(function (a, b) { return b.r.roles - a.r.roles || (a.r.posted < b.r.posted ? 1 : -1); });
+
+  Object.keys(d.niches).forEach(function (k) { $('f-niche').add(new Option(d.niches[k], k)); });
+  Object.keys(d.cities).forEach(function (k) { $('f-city').add(new Option(d.cities[k], k)); });
+
+  function stats(n, c) { for (var i = 0; i < d.territories.length; i++) { var t = d.territories[i]; if (t.niche === n && t.city === c) return t; } return null; }
+  function status(n, c) {
+    if (taken === undefined) return { s: 'checking' };
+    if (taken === null) return { s: 'unknown' };
+    for (var i = 0; i < taken.length; i++) if (taken[i].niche === n && taken[i].city === c) return { s: taken[i].status, until: taken[i].trialEnds };
+    return { s: 'available' };
+  }
+  function statusText(st) {
+    return st.s === 'available' ? 'Available' : st.s === 'trial' ? 'Trial running' + (st.until ? ' to ' + st.until : '') : st.s === 'taken' ? 'Taken' : st.s === 'checking' ? 'Checking' : 'Ask us';
   }
 
-  function update() {
-    var n = $('niche').value, c = $('city').value, label = NICHES[n] + ' in ' + CITIES[c];
-    var st = terrStats(n, c), r = $('result'), status = 'available', note = '';
-    if (taken === undefined) status = 'loading';
-    else if (taken === null) status = 'unknown';
-    else taken.forEach(function (t) { if (t.niche === n && t.city === c) { status = t.status; note = t.trialEnds ? ' until ' + t.trialEnds : ''; } });
-    var counts = st ? '<br><span class="small">Today: ' + st.companies + ' compan' + (st.companies === 1 ? 'y' : 'ies') + ' opened ' + st.newRoles + ' new role(s) here' + (d.firstRun ? ' (first run: last 7 days)' : '') + '.</span>' : '';
-    r.className = 'result' + (status === 'taken' || status === 'trial' ? ' taken' : status === 'unknown' ? ' unknown' : '');
-    if (status === 'available') r.innerHTML = '<b>' + esc(label) + ' is available.</b>' + counts;
-    else if (status === 'trial') r.innerHTML = '<b>' + esc(label) + ': 1 trial running' + esc(note) + '.</b> Join the waitlist and you are next if it opens.' + counts;
-    else if (status === 'taken') r.innerHTML = '<b>' + esc(label) + ' is taken.</b> Join the waitlist, or pick a neighbouring city or niche.' + counts;
-    else if (status === 'loading') r.innerHTML = 'Checking ' + esc(label) + '...' + counts;
-    else r.innerHTML = '<b>' + esc(label) + ':</b> we could not load live availability. Email us and we confirm within one working day.' + counts;
-    var verb = (status === 'taken' || status === 'trial') ? 'Waitlist' : '7-day free trial';
-    var full = (status === 'taken' || status === 'trial');
-    $('cta-trial').href = $('cta-trial-2').href = full ? '#request' : 'https://whop.com/checkout/plan_M1JlxP9Qo15xQ';
-    $('cta-trial').textContent = full ? 'Join the waitlist' : 'Start 7-day free trial';
-    $('cta-trial').dataset.req = full ? 'waitlist' : '';
-    $('cta-sample').href = $('cta-csv').href = $('cta-call').href = '#request';
-    $('cta-sample').dataset.req = 'todays_3'; $('cta-csv').dataset.req = 'sample_csv'; $('cta-call').dataset.req = 'call';
-    window.__territory = label;
-    renderSample(n);
+  function renderBoard() {
+    var n = $('f-niche').value, c = $('f-city').value;
+    var list = rows.filter(function (x) { return (!n || x.n === n) && (!c || x.c === c); });
+    $('board-cap').innerHTML = 'Hiring now<span>Snapshot sample from the ' + esc(d.date) + ' run. "New roles" counts ' + esc(newLabel) + ', per employer, in that niche.</span>';
+    $('board-rows').innerHTML = list.length ? list.map(function (x) {
+      var r = x.r;
+      return '<tr><td class="emp"><b>' + esc(r.company) + '</b><span>' + esc(r.sector) + '</span></td>' +
+        '<td data-l="Niche">' + esc(d.niches[x.n]) + '</td><td class="t" data-l="City">' + esc(r.city) + '</td>' +
+        '<td class="n" data-l="New">' + esc(r.roles) + '</td>' +
+        '<td data-l="e.g."><a class="role" href="' + esc(r.url) + '" target="_blank" rel="nofollow noopener">' + esc(r.example) + '</a></td>' +
+        '<td data-l="Posted">' + esc(r.posted) + '</td><td>' + flag(r.signal) + '</td></tr>';
+    }).join('') : '<tr class="board-empty"><td colspan="7">No sample rows for this pick. Your digest would still list every new role; ask for today\'s 3 below.</td></tr>';
+
+    var cta = $('readout-cta');
+    if (n && c) {
+      var t = stats(n, c), st = status(n, c), label = d.niches[n] + ' in ' + d.cities[c];
+      window.__territory = label;
+      var full = st.s === 'taken' || st.s === 'trial';
+      $('readout').innerHTML = '<b>' + esc(label) + ': ' + esc(statusText(st)) + '.</b> ' +
+        (t ? esc(t.companies) + ' compan' + (t.companies === 1 ? 'y' : 'ies') + ' opened ' + esc(t.newRoles) + ' new role' + (t.newRoles === 1 ? '' : 's') + ' in the sample run.' : 'No new roles in the sample run.');
+      cta.textContent = full ? 'Join the waitlist' : 'Start 7-day trial';
+      cta.href = full ? '#request' : TRIAL;
+      cta.dataset.req = full ? 'waitlist' : '';
+    } else {
+      window.__territory = '';
+      $('readout').textContent = 'Pick a niche and a city to see your territory and whether it is free.';
+      cta.textContent = 'Start 7-day trial'; cta.href = TRIAL; cta.dataset.req = '';
+    }
   }
 
-  function renderSample(n) {
-    if (!d) return;
-    $('sample-date').textContent = d.date; $('sample-label').textContent = NICHES[n];
-    var rows = d.sample[n] || [];
-    if (!rows.length) { $('sample-rows').innerHTML = '<p class="muted">No new companies in this niche in the four metros today. See <a href="sample.html">other niches</a>.</p>'; return; }
-    $('sample-rows').innerHTML = rows.map(function (r) {
-      var b = r.signal === 'NEW COMPANY' ? 'b-new' : r.signal === 'HIRING SPIKE' ? 'b-spike' : 'b-role';
-      return '<div class="row"><span class="co">' + esc(r.company) + '</span><span class="badge ' + b + '">' + esc(r.signal) + '</span>' +
-             '<span class="meta">' + esc(r.city) + ' · ' + esc(r.roles) + ' new role(s) · e.g. <a href="' + esc(r.url) + '" target="_blank" rel="nofollow noopener">' + esc(r.example) + '</a> · posted ' + esc(r.posted) + ' · ' + esc(r.sector) + '</span></div>';
+  function renderTerr() {
+    $('terr-date').textContent = d.date;
+    $('terr-rows').innerHTML = d.territories.slice().sort(function (a, b) { return b.newRoles - a.newRoles; }).map(function (t) {
+      return '<tr><td>' + esc(d.niches[t.niche]) + ', ' + esc(d.cities[t.city]) + '</td><td class="c co">' + esc(t.companies) + '</td><td class="c">' + esc(t.newRoles) + '</td><td>' + esc(statusText(status(t.niche, t.city))) + '</td></tr>';
     }).join('');
   }
 
-  function calc() {
-    var s = +$('salary').value || 0, f = +$('fee').value || 0, p = +$('placements').value || 0, year = 60000;
-    var one = s * f / 100;
-    $('out-one').textContent = rand(one);
-    $('out-income').textContent = rand(one * p);
-    $('out-months').textContent = one > 0 ? (one / 5000).toFixed(1) : '0';
-    $('out-net').textContent = (one * p - year < 0 ? '-' : '') + rand(Math.abs(one * p - year));
-  }
-
-  if (d) {
-    $('proof-date').textContent = d.date;
-    var spikes = 0; d.territories.forEach(function (t) { spikes += t.spikes; });
-    $('proof').innerHTML =
-      '<div><b>' + d.employersTracked + '</b><span>SA employers tracked</span></div>' +
-      '<div><b>' + d.saRolesOpen + '</b><span>SA roles open today</span></div>' +
-      '<div><b>' + d.newRoles + '</b><span>' + (d.firstRun ? 'new roles in the last 7 days' : 'new roles since yesterday') + '</span></div>' +
-      '<div><b>' + Object.keys(d.niches).length * Object.keys(d.cities).length + '</b><span>territories (niche × city)</span></div>';
-  }
-
-  ['salary', 'fee', 'placements'].forEach(function (id) { $(id).addEventListener('input', calc); });
-  $('niche').addEventListener('change', update); $('city').addEventListener('change', update);
-  calc();
-  update();
+  $('f-niche').addEventListener('change', renderBoard);
+  $('f-city').addEventListener('change', renderBoard);
+  renderBoard(); renderTerr();
   fetch('territories.json', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (j) { taken = j.territories || []; update(); })
-    .catch(function () { taken = null; update(); });
+    .then(function (j) { taken = j.territories || []; renderBoard(); renderTerr(); })
+    .catch(function () { taken = null; renderBoard(); renderTerr(); });
 })();
 </script>
 </body>

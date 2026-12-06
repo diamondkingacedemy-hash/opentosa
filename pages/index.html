@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenToSA: remote jobs that actually hire South Africans</title>
+<meta name="description" content="Every listing checked for South African eligibility. Refreshed hourly from the hiring pages of 176 companies.">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/route.css">
+<style>
+  .nav a.btn, .nav a.btn:hover { color: var(--ink); }
+
+  /* Hero: poster with search and ticket */
+  .poster .land { height: clamp(190px, 20vw, 280px); }
+  .poster .inner { padding: var(--s7) 0 clamp(150px, 16vw, 230px); display: grid; gap: var(--s6); align-items: start; }
+  @media (min-width: 960px) { .poster .inner { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s7); } }
+  .poster h1 { font-size: clamp(2.9rem, 6vw, 5.4rem); max-width: 15ch; margin-bottom: var(--s5); }
+  .poster .lede { margin-bottom: var(--s5); }
+
+  .finder { display: grid; gap: var(--s3); max-width: 640px; }
+  @media (min-width: 600px) { .finder { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; align-items: end; } }
+  .finder label { color: #fff; }
+  .finder .field { margin: 0; }
+  .finder input, .finder select { border-color: transparent; }
+  .finder input:focus, .finder select:focus { border-color: var(--ochre); box-shadow: 0 0 0 3px rgba(216, 144, 47, .45); }
+  .finder select { appearance: none; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314213d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 14px center / 12px no-repeat; }
+
+  .ticket { width: 100%; max-width: 360px; padding: var(--s5) var(--s6) var(--s5) var(--s6); }
+  @media (min-width: 960px) { .ticket { width: 320px; margin-top: var(--s3); } }
+  .ticket .label { font: 800 .9rem/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+  .ticket .num { font-size: clamp(3.6rem, 9vw, 5rem); }
+  .ticket p { margin: 0; font-size: .95rem; color: var(--ink); }
+  .ticket .btn { margin-top: var(--s3); }
+  .ticket .punch { position: absolute; right: 18px; top: 18px; width: 18px; height: 18px; border-radius: 50%; background: var(--sky); }
+
+  /* Timetable board */
+  .board { padding: var(--s7) 0 var(--s8); background: var(--paper); }
+  .board-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3) var(--s5); margin-bottom: var(--s4); }
+  .board-head h2 { margin: 0; }
+  .board-head p { margin: 0; }
+  .status { font-weight: 600; color: var(--ink-2); }
+  .status strong { color: var(--ink); }
+  .how { max-width: 62ch; color: var(--ink-2); margin-bottom: var(--s5); }
+  .table-wrap { border-top: 4px solid var(--ink); }
+  .timetable td.co { color: var(--ink-2); }
+  .timetable td.cat, .timetable td.loc { color: var(--ink-2); font-size: .92rem; }
+  .timetable td.chk { text-align: right; }
+  .timetable a.role { display: inline-block; }
+  .timetable a.role svg { display: inline; width: 12px; height: 12px; margin-left: 4px; vertical-align: 1px; opacity: .55; }
+  .timetable tr.state td { padding: var(--s6) var(--s4); text-align: center; color: var(--ink-2); font-weight: 600; }
+  .timetable tr.state:hover { background: transparent; }
+  .timetable tr.state button { margin-left: var(--s2); }
+  .linkish { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--sky); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .linkish:hover { color: var(--sky-deep); text-decoration-thickness: 2px; }
+  .dots::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  .more { margin-top: var(--s5); display: flex; justify-content: center; }
+  @media (max-width: 720px) {
+    .timetable tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "role chk" "co co" "meta t"; gap: 2px var(--s3); padding: var(--s4) 0; }
+    .timetable td.role-c { grid-area: role; font-size: 1.05rem; }
+    .timetable td.co { grid-area: co; }
+    .timetable td.cat { display: none; }
+    .timetable td.loc { grid-area: meta; }
+    .timetable td.t { grid-area: t; font-size: 1rem; text-align: right; }
+    .timetable td.chk { grid-area: chk; }
+    .timetable tr.state { display: block; }
+  }
+
+  /* Stations */
+  .station h2 { max-width: 18ch; }
+  .station .row { display: grid; gap: var(--s6); align-items: start; }
+  @media (min-width: 900px) { .station .row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s8); } }
+  .fare { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s4); }
+  .fare .num { font-size: clamp(3.4rem, 7vw, 5rem); line-height: .9; color: var(--ochre-pale); }
+  .fare span:last-child { font: 800 1.1rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+  .station.green a:not(.btn), .station.ink a:not(.btn) { color: #fff; }
+  .station.green .ticks li::before { background-color: var(--ochre); }
+  .station.green .btn, .station.ink .btn { margin-top: var(--s2); }
+  .facts { margin: 0; display: grid; gap: 0; border-top: 2px solid currentColor; }
+  .facts div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid rgba(255, 255, 255, .22); }
+  .facts dt { font-weight: 600; }
+  .facts dd { margin: 0; font: 800 1.2rem/1.2 var(--display); text-align: right; }
+  .station.alt .facts div { border-bottom-color: var(--rule); }
+  .score-card { background: var(--paper); border-radius: var(--r); padding: var(--s5) var(--s6); box-shadow: var(--shadow); }
+  .score-card ol { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s2); color: var(--ink-2); }
+  .score-card h3 { font-size: 1.3rem; }
+
+  .foot .legal { display: flex; flex-wrap: wrap; gap: var(--s4); }
+  .foot p { margin: 0 0 var(--s2); max-width: 60ch; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="OpenToSA home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="m"><circle cx="16" cy="16" r="14"/></clipPath></defs><circle cx="16" cy="16" r="15.2" fill="#fff"/><g clip-path="url(#m)"><rect width="32" height="32" fill="#d8902f"/><rect width="32" height="15" fill="#1d5c9e"/><path d="M0 15l7-5 5 3 6-6 6 5 8-3v6z" fill="#133f6e"/><path d="M14 15 9.5 32M18 15l4.5 17" stroke="#14213d" stroke-width="1.8"/><path d="M13 19.5h6M12 24h8M10.8 28.5h10.4" stroke="#14213d" stroke-width="1.5"/></g></svg>
+      OpenToSA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#jobs" aria-current="page">Jobs</a>
+      <a href="course/">Course</a>
+      <a href="recruiters/">For recruiters</a>
+      <a class="btn sm" href="remote-ready-score/">Remote-Ready Score</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="poster" aria-labelledby="hero-h">
+    <svg class="land" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="1112" cy="118" r="56" fill="#f6e3c4"/>
+      <path d="M0 160 120 140 240 150 380 120 520 132 680 104 860 120 1000 96 1180 118 1320 100 1440 112V300H0z" fill="#2a6aa8"/>
+      <path d="M0 190 60 176 110 182 170 152 210 156 250 120 300 114 330 121 360 98 420 94 452 104 470 132 520 140 560 122 600 126 640 150 700 146 756 114 792 110 826 74 904 70 930 76 958 106 1000 112 1040 136 1100 128 1150 150 1200 140 1250 118 1300 114 1340 130 1400 126 1440 138V300H0z" fill="#133f6e"/>
+      <path d="M826 74 838 104 846 76M904 70 912 96" fill="none" stroke="#2a6aa8" stroke-width="3"/>
+      <path d="M0 236C120 214 220 206 330 220c100 12 190-20 310-22 120-2 200 28 320 24s200-26 320-22c80 3 130 14 160 18V300H0z" fill="#0f4d3a"/>
+      <path d="M0 252c80-14 160-18 260-6 70 8 120 14 180 18V300H0z" fill="#1d6146"/>
+      <path d="M1180 248c40-18 110-22 170-12 40 6 70 12 90 16V300h-260z" fill="#1d6146"/>
+      <path d="M0 258c300-8 700-4 1000-6 200-1 340 2 440 4V300H0z" fill="#d8902f"/>
+      <path d="M0 292h1440v8H0zM120 266h260v2H120zM620 264h300v2H620zM1060 268h220v2h-220z" fill="#c27d24"/>
+      <g fill="#0b3a2c"><path d="M1196 236c16-12 66-14 88-2-16 7-70 8-88 2z"/><path d="M1238 237h4l-1 24h-3z"/><path d="M1240 246l9-8 2 1-10 9zM1239 248l-9-9-2 1 10 10z"/></g>
+      <rect y="276" width="1440" height="10" fill="#a9661a"/>
+      <g fill="#14213d">
+        <path d="M118 278V238M110 243h16M478 278V238M470 243h16M838 278V238M830 243h16M1198 278V238M1190 243h16" stroke="#14213d" stroke-width="2.5"/>
+      </g>
+      <path d="M-60 244q89 12 178 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0" fill="none" stroke="#14213d" stroke-width="1"/>
+      <defs><pattern id="sleepers" width="16" height="12" patternUnits="userSpaceOnUse"><rect x="5" width="5" height="12" fill="#14213d"/></pattern></defs>
+      <rect y="275" width="1440" height="12" fill="url(#sleepers)"/>
+      <path d="M0 277.5h1440M0 284.5h1440" stroke="#14213d" stroke-width="2"/>
+    </svg>
+    <div class="wrap inner">
+      <div>
+        <h1 id="hero-h" class="arrive">Remote jobs that actually hire South Africans</h1>
+        <p class="lede arrive d2">Every listing is checked for South African eligibility before it gets here. We refresh hourly from the hiring pages of 176 companies.</p>
+        <form class="finder arrive d2" id="finder" role="search" aria-label="Filter jobs">
+          <div class="field">
+            <label for="q">Role or company</label>
+            <input id="q" type="search" name="q" placeholder="e.g. support, designer, Stripe" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cat">Category</label>
+            <select id="cat" name="cat"><option value="">All categories</option></select>
+          </div>
+          <button class="btn dark" type="submit">Show jobs</button>
+        </form>
+      </div>
+      <aside class="ticket arrive d3" aria-label="Live job count">
+        <span class="punch" aria-hidden="true"></span>
+        <span class="label">Open to SA right now</span>
+        <span class="num" id="liveCount" aria-live="polite">&middot;&middot;&middot;</span>
+        <p>remote jobs, checked and live. Refreshed every hour.</p>
+        <a class="btn dark" href="#jobs">See the timetable</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="board" id="jobs" aria-labelledby="jobs-h">
+    <div class="wrap">
+      <div class="board-head">
+        <h2 id="jobs-h">Departures</h2>
+        <p class="status" id="status" aria-live="polite">Loading jobs<span class="dots"></span></p>
+      </div>
+      <p class="how">Each job passes two checks: the employer's location rules must include South Africa, and the title can't be limited to another region. Links go straight to the employer's own hiring page.</p>
+      <div class="table-wrap">
+        <table class="timetable">
+          <caption class="sr-only">Remote jobs open to applicants in South Africa, newest first</caption>
+          <thead><tr><th scope="col">Posted</th><th scope="col">Role</th><th scope="col">Company</th><th scope="col">Category</th><th scope="col">Location</th><th scope="col"><span class="sr-only">Eligibility</span></th></tr></thead>
+          <tbody id="rows"><tr class="state"><td colspan="6">Loading today's routes<span class="dots"></span></td></tr></tbody>
+        </table>
+      </div>
+      <div class="more"><button class="btn" type="button" id="more" hidden>Show all</button></div>
+    </div>
+  </section>
+
+  <div class="route">
+    <section class="station alt" aria-labelledby="cv-h">
+      <div class="wrap row">
+        <div>
+          <h2 id="cv-h">Is your CV ready for a dollar salary?</h2>
+          <p class="lede">Ten questions, about two minutes. You get a score out of 100, your weakest areas, and the three fixes that matter most for you. Free, and nothing is sent unless you choose.</p>
+          <a class="btn lg" href="remote-ready-score/">Take the Remote-Ready Score</a>
+        </div>
+        <div class="score-card">
+          <h3>What it checks</h3>
+          <ol>
+            <li>Your CV and LinkedIn, as an overseas recruiter reads them</li>
+            <li>Whether you can spot a job that accepts South Africans</li>
+            <li>Your salary number in dollars, and how the pay reaches your bank</li>
+            <li>Your interview setup, load-shedding included</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="station green" aria-labelledby="course-h">
+      <div class="wrap row">
+        <div>
+          <h2 id="course-h">The Remote-Ready SA course</h2>
+          <p class="lede">A practical playbook for landing remote work paid in USD, EUR or GBP from South Africa. Written for SARS, SA banks and GMT+2, not for someone in San Francisco.</p>
+          <ul class="ticks">
+            <li>Target role, CV and LinkedIn rebuilt for overseas readers</li>
+            <li>Interviews, salary in dollars, and contract types explained</li>
+            <li>Getting paid, provisional tax and backup power</li>
+          </ul>
+          <a class="btn lg" href="course/">See the course</a>
+        </div>
+        <div>
+          <p class="fare"><span class="num">R699</span><span>once</span></p>
+          <dl class="facts">
+            <div><dt>Format</dt><dd>86-page PDF, 13 modules, 5 editable CVs</dd></div>
+            <div><dt>Modules</dt><dd>9</dd></div>
+            <div><dt>Pay with</dt><dd>Card, Apple Pay, Google Pay</dd></div>
+            <div><dt>Refunds</dt><dd><a href="legal/refunds/">Policy</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="station ink" aria-labelledby="rec-h">
+      <div class="wrap row">
+        <div>
+          <h2 id="rec-h">Hiring signals for SA recruiters</h2>
+          <p class="lede">A daily feed of which South African employers are hiring, so your agency reaches them before the job boards do.</p>
+          <a class="btn lg" href="recruiters/">See the recruiter feed</a>
+        </div>
+        <div>
+          <dl class="facts">
+            <div><dt>SA employers tracked</dt><dd>94</dd></div>
+            <div><dt>Updated</dt><dd>Daily</dd></div>
+            <div><dt>Price</dt><dd>R5,000 / month</dd></div>
+            <div><dt>Trial</dt><dd>7 days</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>Jobs link to each employer's own hiring page. When an employer closes a role, it leaves this board.</p>
+      <p>Shu S. Ambe t/a OpenToSA &middot; Pinnacle Building, 8 Burg Street, Cape Town, 8001</p>
+    </div>
+    <nav class="legal" aria-label="Legal">
+      <a href="legal/terms/">Terms</a>
+      <a href="legal/refunds/">Refunds</a>
+      <a href="legal/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var PAGE = 25;
+  var all = [], showAll = false;
+  var rows = document.getElementById('rows');
+  var q = document.getElementById('q');
+  var cat = document.getElementById('cat');
+  var status = document.getElementById('status');
+  var more = document.getElementById('more');
+  var live = document.getElementById('liveCount');
+  var EXT = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var CHECK = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : '#'; }
+
+  function age(iso) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    var m = Math.max(0, (Date.now() - t) / 60000);
+    if (m < 60) return 'New';
+    if (m < 1440) return Math.floor(m / 60) + 'h';
+    if (m < 10080) return Math.floor(m / 1440) + 'd';
+    if (m < 43200) return Math.floor(m / 10080) + 'w';
+    return Math.floor(m / 43200) + 'mo';
+  }
+
+  function place(loc) {
+    var l = loc || '';
+    var city = l.match(/Cape Town|Johannesburg|Durban|Pretoria|Stellenbosch/i);
+    if (/south africa/i.test(l) || city) {
+      if (l.length <= 28) return l;
+      return city ? city[0] + ', South Africa' : 'Remote · South Africa';
+    }
+    if (/global|worldwide|anywhere/i.test(l)) return 'Remote · Global';
+    if (/emea|europe, middle east/i.test(l)) return 'Remote · EMEA';
+    if (/africa/i.test(l)) return 'Remote · Africa';
+    return 'Remote · Global';
+  }
+
+  function state(html) { rows.innerHTML = '<tr class="state"><td colspan="6">' + html + '</td></tr>'; }
+
+  function matches() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var c = cat.value;
+    return all.filter(function (j) {
+      if (c && j.category !== c) return false;
+      return words.every(function (w) { return j._hay.indexOf(w) !== -1; });
+    });
+  }
+
+  function render() {
+    var list = matches();
+    var filtered = q.value.trim() !== '' || cat.value !== '';
+    var shown = showAll ? list : list.slice(0, PAGE);
+    if (!list.length) {
+      state('No routes match. <button type="button" class="linkish" id="clear">Clear filters</button>');
+      status.innerHTML = '<strong>0</strong> of ' + all.length + ' jobs match';
+      more.hidden = true;
+      return;
+    }
+    rows.innerHTML = shown.map(function (j) {
+      return '<tr>' +
+        '<td class="t">' + esc(j._age) + '</td>' +
+        '<td class="role-c"><a class="role" href="' + esc(safeUrl(j.url)) + '" target="_blank" rel="noopener">' + esc(j.title) + EXT + '<span class="sr-only"> (opens in a new tab)</span></a></td>' +
+        '<td class="co">' + esc(j.company) + '</td>' +
+        '<td class="cat">' + esc(j.category) + '</td>' +
+        '<td class="loc">' + esc(j._place) + '</td>' +
+        '<td class="chk"><span class="stamp">' + CHECK + 'Open to SA</span></td>' +
+        '</tr>';
+    }).join('');
+    status.innerHTML = filtered
+      ? '<strong>' + list.length + '</strong> of ' + all.length + ' jobs match'
+      : 'Showing <strong>' + shown.length + '</strong> of ' + all.length + ' jobs, newest first';
+    more.hidden = shown.length >= list.length;
+    more.textContent = 'Show all ' + list.length;
+  }
+
+  function clearFilters() { q.value = ''; cat.value = ''; showAll = false; render(); q.focus(); }
+
+  rows.addEventListener('click', function (e) { if (e.target.id === 'clear') clearFilters(); });
+  q.addEventListener('input', function () { showAll = false; render(); });
+  cat.addEventListener('change', function () { showAll = false; render(); });
+  more.addEventListener('click', function () { showAll = true; render(); });
+  document.getElementById('finder').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('jobs').scrollIntoView({ block: 'start' });
+  });
+
+  fetch('data/jobs.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      all = (Array.isArray(data) ? data : []).map(function (j) {
+        var when = j.posted || j.firstSeen;
+        return Object.assign({}, j, {
+          _t: Date.parse(when) || 0,
+          _age: age(when),
+          _place: place(j.location),
+          _hay: [j.title, j.company, j.category, j.location].join(' ').toLowerCase()
+        });
+      }).sort(function (a, b) { return b._t - a._t; });
+      live.textContent = all.length;
+      var cats = Array.from(new Set(all.map(function (j) { return j.category; }).filter(Boolean)))
+        .sort(function (a, b) { return (a === 'Other') - (b === 'Other') || a.localeCompare(b); });
+      cat.insertAdjacentHTML('beforeend', cats.map(function (c) {
+        return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+      }).join(''));
+      render();
+    })
+    .catch(function () {
+      live.textContent = '–';
+      status.textContent = 'Timetable unavailable';
+      state('The timetable did not load. Check your connection and refresh the page.');
+    });
+})();
+</script>
+</body>
+</html>

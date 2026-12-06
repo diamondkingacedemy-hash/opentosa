@@ -134,6 +134,12 @@ Save (Join-Path $out 'index.html') (Page "$($cfg.name): remote and SA jobs open 
 $pagesDir = Join-Path $root 'pages'
 if (Test-Path $pagesDir) { Copy-Item (Join-Path $pagesDir '*') $out -Recurse -Force }
 
+# --- slim jobs feed for the homepage timetable (no descriptions, keeps it light on mobile data) ---
+$feedDir = Join-Path $out 'data'
+New-Item -ItemType Directory -Force $feedDir | Out-Null
+$slim = @($jobs | Select-Object id, title, company, location, remote, url, posted, category, source, firstSeen)
+[IO.File]::WriteAllText((Join-Path $feedDir 'jobs.json'), (ConvertTo-Json $slim -Depth 3 -Compress), (New-Object Text.UTF8Encoding $false))
+
 # --- sitemap, rss, robots ---
 $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
 $sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url><url><loc>$base/remote-ready-score/</loc></url>" +

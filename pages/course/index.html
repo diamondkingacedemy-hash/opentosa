@@ -3,253 +3,559 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Remote-Ready SA: get hired remotely and paid in dollars from South Africa</title>
-<meta name="description" content="A practical R699 course for South Africans: where SA-eligible remote jobs are, international CVs, interviews across time zones, USD salary, contracts, getting paid into SA, and SARS basics.">
+<title>Remote-Ready SA: a remote job paid in dollars or euros, from South Africa</title>
+<meta name="description" content="R699 once. Thirteen modules for South Africans: which remote jobs can hire you, an international CV, interviews at SAST, salary in USD, getting paid into SA, and SARS basics.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="../assets/route.css">
+<link rel="icon" href="../assets/brand/remote-ready/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/remote-ready/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/remote-ready/apple-touch-icon-180.png">
+<meta property="og:image" content="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/og-1200x630.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  .hero { padding: 40px 0 72px; }
-  .hero h1 { max-width: 15ch; margin: 18px 0 20px; }
-  .hero .price-line { font-size: 1.15rem; margin: 0 0 28px; }
-  .hero .price-line strong { color: var(--acc-ink); }
-  .hero .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; color: var(--mute); font-size: .95rem; }
-  .proof { display: flex; flex-wrap: wrap; gap: 14px 40px; padding: 22px 0; }
-  .proof div { font-size: .95rem; color: var(--mute); }
-  .proof strong { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--ink); font-weight: 600; }
-  /* Rand calculator: the page's one interactive moment */
-  .calc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 40px -28px rgba(20,40,30,.35); }
-  .calc .row { display: grid; gap: 18px; }
-  @media (min-width: 640px) { .calc .row { grid-template-columns: 1fr 1fr; } }
-  .calc output { display: block; font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 600; color: var(--acc-ink); line-height: 1.1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
-  .calc input[type="range"] { width: 100%; accent-color: var(--acc); }
-  .calc .val { font-weight: 650; font-variant-numeric: tabular-nums; }
-  .disclaimer { font-size: .9rem; color: var(--mute); border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
-  .modules { counter-reset: m; list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
-  .modules li { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .modules li::before { counter-increment: m; content: counter(m); grid-row: span 2; font-family: var(--serif); font-size: 1.5rem; color: var(--acc); line-height: 1.1; }
-  .modules h3 { margin: 0; }
-  .modules p { margin: 0; color: var(--mute); }
-  .extras { margin-top: 26px; padding: 20px 22px; background: var(--acc-soft); border-radius: var(--radius); }
-  .extras p { margin: 0; }
-  .founding { display: grid; gap: 28px; }
-  @media (min-width: 860px) { .founding { grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; } }
-  .price-card { background: var(--card); border-radius: 20px; padding: 32px 26px; color: var(--ink); box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 30px 60px -30px rgba(0,0,0,.45); max-width: 560px; margin: 0 auto; }
-  @media (min-width: 640px) { .price-card { padding: 40px 44px; } }
-  .band-acc .price-card h2, .band-acc .price-card h3 { color: var(--ink); }
-  .band-acc .price-card p { color: var(--mute); }
-  .price-card .amount { font-family: var(--serif); font-size: clamp(3.4rem, 10vw, 4.6rem); font-weight: 600; line-height: 1; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
-  .price-card .anchor { color: var(--mute); margin-bottom: 22px; }
-  .methods { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-  .methods li { font-size: .85rem; padding: 8px 14px; border-radius: 999px; background: var(--warm); color: var(--mute); }
-  .guarantee { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 20px 0; margin: 22px 0; border-block: 1px solid var(--line); }
-  .guarantee svg { width: 48px; height: 48px; }
-  .guarantee h3 { font-size: 1.15rem; }
-  .guarantee p { margin: 0; color: var(--mute); font-size: .97rem; }
-  .consent { font-size: .88rem; color: var(--mute); margin: 0 0 18px; }
-  .consent a { color: var(--acc-ink); }
-  .final { text-align: center; }
-  .final h2 { max-width: 20ch; margin-inline: auto; }
-  .final p { margin-inline: auto; }
+  /* Hero */
+  .poster .land { height: clamp(150px, 26vw, 360px); }
+  .hero-grid { display: grid; gap: var(--s6); align-items: end; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s7); } }
+  .poster h1 { max-width: 14ch; margin-bottom: var(--s5); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s5) 0 0; padding: 0; color: #e4edf7; font-size: .95rem; }
+  .facts li { display: flex; align-items: center; gap: var(--s2); }
+  .facts li::before { content: ""; width: 8px; height: 8px; background: var(--ochre); border-radius: 50%; }
+  .ticket.buy { width: 100%; max-width: 380px; padding: var(--s5) var(--s6) var(--s6); }
+  .ticket.buy .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); font: 800 .95rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px dashed rgba(20,33,61,.35); padding-bottom: var(--s3); }
+  .ticket.buy .num { font-size: clamp(3.4rem, 9vw, 4.6rem); margin-top: var(--s3); }
+  .ticket.buy p { margin: 0 0 var(--s4); font-size: .95rem; }
+  .ticket.buy .btn { width: 100%; }
+
+  /* Problem table */
+  .breaks td.t { min-width: 9.5rem; }
+  .breaks .stop-ref { font: 800 .9rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .breaks a.stop-ref { text-decoration: none; border-bottom: 2px solid var(--ochre); padding-bottom: 2px; }
+  .breaks a.stop-ref:hover { color: var(--sky-deep); }
+  @media (max-width: 720px) { .breaks td.t { font-size: 1.25rem; padding-top: var(--s2); } .breaks td:last-child { padding-bottom: var(--s2); } }
+
+  /* The route: thirteen stops on the line */
+  .stops { list-style: none; margin: var(--s7) 0 0; padding: 0; position: relative; }
+  .stops::before { content: ""; position: absolute; left: -39px; top: 0; bottom: 0; width: 6px; background: linear-gradient(var(--ink), var(--ink)) left / 2px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) right / 2px 100% no-repeat, repeating-linear-gradient(to bottom, var(--ink) 0 2px, transparent 2px 14px); }
+  .stop { position: relative; padding-bottom: var(--s7); scroll-margin-top: 80px; }
+  .stop:last-child { padding-bottom: 0; }
+  .roundel { position: absolute; left: -58px; top: -6px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; border: 3px solid var(--mist); display: grid; place-items: center; font: 900 1.35rem/1 var(--display); }
+  .stop:last-child .roundel { background: var(--ochre); color: var(--ink); }
+  .stop-label { font: 800 .85rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--sky-deep); margin-bottom: var(--s2); }
+  .stop-body { display: grid; gap: var(--s3) var(--s7); }
+  @media (min-width: 900px) { .stop-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
+  .stop h3 { margin-bottom: var(--s3); }
+  .leave { font-size: .95rem; color: var(--ink-2); margin: 0; }
+  .leave b { color: var(--ink); }
+  .stop ul.get { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s2); }
+  .stop ul.get li::marker { color: var(--ochre-deep); }
+  .bag { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); padding: 0; list-style: none; }
+  .bag li { font-size: .85rem; font-weight: 600; padding: 4px 10px; border: 2px dashed var(--sky); border-radius: 4px; color: var(--sky-deep); background: var(--paper); }
+  @media (max-width: 720px) {
+    .stops { padding-left: 60px; }
+    .stops::before { left: 19px; }
+    .roundel { left: -60px; }
+  }
+
+  /* Look inside: printed pages */
+  .inside { overflow-x: clip; }
+  .pages { display: grid; gap: var(--s6); margin-top: var(--s6); align-items: start; }
+  @media (min-width: 960px) { .pages { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sheet:nth-child(2) { margin-top: var(--s7); } .sheet:nth-child(3) { margin-top: var(--s5); } }
+  .sheet { margin: 0; }
+  .paper { background: var(--paper); color: var(--ink); padding: var(--s5) var(--s5) var(--s6); border-radius: 2px; box-shadow: 0 1px 2px rgba(20,33,61,.12), 0 18px 34px -18px rgba(20,33,61,.4); font-size: .9rem; line-height: 1.55; }
+  .paper .run { display: flex; justify-content: space-between; gap: var(--s3); font: 700 .72rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--rule); padding-bottom: var(--s2); margin-bottom: var(--s4); }
+  .paper h3 { font: 700 1.05rem/1.25 var(--body); text-transform: none; letter-spacing: 0; margin: 0 0 var(--s3); }
+  .paper p, .paper li { color: var(--ink); }
+  .paper ul { padding-left: 1.1em; margin: 0 0 var(--s3); }
+  .paper table { width: 100%; border-collapse: collapse; margin: var(--s2) 0 var(--s3); font-size: .85rem; }
+  .paper th, .paper td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .paper th { font-weight: 700; }
+  .paper .src { font-size: .75rem; color: var(--ink-2); }
+  .sheet figcaption { margin-top: var(--s3); font-size: .88rem; color: var(--ink-2); }
+
+  /* Comparison */
+  .versus th:nth-child(3) { background: var(--green); }
+  .versus td:first-child { font-weight: 700; white-space: nowrap; }
+  .versus td:nth-child(2) { color: var(--ink-2); }
+  @media (max-width: 720px) {
+    .versus td:first-child { font: 800 1.15rem/1.1 var(--display); text-transform: uppercase; padding-top: var(--s2); }
+    .versus td:nth-child(2)::before { content: "Generic search: "; font-weight: 700; color: var(--ink-2); }
+    .versus td:nth-child(3)::before { content: "This route: "; font-weight: 700; color: var(--green); }
+  }
+
+  /* Founding cohort */
+  .station.green a { color: #fff; }
+  .station.green .ticks li::before { background-color: var(--ochre); }
+  .refund { background: var(--paper); color: var(--ink); border-radius: var(--r); padding: var(--s5) var(--s6); }
+  .station.green .refund p { color: var(--ink-2); }
+  .station.green .refund a { color: var(--sky-deep); }
+  .refund h3 { color: var(--ink); }
+
+  /* Price */
+  .price-panel .num { font-size: clamp(4rem, 12vw, 6rem); line-height: .85; }
+  .price-panel .once { font: 800 1.3rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; margin: var(--s2) 0 var(--s5); color: var(--ink-2); }
+  .methods { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; margin: 0 0 var(--s5); padding: 0; }
+  .methods li { font-size: .88rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; background: var(--mist); border: 1px solid var(--rule); }
+  .price-panel .btn { width: 100%; }
+  .consent { font-size: .86rem; color: var(--ink-2); margin: var(--s4) 0 0; }
+  .price-side p { color: var(--ink); }
+
+  .nav a.btn, .nav a.btn:hover { color: var(--ink); box-shadow: none; }
+
+  /* Footer */
+  .foot nav { display: flex; flex-wrap: wrap; gap: var(--s4); }
+  .foot p { margin: 0 0 var(--s2); max-width: 60ch; }
 </style>
-<link rel="icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/apple-touch-icon-180.png"><meta property="og:image" content="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/og-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://diamondkingacedemy-hash.github.io/opentosa/assets/brand/remote-ready/og-1200x630.png">
 </head>
 <body>
 
-<header class="top">
+<header class="bar">
   <div class="wrap">
-    <span class="brand"><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Remote-Ready SA</span>
-    <span class="small">by OpenToSA</span>
+    <a class="brand" href="../">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8902f"/><circle cx="15" cy="15" r="7" fill="#14213d"/><rect x="2" y="13.5" width="26" height="3" fill="#14213d"/></svg>
+      Remote-Ready SA
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#route">The route</a>
+      <a href="#inside">Look inside</a>
+      <a href="#faq">Questions</a>
+      <a class="btn sm" href="https://whop.com/checkout/ch_t9pL6mzJpQizlDp/" data-event="click_buy">Buy R699</a>
+    </nav>
   </div>
 </header>
 
 <main>
-  <!-- 1. HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <h1>Get hired remotely and paid in dollars, from South Africa.</h1>
-      <p class="lead">A practical course for South Africans: where the remote jobs that actually accept you are, how to apply so people reply, and how to get the money home legally.</p>
-      <p class="price-line"><strong>R699 once-off.</strong> Lifetime access. 14-day money-back guarantee.</p>
-      <a class="btn" href="#price">Get the course for R699</a>
-      <div class="meta"><span>9 modules + templates</span><span>Written for SA: SARB, SARS, load-shedding</span><span>This is a course, not a recruitment service, so it cannot guarantee you a job.</span></div>
-    </div>
-  </section>
-
-
-
-  <!-- 3. PROBLEM IN RAND -->
-  <section>
-    <div class="wrap grid-2">
-      <div>
-        <h2>The same work, a different currency.</h2>
-        <p>Many South Africans already do the work that international companies hire for remotely: support, sales, operations, development, design, bookkeeping. The hard part is not the work. It is finding the roles that accept South Africans, getting a reply, and knowing how the money and tax side works.</p>
-        <p>Move the sliders to see what a dollar salary means in rand. Use today's exchange rate, not a hopeful one.</p>
-      </div>
-      <div class="calc" aria-labelledby="calc-title">
-        <h3 id="calc-title">Dollar salary in rand</h3>
-        <div class="row">
-          <div>
-            <label for="usd">Monthly pay: <span class="val" id="usd-val">USD 800</span></label>
-            <input type="range" id="usd" min="500" max="5000" step="100" value="800">
+  <section class="poster" aria-labelledby="hero-title">
+    <svg class="land" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="1180" cy="120" r="54" fill="#f6e3c4"/>
+      <path d="M0 210 L120 176 L230 196 L360 140 L470 172 L600 128 L720 166 L860 120 L990 160 L1110 132 L1240 170 L1350 146 L1440 160 V360 H0 Z" fill="#133f6e"/>
+      <path d="M0 250 L160 226 L300 240 L470 208 L640 236 L820 214 L1000 238 L1170 218 L1320 236 L1440 226 V360 H0 Z" fill="#0f4d3a"/>
+      <path d="M0 278 C320 266 640 262 960 270 C1160 275 1320 272 1440 268 V360 H0 Z" fill="#d8902f"/>
+      <path d="M0 312 C380 300 900 300 1440 306 V360 H0 Z" fill="#a9661a"/>
+      <g fill="#0f4d3a">
+        <rect x="246" y="230" width="6" height="44"/>
+        <path d="M206 236 C226 220 272 220 292 236 C276 232 222 232 206 236 Z"/>
+        <path d="M196 232 C222 210 276 210 302 232 Z"/>
+      </g>
+      <g stroke="#14213d" stroke-width="5" fill="none">
+        <path d="M0 336 L1440 322"/>
+        <path d="M0 350 L1440 336"/>
+      </g>
+      <g fill="#14213d">
+        <rect x="40" y="330" width="10" height="26"/><rect x="140" y="329" width="10" height="26"/><rect x="240" y="328" width="10" height="26"/><rect x="340" y="327" width="10" height="26"/><rect x="440" y="326" width="10" height="26"/><rect x="540" y="325" width="10" height="26"/><rect x="640" y="324" width="10" height="26"/><rect x="740" y="323" width="10" height="26"/><rect x="840" y="322" width="10" height="26"/><rect x="940" y="321" width="10" height="26"/><rect x="1040" y="320" width="10" height="26"/><rect x="1140" y="319" width="10" height="26"/><rect x="1240" y="318" width="10" height="26"/><rect x="1340" y="317" width="10" height="26"/>
+      </g>
+    </svg>
+    <div class="wrap inner">
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title" class="arrive">A remote job paid in dollars or euros, without leaving South Africa.</h1>
+          <p class="lede arrive d2">Remote-Ready SA takes you from your first search to your first foreign payday: which jobs can legally hire you, a CV that gets through the applicant tracking system, interviews at SAST, getting the money home, and what SARS expects from you.</p>
+          <div class="hero-actions arrive d2">
+            <a class="btn ghost" href="../remote-ready-score/">Check your readiness first (free)</a>
           </div>
-          <div>
-            <label for="rate">Rand per dollar: <span class="val" id="rate-val">R18.00</span></label>
-            <input type="range" id="rate" min="14" max="22" step="0.25" value="18">
-          </div>
+          <ul class="facts" aria-label="What you get">
+            <li>13 modules</li>
+            <li>86-page PDF</li>
+            <li>5 editable CV files</li>
+            <li>CV template, 6 messages, tracker</li>
+          </ul>
         </div>
-        <output id="zar" for="usd rate" aria-live="polite">R14,400</output>
-        <div class="small">per month, before transfer costs and tax</div>
-        <p class="disclaimer">Illustration only. The starting values (USD 800 at R18/$) are an example, not typical or promised earnings. Your pay depends on your role, experience and the employer. Income tax applies (Module 7). Remote-Ready SA does not guarantee a job or any income.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. WHAT IT IS -->
-  <section class="band">
-    <div class="wrap narrow">
-      <h2>What's inside</h2>
-      <p class="lead">Nine modules you can finish in a weekend and use for months. Each ends with a short "do this now" list.</p>
-      <ol class="modules">
-        <li><h3>Where SA-eligible remote jobs are</h3><p>Job boards, company career pages (Greenhouse, Lever, Ashby searches), EOR signals like Deel, Remote and Oyster, and a scam checklist.</p></li>
-        <li><h3>CV and LinkedIn for international roles</h3><p>What to remove from an SA CV, what to add, and how to get past applicant tracking systems.</p></li>
-        <li><h3>Applications that get replies</h3><p>Three filters before you apply, referrals, follow-up timing, and a tracker that shows what to fix.</p></li>
-        <li><h3>Interviews across time zones</h3><p>A time-zone cheat sheet, six STAR stories, and how to answer "what if your power goes off?"</p></li>
-        <li><h3>Salary in USD, negotiation and contracts</h3><p>Turning dollars into rand properly, a negotiation script, and employee vs contractor vs EOR.</p></li>
-        <li><h3>Getting paid into South Africa</h3><p>SARB exchange-control basics in plain words, and bank, Wise, Payoneer and PayPal routes compared on real rand cost.</p></li>
-        <li><h3>SARS tax basics for foreign income</h3><p>Worldwide income, why the R1.25m exemption usually does not apply, and provisional tax. With official sources; not tax advice.</p></li>
-        <li><h3>A home office that survives load-shedding</h3><p>Sizing backup power with simple math, backup internet, and an outage script.</p></li>
-        <li><h3>Your 30-day action plan</h3><p>One hour a day, from today to your first tailored applications.</p></li>
-      </ol>
-      <div class="extras"><p><strong>Plus templates:</strong> an international CV template, six cover and outreach messages, and an application tracker (spreadsheet). Delivered as an online course and a downloadable PDF.</p></div>
-    </div>
-  </section>
-
-  <!-- 5. FOR / NOT FOR -->
-  <section>
-    <div class="wrap grid-2">
-      <div>
-        <h2>It's for you if</h2>
-        <ul class="ticks">
-          <li>You live in South Africa and want a remote role paid in USD, GBP or EUR.</li>
-          <li>You have work experience or real skills in a field that hires remotely.</li>
-          <li>You're tired of applying to "remote" jobs that turn out to be US-only.</li>
-          <li>You want to understand the SARB and SARS side before your first payday.</li>
-          <li>You can give it about an hour a day.</li>
-        </ul>
-      </div>
-      <div>
-        <h2>It's not for you if</h2>
-        <ul class="ticks crosses">
-          <li>You want someone to find you a job. We are not a recruiter.</li>
-          <li>You're looking for a guaranteed income or a get-rich-quick scheme.</li>
-          <li>You want personal tax or legal advice. Use a registered practitioner for that.</li>
-          <li>You won't apply to jobs or update your CV. The course only works if you do the work.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. SA PROOF: founding students, no invented testimonials -->
-  <section class="band-warm">
-    <div class="wrap founding">
-      <div>
-        <h2>Why there are no testimonials yet</h2>
-        <p>Remote-Ready SA is new. We could show you glowing reviews, but they would be made up, and you would be right not to trust them.</p>
-        <p>Instead, we're opening it to our first <strong>founding students</strong>. The course is built from what we see every week running OpenToSA, a free board of remote and South African jobs open to people in South Africa, and every tax and exchange-control rule in it links to the official SARS or SARB source.</p>
-      </div>
-      <div>
-        <h3>What founding students get</h3>
-        <ul class="ticks">
-          <li>Every future update to the course, free, for life.</li>
-          <li>A direct line to tell us what's missing. We fix the course based on it.</li>
-          <li>The 14-day money-back guarantee, no questions asked.</li>
-          <li>If you get hired and want to share it, your story (with your permission) becomes the first real proof on this page.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7–10. PRICE, GUARANTEE, CONSENT, BUY -->
-  <section class="band-acc" id="price">
-    <div class="wrap">
-      <div class="price-card">
-        <h2 style="margin-bottom:4px">Remote-Ready SA</h2>
-        <div class="amount">R699</div>
-        <p class="anchor">Once-off, in rand, VAT included where applicable. Less than R25 a day for a month, and less than one week's pay at a USD 800/month role at R18/$ (illustration).</p>
-        <ul class="ticks">
-          <li>9 modules, online and as a PDF</li>
-          <li>CV template, 6 message templates, application tracker</li>
-          <li>Lifetime access and free updates</li>
-        </ul>
-        <!-- Methods verified on the live Whop checkout, 6 Dec 2026. -->
-        <ul class="methods" aria-label="Payment methods">
-          <li>Card</li><li>Apple Pay</li><li>Google Pay</li>
-        </ul>
-
-        <div class="guarantee">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10l16-6z" fill="#e7f1ed" stroke="#0e6b57" stroke-width="2"/><path d="M17 24l5 5 9-10" stroke="#0e6b57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div>
-            <h3>14-day money-back guarantee</h3>
-            <p>Email us within 14 days of buying and we refund the full R699. No questions, no forms, no "how much did you watch" rule.</p>
-          </div>
+        <div class="ticket buy arrive d3">
+          <div class="t-head"><span>Remote-Ready SA</span><span>Once</span></div>
+          <div class="num">R699</div>
+          <p>You pay once, with no subscription, and Whop emails your access link after checkout.</p>
+          <a class="btn dark lg" href="https://whop.com/checkout/ch_t9pL6mzJpQizlDp/" data-event="click_buy">Buy the course, R699</a>
         </div>
-
-        <p class="consent">Remote-Ready SA is an educational course, not a recruitment agency. <strong>No job, interview or income is guaranteed.</strong> Tax and exchange-control content is general information, not advice. By buying, you agree to the <a href="../legal/terms/">terms</a> and <a href="../legal/refunds/">refund policy</a>. We use your name and email only to deliver the course and your receipt, in line with POPIA (<a href="../legal/privacy/">privacy notice</a>). You'll only get marketing emails if you separately opt in, and you can unsubscribe at any time.</p>
-        <a class="btn btn-block" href="https://whop.com/checkout/ch_t9pL6mzJpQizlDp/" data-event="click_buy">Get the course for R699</a>
       </div>
     </div>
   </section>
 
-  <!-- 11. FAQ -->
-  <section>
-    <div class="wrap narrow">
-      <h2>Questions</h2>
-      <details><summary>Are you a recruiter? Will you find me a job?</summary><p>No. We teach you how to find, apply for and accept remote roles yourself. We don't place people, and no course can honestly guarantee you a job.</p></details>
-      <details><summary>Do I need a degree?</summary><p>No. Many remote roles hire on experience and skills. The course shows you how to present what you have, including Matric and diplomas, in terms international recruiters understand. Some roles do require specific qualifications; the job ad will say so.</p></details>
-      <details><summary>How would I actually get paid in dollars?</summary><p>Usually through an employer-of-record payroll in rand, a direct bank transfer, or a platform such as Payoneer, Wise or PayPal. Module 6 compares them on real rand cost and explains the SARB exchange-control basics, with official sources.</p></details>
-      <details><summary>Do I pay tax on foreign income?</summary><p>If you are a South African tax resident, generally yes: SARS taxes residents on worldwide income. Module 7 explains provisional tax and why the R1.25 million foreign employment exemption usually does not apply if you work from South Africa. It is general information, not tax advice.</p></details>
-      <details><summary>How long does it take?</summary><p>You can read it in a weekend. The 30-day plan in Module 9 is built for about one hour a day. How long it takes to get hired depends on your field, experience and the market; we don't promise a timeline.</p></details>
-      <details><summary>What if it's not for me?</summary><p>Email us within 14 days of buying and you get a full refund, with no questions asked.</p></details>
-      <details><summary>What do I need: device, data, costs?</summary><p>A phone or laptop to read the course. To apply and interview you'll want a laptop, a stable internet connection and a basic backup for load-shedding; Module 8 shows how to size one before you spend money. There are no other fees from us.</p></details>
-      <details><summary>What happens after the course?</summary><p>You keep lifetime access and updates. If you want more help, course students can apply for a small-group cohort with live CV and interview feedback. It's optional, and details are shared after you join.</p></details>
-    </div>
-  </section>
+  <div class="route">
+    <section class="station" aria-labelledby="breaks-title">
+      <div class="wrap">
+        <h2 id="breaks-title">Where a remote search from South Africa breaks</h2>
+        <p class="lede">Most remote-work advice assumes you live in the US or Europe. These are the six places it fails a South African, and the stop on the route where the course deals with each one.</p>
+        <table class="timetable breaks">
+          <thead><tr><th scope="col">Where it breaks</th><th scope="col">What actually happens</th><th scope="col">Fixed at</th></tr></thead>
+          <tbody>
+            <tr><td class="t">The location line</td><td>"Remote" often means remote inside the US or the EU. You spend evenings applying to jobs that can't hire anyone in South Africa.</td><td><a class="stop-ref" href="#stop-1">Stop 1</a></td></tr>
+            <tr><td class="t">The local CV</td><td>An SA CV carries an ID number, date of birth, photo and street address. Foreign recruiters don't ask for them, and an applicant tracking system can't read text in tables or images.</td><td><a class="stop-ref" href="#stop-2">Stop 2</a></td></tr>
+            <tr><td class="t">GMT+2 interviews</td><td>SAST is UTC+2 all year, but the US, UK and EU change their clocks on different dates. A San Francisco 09:00 lands at 18:00 or 19:00 your time.</td><td><a class="stop-ref" href="#stop-4">Stop 4</a></td></tr>
+            <tr><td class="t">Getting paid</td><td>Bank margins and platform fees differ. On USD 2,000 a month at R17.40, the course's comparison of payment routes shows about R1,700 a month between the cheapest and the dearest, before exchange-rate margins.</td><td><a class="stop-ref" href="#stop-6">Stop 6</a></td></tr>
+            <tr><td class="t">SARS</td><td>Residents are taxed on worldwide income. The R1.25 million exemption people quote online needs you working outside South Africa, so it usually doesn't cover working from home.</td><td><a class="stop-ref" href="#stop-7">Stop 7</a></td></tr>
+            <tr><td class="t">Load-shedding</td><td>Interviewers ask South African candidates what happens when the power goes. A vague answer costs you; a concrete backup plan counts in your favour.</td><td><a class="stop-ref" href="#stop-8">Stop 8</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <!-- 12. FINAL CTA -->
-  <section class="band final">
-    <div class="wrap">
-      <h2>Start your remote job search with a plan.</h2>
-      <p class="lead">R699 once-off. 14-day money-back guarantee.</p>
-      <a class="btn" href="https://whop.com/checkout/ch_t9pL6mzJpQizlDp/" data-event="click_buy">Get the course for R699</a>
-      <p class="small" style="margin-top:16px">This is a course, not a recruitment service, and it does not guarantee a job or income. By buying you agree to the terms and refund policy above.</p>
-    </div>
-  </section>
+    <section class="station alt" id="route" aria-labelledby="route-title">
+      <div class="wrap">
+        <h2 id="route-title">The route: thirteen stops</h2>
+        <p class="lede">Do the stops in order the first time. Each module ends with a short "do this now" list, so you finish every stop with something done, not just something read.</p>
+        <ol class="stops">
+          <li class="stop" id="stop-1">
+            <span class="roundel" aria-hidden="true">1</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 1</div>
+                <h3>Where SA-eligible remote jobs are</h3>
+                <p class="leave"><b>You leave with:</b> saved boards, career pages and alerts that actually hire South Africans.</p>
+              </div>
+              <ul class="get">
+                <li>A four-way sort for any location line: worldwide, EMEA, South Africa named, or one country only.</li>
+                <li>Ready-to-paste Google searches for Greenhouse, Lever, Ashby, Workable and SmartRecruiters career pages.</li>
+                <li>A six-point scam checklist, from WhatsApp-only "interviews" to requests that you pay for training.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-2">
+            <span class="roundel" aria-hidden="true">2</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 2</div>
+                <h3>CV and LinkedIn for international roles</h3>
+                <p class="leave"><b>You leave with:</b> a one-page international CV and an updated LinkedIn profile.</p>
+                <ul class="bag" aria-label="Templates at this stop"><li>International CV template</li></ul>
+              </div>
+              <ul class="get">
+                <li>What to cut from an SA CV, and the one line to add instead: City, South Africa (SAST, UTC+2).</li>
+                <li>How to write Matric, diplomas and NQF levels so a foreign recruiter understands them.</li>
+                <li>Applicant tracking system rules: one column, standard headings, the ad's exact tool names.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-3">
+            <span class="roundel" aria-hidden="true">3</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 3</div>
+                <h3>Applications that get replies</h3>
+                <p class="leave"><b>You leave with:</b> cover messages you can adapt and a tracker that shows what to fix.</p>
+                <ul class="bag" aria-label="Templates at this stop"><li>Six cover and outreach messages</li><li>Application tracker (spreadsheet)</li></ul>
+              </div>
+              <ul class="get">
+                <li>Three filters to pass before you apply, so fewer applications go further.</li>
+                <li>A 120 to 180 word cover message in four parts, and how to ask for a referral without asking for a job.</li>
+                <li>A follow-up rhythm: apply, follow up after 5 to 7 business days, move on at day 14.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-4">
+            <span class="roundel" aria-hidden="true">4</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 4</div>
+                <h3>Interviews across time zones</h3>
+                <p class="leave"><b>You leave with:</b> a time-zone cheat sheet, six stories in STAR form and a tested setup.</p>
+              </div>
+              <ul class="get">
+                <li>London, Berlin, New York, San Francisco and Sydney against SAST, and how to confirm a time in both zones.</li>
+                <li>The six stories that answer most interview questions, plus the remote-specific ones.</li>
+                <li>A 24-hour technical check and exactly what to send if your connection drops mid-call.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-5">
+            <span class="roundel" aria-hidden="true">5</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 5</div>
+                <h3>Salary in dollars, negotiation and contracts</h3>
+                <p class="leave"><b>You leave with:</b> a salary range in USD, a negotiation email and a clear view of how you'll be hired.</p>
+              </div>
+              <ul class="get">
+                <li>A USD offer turned into rand at R16, R18 and R20, after transfer costs.</li>
+                <li>An email script for negotiating base pay, leave, equipment and the review date.</li>
+                <li>Employee through an EOR, contractor or direct employee compared, plus a 12-point contract checklist.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-6">
+            <span class="roundel" aria-hidden="true">6</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 6</div>
+                <h3>Getting paid into South Africa</h3>
+                <p class="leave"><b>You leave with:</b> a chosen payment route and its real cost in rand.</p>
+              </div>
+              <ul class="get">
+                <li>SARB exchange control on one page, including the 30-day rule for foreign currency held offshore.</li>
+                <li>EOR payroll, SWIFT bank transfer, Payoneer, Wise and PayPal through FNB, compared on what to check.</li>
+                <li>How to get a real rand quote on USD 2,000 from two banks and a platform before you choose.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-7">
+            <span class="roundel" aria-hidden="true">7</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 7</div>
+                <h3>SARS tax basics for foreign income</h3>
+                <p class="leave"><b>You leave with:</b> a list of what to register, declare and set aside.</p>
+              </div>
+              <ul class="get">
+                <li>Why residents pay tax on worldwide income, with the official SARS sources.</li>
+                <li>Why the R1.25 million foreign employment exemption usually doesn't apply when you work from home.</li>
+                <li>Provisional tax in plain words: IRP6 by 31 August and by the end of February, and how to set money aside.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-8">
+            <span class="roundel" aria-hidden="true">8</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 8</div>
+                <h3>A home office that survives load-shedding</h3>
+                <p class="leave"><b>You leave with:</b> a power and internet backup plan you can describe in an interview.</p>
+              </div>
+              <ul class="get">
+                <li>Sizing math: watts times hours, plus 30%, for your laptop, router and light.</li>
+                <li>Three levels of backup, from a router mini UPS to an installed inverter.</li>
+                <li>A four-step outage script for when the power drops during a call.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-9">
+            <span class="roundel" aria-hidden="true">9</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 9</div>
+                <h3>Your 30-day action plan</h3>
+                <p class="leave"><b>You leave with:</b> a day-by-day plan from today to your first tailored applications.</p>
+              </div>
+              <ul class="get">
+                <li>Daily tasks sized for about one hour a day, five or six days a week.</li>
+                <li>A plan built for roughly 30 to 40 tailored applications by day 30, with follow-ups.</li>
+                <li>A Friday scoreboard that tells you whether to fix your CV, your screening calls or your interviews.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-10">
+            <span class="roundel" aria-hidden="true">10</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 10</div>
+                <h3>Companies hiring South Africans now</h3>
+                <p class="leave"><b>You leave with:</b> OpenToSA's own list of the companies currently posting SA-eligible remote roles, with direct links to their job boards.</p>
+              </div>
+              <ul class="get">
+                <li>Grouped by role family, with support, sales, ops and marketing roles listed first.</li>
+                <li>Taken from the live OpenToSA feed, which checks each ad for South African eligibility.</li>
+                <li>A link to the live board, filtered by your category and updated hourly.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-11">
+            <span class="roundel" aria-hidden="true">11</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 11</div>
+                <h3>What remote ads say about pay</h3>
+                <p class="leave"><b>You leave with:</b> a way to get the real number when the ad does not show one.</p>
+              </div>
+              <ul class="get">
+                <li>How often SA-eligible ads publish pay (rarely) and what that means for you.</li>
+                <li>Location-based pay against one global rate, and the question that gets you the non-US range.</li>
+                <li>Why a US-only range is a ceiling, not your number.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-12">
+            <span class="roundel" aria-hidden="true">12</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 12</div>
+                <h3>Worked example: Thandi</h3>
+                <p class="leave"><b>You leave with:</b> one full route in rand, from a R22,000 local salary to a USD 1,800 contract.</p>
+              </div>
+              <ul class="get">
+                <li>Her CV bullets before and after, her cover note and her interview scheduling.</li>
+                <li>What actually lands in her account through each payment route.</li>
+                <li>Her 2026/27 tax, both provisional tax payments and the share to set aside each month.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stop" id="stop-13">
+            <span class="roundel" aria-hidden="true">13</span>
+            <div class="stop-body">
+              <div>
+                <div class="stop-label">Stop 13, the terminus</div>
+                <h3>Role playbooks</h3>
+                <p class="leave"><b>You leave with:</b> keywords, CV bullets and skills-test prep for your role.</p>
+              </div>
+              <ul class="get">
+                <li>Support, sales, VA and operations, and developer roles.</li>
+                <li>The ATS keywords recruiters search for in each.</li>
+                <li>The skills tests each role usually sets, and how to prepare.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="station inside" id="inside" aria-labelledby="inside-title">
+      <div class="wrap">
+        <h2 id="inside-title">Look inside</h2>
+        <p class="lede">Three short excerpts from the course, set as they read in the PDF. They are shortened, and nothing is added.</p>
+        <div class="pages">
+          <figure class="sheet">
+            <div class="paper">
+              <div class="run"><span>Remote-Ready SA</span><span>Module 2</span></div>
+              <h3>2.1 What to remove from a South African CV</h3>
+              <p>South African CVs often carry details that international employers do not ask for and some are not allowed to consider. Remove:</p>
+              <ul>
+                <li>ID number, date of birth, age, gender, marital status, religion, number of children</li>
+                <li>Photo (unless the job ad asks for one)</li>
+                <li>Full street address. Use: <b>City, South Africa (SAST, UTC+2)</b></li>
+                <li>"References available on request" (they will ask)</li>
+              </ul>
+            </div>
+            <figcaption>Excerpt from Module 2: CV and LinkedIn for international roles.</figcaption>
+          </figure>
+          <figure class="sheet">
+            <div class="paper">
+              <div class="run"><span>Remote-Ready SA</span><span>Module 6</span></div>
+              <h3>6.3 Work out the real cost in rand</h3>
+              <p>Ask every route the same question: "If USD 2,000 is sent today, how many rand land in my account?"</p>
+              <table>
+                <thead><tr><th scope="col">Route (illustrative margins)</th><th scope="col">Rand received</th></tr></thead>
+                <tbody>
+                  <tr><td>Mid-market (no costs)</td><td>R36,000</td></tr>
+                  <tr><td>0.7% total cost</td><td>about R35,750</td></tr>
+                  <tr><td>2% total cost</td><td>about R35,280</td></tr>
+                  <tr><td>3.5% total cost</td><td>about R34,740</td></tr>
+                </tbody>
+              </table>
+              <p class="src">Example at R18/$, marked in the course as an assumption. Run it with real quotes.</p>
+            </div>
+            <figcaption>Excerpt from Module 6: Getting paid into South Africa.</figcaption>
+          </figure>
+          <figure class="sheet">
+            <div class="paper">
+              <div class="run"><span>Remote-Ready SA</span><span>Module 7</span></div>
+              <h3>7.2 The R1.25 million exemption</h3>
+              <p>For a remote worker this means:</p>
+              <ul>
+                <li><b>Working from your home in South Africa</b> for a foreign employer: you are not outside South Africa, so the exemption does not apply.</li>
+                <li><b>Contractors</b> do not qualify, because the exemption is for employment income [S1].</li>
+              </ul>
+              <p>Many online posts quote this exemption to remote workers who never leave the country.</p>
+              <p class="src">[S1] links to the official SARS source in the course's source list. General information, not tax advice.</p>
+            </div>
+            <figcaption>Excerpt from Module 7: SARS tax basics for foreign income.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="station alt" aria-labelledby="versus-title">
+      <div class="wrap">
+        <h2 id="versus-title">A generic search against this route</h2>
+        <table class="timetable versus">
+          <thead><tr><th scope="col">Step</th><th scope="col">Generic search</th><th scope="col">On this route</th></tr></thead>
+          <tbody>
+            <tr><td>Finding jobs</td><td>Scroll "remote" listings and apply to whatever looks good.</td><td>Read the location line first. Search company career pages directly for "South Africa" and "EMEA".</td></tr>
+            <tr><td>Your CV</td><td>The local CV, with ID number, date of birth and photo.</td><td>One page, city plus SAST, results with numbers, a layout an applicant tracking system can read.</td></tr>
+            <tr><td>Applying</td><td>Lots of copy-paste applications, no record of what happened.</td><td>About 10 tailored applications and 5 referral messages a week, all in a tracker.</td></tr>
+            <tr><td>Interviews</td><td>Guess the time difference and hope the power holds.</td><td>Confirm in both time zones. Six stories ready, plus your outage plan.</td></tr>
+            <tr><td>Salary</td><td>Accept the dollar figure as offered.</td><td>Convert at R16, R18 and R20 first. Negotiate leave, equipment and who pays transfer fees.</td></tr>
+            <tr><td>The contract</td><td>Sign whatever arrives.</td><td>Know EOR, contractor and direct employee apart. Tick off a 12-point checklist.</td></tr>
+            <tr><td>Getting paid</td><td>Use whatever the client suggests.</td><td>Compare real rand quotes. Bring foreign earnings home within 30 days.</td></tr>
+            <tr><td>Tax</td><td>"It's foreign money, SARS doesn't count it."</td><td>Worldwide income, provisional tax dates, money set aside every payday.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="station green" aria-labelledby="founding-title">
+      <div class="wrap grid2">
+        <div>
+          <h2 id="founding-title">The founding cohort</h2>
+          <p>Remote-Ready SA is new. Nobody has finished it yet, so this page has no reviews, ratings or success stories, and we won't make any up. If you buy now, you are one of the first buyers.</p>
+          <p>The course comes from what we see every week running OpenToSA, the free board of remote jobs open to people in South Africa. Every tax and exchange-control rule in it points to the official SARS or SARB source.</p>
+          <ul class="ticks">
+            <li>Lifetime access, and every update to the course at no extra cost.</li>
+            <li>A direct line to tell us what's missing. The course gets fixed from what founding buyers report.</li>
+            <li>The option to apply for the small live cohort: up to 10 people, four weeks, sessions in SA hours. Next intake: Monday 1 February 2027.</li>
+            <li>If you get hired and want to share it, your story, with your permission, becomes the first real proof on this page.</li>
+          </ul>
+        </div>
+        <div class="refund">
+          <h3>If it's not for you</h3>
+          <p>Email <a href="mailto:diamondkingacedemy@gmail.com">diamondkingacedemy@gmail.com</a>, or reply to your Whop receipt, within 14 days of buying. You get the full R699 back to the card or method you paid with. No forms and no reasons needed.</p>
+          <p>Refunds go back through Whop, normally within 5 to 10 business days depending on your bank.</p>
+          <p><a href="../legal/refunds/">Read the full refund policy</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="station ochre" id="price" aria-labelledby="price-title">
+      <div class="wrap grid2">
+        <div class="price-side">
+          <h2 id="price-title">One ticket, the whole route</h2>
+          <p>You pay once, on Whop's checkout, by card, Apple Pay or Google Pay. Whop emails your receipt and access link straight after payment. It can take a few minutes, so check spam or promotions if it's not there.</p>
+          <p>Prices are in rand. There is no EFT, PayFast or Ozow option.</p>
+        </div>
+        <div class="panel price-panel">
+          <div class="num">R699</div>
+          <div class="once">Once, in rand</div>
+          <ul class="ticks">
+            <li>13 modules as an 86-page PDF</li>
+            <li>5 editable Word CV files, built to ATS formatting rules: a blank master plus examples for support, sales, VA/ops and developer roles</li>
+            <li>Interview pro tips, a contractor invoice and a "rand you keep" calculator</li>
+            <li>International CV template</li>
+            <li>Six cover and outreach messages</li>
+            <li>Application tracker, as a spreadsheet you can import</li>
+            <li>Lifetime access and free updates</li>
+          </ul>
+          <ul class="methods" aria-label="Payment methods on Whop">
+            <li>Card</li><li>Apple Pay</li><li>Google Pay</li>
+          </ul>
+          <a class="btn dark lg" href="https://whop.com/checkout/ch_t9pL6mzJpQizlDp/" data-event="click_buy">Buy the course, R699</a>
+          <p class="consent">Remote-Ready SA is an educational course, not a recruitment agency. <strong>No job, interview or income is guaranteed.</strong> Tax and exchange-control content is general information, not advice. By buying, you agree to the <a href="../legal/terms/">terms</a> and <a href="../legal/refunds/">refund policy</a>. We use your name and email only to deliver the course and your receipt, in line with POPIA (<a href="../legal/privacy/">privacy notice</a>). Marketing emails only if you opt in separately.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="station" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Questions</h2>
+        <div class="measure">
+          <details><summary>Are you a recruiter? Will you find me a job?</summary><div><p>No. The course teaches you to find, apply for and accept remote roles yourself. We don't place people, and no course can honestly guarantee you a job.</p></div></details>
+          <details><summary>I'm not in tech. Is this still for me?</summary><div><p>Yes, if you have experience in a field that hires remotely: customer support, sales, operations and assistance, finance and bookkeeping, design, content, marketing, recruiting, as well as development and QA. Module 1 says pick the role closest to work you have already done, because employers hire remote staff on evidence.</p></div></details>
+          <details><summary>Do I need a degree?</summary><div><p>No. Many remote roles hire on experience and skills. Module 2 shows how to present Matric, diplomas and NQF levels so international recruiters understand them. Some roles do need specific qualifications; the job ad will say so.</p></div></details>
+          <details><summary>Do I pay SARS tax on a dollar salary?</summary><div><p>If you are a South African tax resident, generally yes: SARS taxes residents on worldwide income. Module 7 covers provisional tax and why the R1.25 million foreign employment exemption usually doesn't apply if you work from South Africa. It's general information, not tax advice.</p></div></details>
+          <details><summary>Wise, Payoneer, PayPal or my bank?</summary><div><p>It depends on how you are hired and what each route really costs you. Module 6 compares them and shows how to get a written rand quote on the same USD amount from each, so you choose on numbers, not on adverts.</p></div></details>
+          <details><summary>What if I get load-shedding during an interview?</summary><div><p>Module 8 sizes a backup for your laptop and router with simple math, before you spend money, and gives you a four-step outage script. Module 4 covers what to say if a call drops.</p></div></details>
+          <details><summary>Can I pay by EFT?</summary><div><p>No. Checkout runs on Whop and takes card, Apple Pay and Google Pay. There is no EFT, PayFast or Ozow option.</p></div></details>
+          <details><summary>Can I read it on my phone?</summary><div><p>Yes. The course is online and a PDF, so you can read it on a phone. To apply and interview you will want a laptop and a stable connection.</p></div></details>
+          <details><summary>How long does it take?</summary><div><p>You can read it in a weekend. The 30-day plan in Module 9 is built for about an hour a day. How long it takes to get hired depends on your field, experience and the market, so we don't promise a timeline.</p></div></details>
+          <details><summary>What if it's not for me?</summary><div><p>Email us within 14 days of buying and you get the full R699 back. The <a href="../legal/refunds/">refund policy</a> has the details.</p></div></details>
+        </div>
+        <p style="margin-top: var(--s6)"><a class="btn lg" href="https://whop.com/checkout/ch_t9pL6mzJpQizlDp/" data-event="click_buy">Buy the course, R699</a></p>
+      </div>
+    </section>
+  </div>
 </main>
 
-<footer>
-  <div class="wrap">Remote-Ready SA, by OpenToSA. General information only: not tax, legal or financial advice.</div>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><strong>Remote-Ready SA</strong>, by <a href="../">OpenToSA</a>. General information only: not tax, legal or financial advice.</p>
+      <p>Shu S. Ambe t/a OpenToSA · Pinnacle Building, 8 Burg Street, Cape Town, 8001</p>
+      <p><a href="mailto:diamondkingacedemy@gmail.com">diamondkingacedemy@gmail.com</a></p>
+    </div>
+    <nav aria-label="Legal">
+      <a href="../legal/terms/">Terms</a>
+      <a href="../legal/refunds/">Refunds</a>
+      <a href="../legal/privacy/">Privacy</a>
+    </nav>
+  </div>
 </footer>
 
-<script>
-  // Hide proof items whose real numbers have not been filled in yet (never show placeholders or fake numbers).
-  document.querySelectorAll('[data-placeholder]').forEach(function (el) {
-    if (el.textContent.indexOf('{{') !== -1) el.classList.add('placeholder-hidden');
-  });
-  var bar = document.getElementById('proof-bar');
-  if (bar && !bar.querySelector('[data-placeholder]:not(.placeholder-hidden)')) bar.classList.add('placeholder-hidden');
-
-  // Rand calculator
-  (function () {
-    var usd = document.getElementById('usd'), rate = document.getElementById('rate');
-    var fmt = new Intl.NumberFormat('en-ZA', { maximumFractionDigits: 0 });
-    function update() {
-      var u = +usd.value, r = +rate.value;
-      document.getElementById('usd-val').textContent = 'USD ' + fmt.format(u);
-      document.getElementById('rate-val').textContent = 'R' + r.toFixed(2);
-      document.getElementById('zar').textContent = 'R' + fmt.format(Math.round(u * r)).replace(/ /g, ',');
-    }
-    usd.addEventListener('input', update); rate.addEventListener('input', update); update();
-  })();
-</script>
 </body>
 </html>
