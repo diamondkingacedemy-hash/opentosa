@@ -12,7 +12,7 @@ $cfg = Get-Content (Join-Path $root 'companies.json') -Raw | ConvertFrom-Json
 
 $SA_PLACE  = 'south africa|cape town|johannesburg|durban|pretoria|stellenbosch|sandton|centurion'
 $REMOTE    = 'remote|home based|home-based|distributed|work from home|wfh'
-$GLOBAL    ='worldwide|anywhere|global|emea|africa|international|all locations|work from anywhere'
+$GLOBAL    ='worldwide|anywhere(?!\s+in\s+(?!the world))|global|emea|africa|international|work from anywhere'
 
 function Write-Log($m) { $line = "{0:u} {1}" -f (Get-Date), $m; Add-Content $logFile $line; $line }
 

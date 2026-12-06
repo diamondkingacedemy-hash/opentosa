@@ -18,6 +18,7 @@ jobs:
           Copy-Item dash\index.html site\ops\index.html
           Get-Content data\runs.jsonl -Tail 3
       - name: Ping IndexNow (Bing/Yandex) with new pages
+        continue-on-error: true
         shell: powershell
         run: |
           $k = (Get-Content indexnow.key -Raw).Trim()
