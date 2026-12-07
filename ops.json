@@ -44,5 +44,6 @@
     "Approve the first community posts and the 86 recruiter permission emails (drafts ready)",
     "Plug the laptop into a UPS (battery dead)",
     "Borehole site: choose the lead phone/WhatsApp and approve a domain (~R200)"
-  ]
+  ],
+  "funnel_live_file": "jobboard/data/funnel.json (private, refreshed hourly by scheduled task opentosa-buyers-and-funnel-sync: visits, funnel steps, leads, sales, conversion rates)"
 }

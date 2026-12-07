@@ -5,3 +5,6 @@
 data/fetch.log
 data/*.tmp
 data/new-urls.txt
+/preview/
+data/buyer-sync.json
+data/funnel.json
