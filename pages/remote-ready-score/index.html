@@ -170,8 +170,12 @@
 
           <div class="invite">
             <h2>Want the full playbook?</h2>
-            <p>Remote-Ready SA covers every area above in 13 practical modules, with templates, a 30-day plan, and the SARB and SARS basics for getting paid. It costs R699 once and the PDF arrives straight after payment. Your score and next steps above stay free. We are not a recruiter, and no job is guaranteed.</p>
-            <a class="btn" href="../course/" data-event="scorecard_to_sales">See what's in the course</a>
+            <p>Watch how the course works (2 min). Remote-Ready SA covers every area above in 14 practical modules, with templates, a 30-day plan, and the SARB and SARS basics for getting paid. It costs R699 once and the PDF arrives straight after payment. Your score and next steps above stay free. We are not a recruiter, and no job is guaranteed.</p>
+            <video id="score-vsl" controls playsinline preload="none" poster="../video/course-vsl.jpg" style="width:100%;display:block;margin:16px 0;border-radius:6px;background:#14213d">
+              <source src="../video/course-vsl.mp4" type="video/mp4">
+            </video>
+            <a class="btn" href="../course/order/" data-event="scorecard_to_buy">Buy the course, R699</a>
+            <a class="btn ghost" href="../course/" data-event="scorecard_to_sales" style="margin-left:8px">See what's in the course</a>
           </div>
 
           <form class="optin" id="optin" action="#" method="post" novalidate>
@@ -289,6 +293,7 @@
     document.getElementById('intro').hidden = true;
     document.getElementById('stub').hidden = true;
     var res = document.getElementById('result'); res.classList.add('on');
+    var sv = document.getElementById('score-vsl'); if (sv && !sv.dataset.t) { sv.dataset.t = 1; sv.addEventListener('play', function () { if (window.otsTrack) otsTrack('scorecard_vsl_play'); }, { once: true }); }
     document.getElementById('score').textContent = total;
     document.getElementById('band').textContent =
       total >= 80 ? 'Strong foundation. Your next gains come from volume, referrals and negotiation.' :
