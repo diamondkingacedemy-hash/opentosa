@@ -54,7 +54,8 @@
 <main class="wrap">
   <ol class="steps" aria-label="Checkout steps">
     <li class="on" aria-current="step"><span>1</span>Order</li>
-    <li><span>2</span>Access</li>
+    <li><span>2</span>Add-on</li>
+    <li><span>3</span>Access</li>
   </ol>
 
   <div class="order">
@@ -111,7 +112,7 @@
 <script type="module">
   const COURSE = "plan_WqlYOjNpm3OBG";
   const BUMP = "plan_iJvmzvbK6ovr4";
-  const NEXT = new URL("../../course-apply/", location.href).href;
+  const NEXT = new URL("../offer/", location.href).href;
   const RET = new URL("./", location.href).href;
   const st = new URLSearchParams(location.search).get("status");
   if (st === "succeeded") location.replace(NEXT);
