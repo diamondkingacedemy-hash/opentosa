@@ -117,6 +117,15 @@
 
 <script type="module">
   const UPSELL = "plan_VL61X4YU5cj0F";
+  function creatorCode() {
+    try {
+      const u = new URLSearchParams(location.search).get("a");
+      if (u && /^[A-Za-z0-9_.-]{1,40}$/.test(u)) { localStorage.setItem("ots_aff", JSON.stringify({ c: u, t: Date.now() })); return u; }
+      const v = JSON.parse(localStorage.getItem("ots_aff") || "null");
+      return v && Date.now() - v.t < 30 * 864e5 ? v.c : null;
+    } catch (e) { return null; }
+  }
+  const AFF = creatorCode();
   const p = new URLSearchParams(location.search);
   const status = p.get("status");
   if (status === "failed" || status === "canceled") {
@@ -128,14 +137,15 @@
       try {
         const h = window.WhopElements().checkout.create({
           plan: UPSELL,
-          metadata: { funnel: "offer_v1" },
+          metadata: { funnel: "offer_v1", creator: AFF || "none" },
+          ...(AFF ? { affiliateCode: AFF } : {}),
           returnUrl: DONE,
           onComplete: (c) => { if (c && c.result === "payment") { if (window.otsTrack) otsTrack("offer_accept"); setTimeout(() => { location.href = DONE; }, 400); } },
         });
         document.getElementById("checkout").innerHTML = "";
         h.create("checkout").mount("#checkout");
       } catch (e) {
-        document.getElementById("checkout").innerHTML = '<p class="loading">Checkout could not load. <a href="https://whop.com/checkout/' + UPSELL + '">Add it on the Whop checkout page</a>.</p>';
+        document.getElementById("checkout").innerHTML = '<p class="loading">Checkout could not load. <a href="https://whop.com/checkout/' + UPSELL + (AFF ? '?a=' + encodeURIComponent(AFF) : '') + '">Add it on the Whop checkout page</a>.</p>';
       }
     }
     window.addEventListener("load", () => { if (window.otsTrack) otsTrack("offer_view"); });

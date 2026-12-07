@@ -111,6 +111,16 @@
 
 <script type="module">
   const COURSE = "plan_WqlYOjNpm3OBG";
+  function creatorCode() {
+    try {
+      const u = new URLSearchParams(location.search).get("a");
+      if (u && /^[A-Za-z0-9_.-]{1,40}$/.test(u)) { localStorage.setItem("ots_aff", JSON.stringify({ c: u, t: Date.now() })); return u; }
+      const v = JSON.parse(localStorage.getItem("ots_aff") || "null");
+      return v && Date.now() - v.t < 30 * 864e5 ? v.c : null;
+    } catch (e) { return null; }
+  }
+  const AFF = creatorCode();
+  if (AFF) document.querySelectorAll('a[href^="https://whop.com/checkout/"]').forEach(function (a) { a.href += (a.href.includes("?") ? "&" : "?") + "a=" + encodeURIComponent(AFF); });
   const BUMP = "plan_iJvmzvbK6ovr4";
   const NEXT = new URL("../offer/", location.href).href;
   const RET = new URL("./", location.href).href;
@@ -132,7 +142,8 @@
     try {
       handle = window.WhopElements().checkout.create({
         items,
-        metadata: { funnel: "order_v1", bump: withBump ? "yes" : "no" },
+        metadata: { funnel: "order_v1", bump: withBump ? "yes" : "no", creator: AFF || "none" },
+        ...(AFF ? { affiliateCode: AFF } : {}),
         returnUrl: ret,
         onComplete: (c) => { if (c && c.result === "payment") { if (window.otsTrack) otsTrack("checkout_complete", { bump: withBump }); setTimeout(() => { location.href = next; }, 400); } },
       });
