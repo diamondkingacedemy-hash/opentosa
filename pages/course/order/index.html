@@ -134,7 +134,7 @@
         items,
         metadata: { funnel: "order_v1", bump: withBump ? "yes" : "no" },
         returnUrl: ret,
-        onComplete: (c) => { if (c && c.result === "payment") location.href = next; },
+        onComplete: (c) => { if (c && c.result === "payment") { if (window.otsTrack) otsTrack("checkout_complete", { bump: withBump }); setTimeout(() => { location.href = next; }, 400); } },
       });
       handle.create("checkout").mount("#checkout");
     } catch (e) {
@@ -142,8 +142,10 @@
     }
   }
   if (st === "failed" || st === "canceled") document.getElementById("failed").hidden = false;
-  box.addEventListener("change", render);
+  box.addEventListener("change", function () { if (window.otsTrack) otsTrack(box.checked ? "bump_on" : "bump_off"); render(); });
+  window.addEventListener("load", () => { if (window.otsTrack) otsTrack("checkout_view"); });
   if (window.WhopElements) render(); else window.addEventListener("load", render);
 </script>
+<script src="../../assets/track.js" defer></script>
 </body>
 </html>

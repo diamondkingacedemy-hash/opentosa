@@ -130,7 +130,7 @@
           plan: UPSELL,
           metadata: { funnel: "offer_v1" },
           returnUrl: DONE,
-          onComplete: (c) => { if (c && c.result === "payment") location.href = DONE; },
+          onComplete: (c) => { if (c && c.result === "payment") { if (window.otsTrack) otsTrack("offer_accept"); setTimeout(() => { location.href = DONE; }, 400); } },
         });
         document.getElementById("checkout").innerHTML = "";
         h.create("checkout").mount("#checkout");
@@ -138,8 +138,11 @@
         document.getElementById("checkout").innerHTML = '<p class="loading">Checkout could not load. <a href="https://whop.com/checkout/' + UPSELL + '">Add it on the Whop checkout page</a>.</p>';
       }
     }
+    window.addEventListener("load", () => { if (window.otsTrack) otsTrack("offer_view"); });
+    document.getElementById("no").addEventListener("click", () => { if (window.otsTrack) otsTrack("offer_decline"); });
     if (window.WhopElements) mount(); else window.addEventListener("load", mount);
   }
 </script>
+<script src="../../assets/track.js" defer></script>
 </body>
 </html>

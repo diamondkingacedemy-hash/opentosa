@@ -328,6 +328,11 @@
     if (f.website.value) return;  // bot trap
     var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Saving...';
     var consent = [f.consent_jobs.checked ? 'weekly jobs list' : null, f.consent_course.checked ? 'course tips and offers' : null].filter(Boolean).join(', ');
+    var wantsCourse = f.consent_course.checked;
+    if (wantsCourse) {  // MailerLite group "OpenToSA: leads" (double opt-in), only for course-email consent
+      var ml = new URLSearchParams(); ml.append('fields[email]', email); ml.append('ml-submit', '1'); ml.append('anticsrf', 'true');
+      fetch('https://assets.mailerlite.com/jsonp/2426246/forms/206172966759695455/subscribe', { method: 'POST', mode: 'no-cors', body: ml }).catch(function () {});
+    }
     fetch('https://ezyysveycgvoyfxyxked.supabase.co/rest/v1/opentosa_leads', {
       method: 'POST',
       headers: { 'apikey': 'sb_publishable_snuZt-I9KrzTZ1m1Ph1h6A_liKovJKI', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
@@ -335,8 +340,8 @@
         data: { score: f.score.value, weakest: f.weakest.value, jobs: f.consent_jobs.checked, course: f.consent_course.checked }, page: location.pathname })
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
-      msg.hidden = false; msg.textContent = "You're on the list. The first weekly email goes out in January 2027. Unsubscribe anytime.";
-      f.reset(); btn.textContent = 'Joined';
+      msg.hidden = false; msg.textContent = wantsCourse ? "Nearly done: check your inbox and tap the confirm link so we can email you. Unsubscribe anytime." : "You're on the list. The first weekly email goes out in January 2027. Unsubscribe anytime.";
+      if (window.otsTrack) otsTrack('optin', { course: wantsCourse }); f.reset(); btn.textContent = 'Joined';
     }).catch(function () {
       msg.hidden = false; msg.textContent = 'That did not save. Check your connection and try again.';
       btn.disabled = false; btn.textContent = 'Join the list';
@@ -345,5 +350,6 @@
   show();
 })();
 </script>
+<script src="../assets/track.js" defer></script>
 </body>
 </html>
