@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Remote-Ready Score banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700;8..60,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* One source, three sizes: ?s=square (1080x1080), ?s=story (1080x1920), ?s=og (1200x630). */
+  :root { --ink: #1b1b1b; --muted: #5b5f66; --green: #0f6b4f; --green-pale: #d9ebe3; --cream: #faf8f3; --sand: #efe8dc; --ochre: #d8902f; --rule: #e3ddd2; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--cream); }
+  body { font-family: "Public Sans", system-ui, sans-serif; color: var(--ink); overflow: hidden; }
+  .c { position: relative; display: grid; background: var(--cream); overflow: hidden; }
+  .kicker { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+  h1 em { font-style: normal; color: var(--green); }
+  .sub { color: var(--muted); line-height: 1.35; }
+  .card { background: #fff; border: 1px solid var(--rule); border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(40, 30, 10, .35); }
+  .card-top { display: flex; align-items: center; gap: 26px; }
+  .dial { position: relative; flex: none; border-radius: 50%; background: conic-gradient(var(--green) 0 62%, var(--green-pale) 62% 100%); display: grid; place-items: center; }
+  .dial::after { content: ""; position: absolute; inset: 14%; background: #fff; border-radius: 50%; }
+  .dial b { position: relative; z-index: 1; font-family: "Source Serif 4", Georgia, serif; font-weight: 800; }
+  .dial b small { font-size: .42em; color: var(--muted); font-weight: 700; }
+  .stamp { display: inline-block; background: #fbeed8; color: #8a5612; font-weight: 700; border-radius: 999px; }
+  .rows { display: grid; }
+  .row { display: grid; grid-template-columns: 1fr 46% 2.2ch; align-items: center; gap: 14px; color: #33363b; }
+  .row i { display: block; height: 100%; border-radius: 999px; background: var(--green-pale); position: relative; overflow: hidden; }
+  .row i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--green); border-radius: 999px; }
+  .row.weak i::before { background: var(--ochre); }
+  .row span:last-child { text-align: right; font-weight: 700; }
+  .cta { display: inline-flex; align-items: center; gap: .5em; background: var(--green); color: #fff; font-weight: 700; border-radius: 999px; }
+  .meta { color: var(--muted); font-weight: 600; }
+  .url { font-weight: 700; color: var(--ink); }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--ink); }
+  .brand img { display: block; }
+
+  /* square 1080 */
+  .square .c { width: 1080px; height: 1080px; padding: 76px 84px 84px; grid-template-rows: auto auto 1fr auto; }
+  .square .kicker { font-size: 24px; } .square h1 { font-size: 70px; margin: 20px 0 16px; }
+  .square .sub { font-size: 28px; max-width: 34ch; }
+  .square .card { align-self: center; padding: 30px 38px; margin: 22px 0 26px; }
+  .square .dial { width: 150px; height: 150px; } .square .dial b { font-size: 52px; }
+  .square .stamp { font-size: 22px; padding: 8px 16px; margin-top: 10px; } .square .card-top h3 { font-size: 26px; }
+  .square .rows { gap: 12px; margin-top: 22px; } .square .row { font-size: 22px; } .square .row i { height: 14px; }
+  .square .foot { display: flex; justify-content: space-between; align-items: center; } .square .cta { font-size: 30px; padding: 20px 34px; } .square .meta { font-size: 22px; }
+
+  /* story 1080x1920 */
+  .story .c { width: 1080px; height: 1920px; padding: 150px 90px 170px; grid-template-rows: auto auto auto 1fr auto; }
+  .story .kicker { font-size: 28px; } .story h1 { font-size: 112px; margin: 30px 0 28px; }
+  .story .sub { font-size: 40px; max-width: 24ch; }
+  .story .card { align-self: center; padding: 48px 50px; margin-bottom: 64px; }
+  .story .dial { width: 210px; height: 210px; } .story .dial b { font-size: 74px; }
+  .story .stamp { font-size: 28px; padding: 10px 20px; margin-top: 12px; } .story .card-top h3 { font-size: 34px; }
+  .story .rows { gap: 20px; margin-top: 36px; } .story .row { font-size: 30px; } .story .row i { height: 18px; }
+  .story .foot { display: grid; gap: 26px; justify-items: start; } .story .cta { font-size: 44px; padding: 28px 46px; } .story .meta { font-size: 30px; }
+
+  /* og 1200x630 */
+  .og .c { width: 1200px; height: 630px; padding: 64px 64px; grid-template-columns: 1fr 470px; column-gap: 56px; align-items: center; }
+  .og .left { display: grid; gap: 0; } .og .kicker { font-size: 18px; } .og h1 { font-size: 60px; margin: 18px 0 16px; }
+  .og .sub { font-size: 24px; max-width: 26ch; } .og .foot { margin-top: 30px; display: flex; gap: 22px; align-items: center; }
+  .og .cta { font-size: 22px; padding: 14px 26px; white-space: nowrap; } .og .meta { font-size: 17px; white-space: nowrap; }
+  .og .card { padding: 28px 30px; } .og .dial { width: 112px; height: 112px; } .og .dial b { font-size: 40px; }
+  .og .stamp { font-size: 16px; padding: 6px 12px; margin-top: 8px; } .og .card-top h3 { font-size: 20px; }
+  .og .rows { gap: 11px; margin-top: 20px; } .og .row { font-size: 16px; } .og .row i { height: 11px; }
+</style>
+</head>
+<body>
+<script>
+  const s = new URLSearchParams(location.search).get('s') || 'square';
+  document.body.className = s;
+  const rows = [['Target role', 10], ['International CV', 5, 1], ['Salary in USD', 0, 1], ['Getting paid and tax', 5, 1], ['Load-shedding backup', 10]]
+    .map(([n, v, w]) => `<div class="row${w ? ' weak' : ''}"><span>${n}</span><i style="--w:${v * 10}%"></i><span>${v}</span></div>`).join('');
+  const card = `<div class="card"><div class="card-top"><div class="dial"><b>62<small>/100</small></b></div><div><h3>Your Remote-Ready Score</h3><span class="stamp">Good start: 3 gaps to fix</span></div></div><div class="rows">${rows}</div></div>`;
+  const head = `<p class="kicker">Free · 2 minutes · South Africa</p><h1>Could you get hired remotely and paid in <em>dollars</em>?</h1><p class="sub">Answer 10 honest questions. See your score, your weakest areas and the 3 steps that matter most for you.</p>`;
+  const foot = `<div class="foot"><span class="cta">${s === 'og' ? 'Take the free score →' : 'Take the Remote-Ready Score →'}</span><span class="meta">${s === 'og' ? 'No sign-up needed' : 'opentosa · free, no sign-up needed'}</span></div>`;
+  document.write(s === 'og' ? `<div class="c"><div class="left">${head}${foot}</div>${card}</div>`
+    : s === 'story' ? `<div class="c">${head}<div></div>${card}${foot}</div>`
+    : `<div class="c">${head}${card}${foot}</div>`);
+</script>
+</body>
+</html>
