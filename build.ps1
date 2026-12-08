@@ -145,6 +145,7 @@ $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
 # Every static page (course, guides, score...) except checkout steps, so Google and AI crawlers find them.
 $static = if (Test-Path $pagesDir) { Get-ChildItem $pagesDir -Recurse -Filter index.html | ForEach-Object {
   ($_.DirectoryName.Substring($pagesDir.Length) -replace '\\', '/').Trim('/') } | Where-Object { $_ -and $_ -notmatch '(^|/)(order|offer|start)$' } } else { @() }
+if (Test-Path (Join-Path $pagesDir 'guides')) { $static = @($static) + 'guides' }  # index generated below
 $sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url>" +
       (($static | Sort-Object | ForEach-Object { "<url><loc>$base/$_/</loc></url>" }) -join '') +
       (($items | ForEach-Object { "<url><loc>$base/jobs/$($_.slug).html</loc></url>" }) -join '') + '</urlset>'
@@ -154,6 +155,21 @@ $rss = "<?xml version=""1.0"" encoding=""UTF-8""?><rss version=""2.0""><channel>
            "<item><title>$(E "$($_.title) at $($_.company)")</title><link>$base/jobs/$($_.slug).html</link><guid>$(E $_.id)</guid><category>$(E $_.category)</category><pubDate>$(([datetime]$_.firstSeen).ToUniversalTime().ToString('r'))</pubDate><description>$(E $_.location)</description></item>"
        }) -join '') + '</channel></rss>'
 Save (Join-Path $out 'feed.xml') $rss
+# --- guides: index page + RSS feed (Writer's articles land in pages\guides\<slug>\) ---
+$gdir = Join-Path $pagesDir 'guides'
+$guides = if (Test-Path $gdir) { Get-ChildItem $gdir -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'index.html') } | ForEach-Object {
+  $h = [IO.File]::ReadAllText((Join-Path $_.FullName 'index.html'))
+  $d = [regex]::Match($h, '"datePublished":"(\d{4}-\d{2}-\d{2})"').Groups[1].Value; if (-not $d) { $d = $_.LastWriteTime.ToString('yyyy-MM-dd') }
+  [pscustomobject]@{ slug = $_.Name; date = $d
+    title = [Net.WebUtility]::HtmlDecode([regex]::Match($h, '<title>(.*?)</title>').Groups[1].Value)
+    desc = [Net.WebUtility]::HtmlDecode([regex]::Match($h, '<meta name="description" content="([^"]*)"').Groups[1].Value) } } | Sort-Object date -Descending } else { @() }
+if ($guides) {
+  $gOut = Join-Path $out 'guides'; New-Item -ItemType Directory -Force $gOut | Out-Null
+  $list = ($guides | ForEach-Object { "<li><a href=""$($_.slug)/""><strong>$(E $_.title)</strong></a><br><span class=""small"">$(E $_.desc)</span></li>" }) -join "`n"
+  Save (Join-Path $gOut 'index.html') "<!doctype html><html lang=""en-ZA""><head><meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width,initial-scale=1""><title>Guides: remote work from South Africa | OpenToSA</title><meta name=""description"" content=""Free, sourced guides for South Africans looking for remote work: where the jobs are, CVs, getting paid in dollars, tax and scams.""><link rel=""canonical"" href=""$base/guides/""><link rel=""alternate"" type=""application/rss+xml"" title=""OpenToSA guides"" href=""$base/guides/feed.xml""><link rel=""stylesheet"" href=""../assets/route.css""><style>.glist{list-style:none;padding:0}.glist li{padding:var(--s4) 0;border-bottom:1px solid rgba(20,33,61,.18)}</style></head><body><header class=""bar""><div class=""wrap""><a class=""brand"" href=""../"">OpenToSA</a><nav class=""nav""><a href=""../"">Job board</a><a class=""btn sm"" href=""../course/?utm_source=guides&amp;utm_medium=seo#vsl"">Watch the course video</a></nav></div></header><main><section class=""station""><div class=""wrap measure""><h1>Guides</h1><p>Free, sourced guides for South Africans looking for remote work. <a href=""feed.xml"">RSS feed</a>.</p><ul class=""glist"">$list</ul></div></section></main><script src=""../assets/track.js"" defer></script></body></html>"
+  $items2 = ($guides | ForEach-Object { "<item><title>$(E $_.title)</title><link>$base/guides/$($_.slug)/</link><guid>$base/guides/$($_.slug)/</guid><pubDate>$(([datetime]$_.date).ToString('r'))</pubDate><description>$(E $_.desc)</description></item>" }) -join ''
+  Save (Join-Path $gOut 'feed.xml') "<?xml version=""1.0"" encoding=""UTF-8""?><rss version=""2.0""><channel><title>OpenToSA guides</title><link>$base/guides/</link><description>Free guides for South Africans looking for remote work.</description><language>en-za</language>$items2</channel></rss>"
+}
 Save (Join-Path $out 'robots.txt') "User-agent: *`nAllow: /`nDisallow: /ops/`nSitemap: $base/sitemap.xml`n"
 $fresh = @($items | Where-Object { ([datetime]$_.firstSeen) -gt (Get-Date).AddHours(-2) } | ForEach-Object { "$base/jobs/$($_.slug).html" })
 [IO.File]::WriteAllText((Join-Path $root 'data/new-urls.txt'), ((@("$base/") + $fresh) -join "`n"), $utf8)
