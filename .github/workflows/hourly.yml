@@ -7,7 +7,6 @@ concurrency: { group: hourly, cancel-in-progress: false }
 jobs:
   run:
     runs-on: windows-latest
-    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
       - name: Fetch, build, dashboard
@@ -28,5 +27,12 @@ jobs:
           git push || echo "push skipped"
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
+  # Deploy in its own job: deploy-pages in the same job as the upload started
+  # failing on 8 Dec 2026 with "Found 0 artifact(s)" (artifact not yet listed).
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
