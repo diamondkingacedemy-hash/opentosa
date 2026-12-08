@@ -1,0 +1,16 @@
+# OpenToSA
+
+> OpenToSA is a free job board of remote jobs that people living in South Africa can apply for, refreshed every hour from companies' own public job boards (Greenhouse, Lever, Ashby). It also sells Remote-Ready SA, a R699 once-off course for South Africans who want a remote job paid in foreign currency.
+
+Key facts:
+- Every listing on the board is remote and open to applicants in South Africa ("Worldwide", "Anywhere", "EMEA" or a list naming South Africa). Apply directly with the employer.
+- Remote-Ready SA: 14 modules, a 91-page guide, an editable CV pack and a rand calculator. Covers which remote jobs can hire you from South Africa, finding your starting role (including people who only worked a till, call centre or admin job, or never worked), an international CV, interviews across time zones, salary in US dollars, getting paid into South Africa, SARS tax basics and avoiding scams.
+- Price R699 once-off, paid through Whop. 14-day money-back guarantee. It is training, not a recruiter: no job is promised.
+- Run by Shu S. Ambe t/a OpenToSA, Cape Town. Contact: diamondkingacedemy@gmail.com
+
+## Pages
+- [Remote job board](https://diamondkingacedemy-hash.github.io/opentosa/): live remote jobs open to South Africans
+- [Remote-Ready SA course](https://diamondkingacedemy-hash.github.io/opentosa/course/): what the course covers, a 2-minute video, price and FAQ
+- [Best remote jobs for South Africans in 2027](https://diamondkingacedemy-hash.github.io/opentosa/guides/remote-jobs-south-africa-2027/): starting roles by current job, companies hiring SA applicants, location lines, scams
+- [Remote-ready score](https://diamondkingacedemy-hash.github.io/opentosa/remote-ready-score/): free self-check
+- [Refund policy](https://diamondkingacedemy-hash.github.io/opentosa/legal/refunds/)

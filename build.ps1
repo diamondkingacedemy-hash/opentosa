@@ -142,7 +142,11 @@ $slim = @($jobs | Select-Object id, title, company, location, remote, url, poste
 
 # --- sitemap, rss, robots ---
 $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
-$sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url><url><loc>$base/remote-ready-score/</loc></url>" +
+# Every static page (course, guides, score...) except checkout steps, so Google and AI crawlers find them.
+$static = if (Test-Path $pagesDir) { Get-ChildItem $pagesDir -Recurse -Filter index.html | ForEach-Object {
+  ($_.DirectoryName.Substring($pagesDir.Length) -replace '\\', '/').Trim('/') } | Where-Object { $_ -and $_ -notmatch '(^|/)(order|offer|start)$' } } else { @() }
+$sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url>" +
+      (($static | Sort-Object | ForEach-Object { "<url><loc>$base/$_/</loc></url>" }) -join '') +
       (($items | ForEach-Object { "<url><loc>$base/jobs/$($_.slug).html</loc></url>" }) -join '') + '</urlset>'
 Save (Join-Path $out 'sitemap.xml') $sm
 $rss = "<?xml version=""1.0"" encoding=""UTF-8""?><rss version=""2.0""><channel><title>$(E $cfg.name)</title><link>$base/</link><description>$(E $cfg.tagline)</description>" +
