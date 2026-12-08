@@ -111,6 +111,15 @@
   /* Footer */
   .foot nav { display: flex; flex-wrap: wrap; gap: var(--s4); }
   .foot p { margin: 0 0 var(--s2); max-width: 60ch; }
+  .vsl-list { max-width: 640px; margin-top: var(--s7); padding-top: var(--s6); border-top: 1px solid var(--rule); }
+  .vsl-list h3 { font-size: 1.35rem; margin: 0 0 var(--s2); }
+  .vsl-list > p { margin: 0 0 var(--s4); }
+  .vl-row { display: flex; gap: var(--s3); flex-wrap: wrap; }
+  .vl-row input { flex: 1 1 240px; }
+  .vl-row .btn { flex: none; }
+  .vl-note { font-size: .88rem; color: var(--ink-2); margin: var(--s3) 0 0; }
+  #vl-msg { font-weight: 600; color: var(--ink); }
+  .vl-alt { margin: var(--s4) 0 0; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -184,6 +193,19 @@
       </video>
       <p class="small" style="max-width:960px">Course, not a recruitment service. No job or income is guaranteed. Job ads shown were live on 7 Dec 2026.</p>
       <a class="btn dark lg" href="order/" data-event="click_buy" style="margin-top:16px">Buy the course, R699</a>
+      <form class="vsl-list" id="vsl-list" action="#" method="post" novalidate>
+        <h3>Not ready to buy? Get the free weekly list</h3>
+        <p>Every week: remote jobs that hire from South Africa, checked by hand. Free.</p>
+        <label for="vl-email">Email address</label>
+        <div class="vl-row">
+          <input type="email" id="vl-email" name="email" autocomplete="email" required>
+          <button class="btn" type="submit">Send me the list</button>
+        </div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="vl-note">Weekly jobs list only, in line with POPIA. Unsubscribe anytime. <a href="../legal/privacy/">Privacy notice</a>.</p>
+        <p class="vl-note" id="vl-msg" role="status" hidden></p>
+        <p class="vl-alt">Not sure you're ready? <a href="../remote-ready-score/?utm_source=course&amp;utm_medium=vsl" data-event="vsl_to_score">Take the free 2-minute Remote-Ready Score</a>.</p>
+      </form>
     </div>
   </section>
   <script>
@@ -193,6 +215,28 @@
       v.addEventListener('play', function () { t('vsl_play'); });
       v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime / v.duration > .5) t('vsl_50'); });
       v.addEventListener('ended', function () { t('vsl_end'); });
+      var f = document.getElementById('vsl-list'), msg = document.getElementById('vl-msg');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = f.email.value.trim(), ok = /^[^s@]+@[^s@]+.[^s@]+$/.test(email);
+        f.email.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        msg.hidden = false;
+        if (!ok) { msg.textContent = 'Enter a valid email address.'; return; }
+        if (f.website.value) return;
+        var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Saving...';
+        fetch('https://ezyysveycgvoyfxyxked.supabase.co/rest/v1/opentosa_leads', {
+          method: 'POST',
+          headers: { 'apikey': 'sb_publishable_snuZt-I9KrzTZ1m1Ph1h6A_liKovJKI', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ form: 'newsletter', email: email, consent_marketing: true, consent_text: 'Agreed to: weekly jobs list (course page, under video)', data: { jobs: true, src: 'course-vsl', utm: location.search.slice(0, 200) }, page: location.pathname })
+        }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          msg.textContent = "You're on the list. The first weekly email goes out in January 2027. Unsubscribe anytime.";
+          t('optin'); f.reset(); btn.textContent = 'Joined';
+        }).catch(function () {
+          msg.textContent = 'That did not save. Check your connection and try again.';
+          btn.disabled = false; btn.textContent = 'Send me the list';
+        });
+      });
     })();
   </script>
 
