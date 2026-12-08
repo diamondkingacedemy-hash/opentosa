@@ -218,7 +218,7 @@
       var f = document.getElementById('vsl-list'), msg = document.getElementById('vl-msg');
       f.addEventListener('submit', function (e) {
         e.preventDefault();
-        var email = f.email.value.trim(), ok = /^[^s@]+@[^s@]+.[^s@]+$/.test(email);
+        var email = f.email.value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         f.email.setAttribute('aria-invalid', ok ? 'false' : 'true');
         msg.hidden = false;
         if (!ok) { msg.textContent = 'Enter a valid email address.'; return; }
