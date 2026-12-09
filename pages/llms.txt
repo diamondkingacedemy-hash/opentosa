@@ -9,8 +9,8 @@ Key facts:
 - Run by Shu S. Ambe t/a OpenToSA, Cape Town. Contact: diamondkingacedemy@gmail.com
 
 ## Pages
-- [Remote job board](https://diamondkingacedemy-hash.github.io/opentosa/): live remote jobs open to South Africans
-- [Remote-Ready SA course](https://diamondkingacedemy-hash.github.io/opentosa/course/): what the course covers, a 2-minute video, price and FAQ
-- [Best remote jobs for South Africans in 2027](https://diamondkingacedemy-hash.github.io/opentosa/guides/remote-jobs-south-africa-2027/): starting roles by current job, companies hiring SA applicants, location lines, scams
-- [Remote-ready score](https://diamondkingacedemy-hash.github.io/opentosa/remote-ready-score/): free self-check
-- [Refund policy](https://diamondkingacedemy-hash.github.io/opentosa/legal/refunds/)
+- [Remote job board](https://jobs.quantumautomationlab.co.za/): live remote jobs open to South Africans
+- [Remote-Ready SA course](https://jobs.quantumautomationlab.co.za/course/): what the course covers, a 2-minute video, price and FAQ
+- [Best remote jobs for South Africans in 2027](https://jobs.quantumautomationlab.co.za/guides/remote-jobs-south-africa-2027/): starting roles by current job, companies hiring SA applicants, location lines, scams
+- [Remote-ready score](https://jobs.quantumautomationlab.co.za/remote-ready-score/): free self-check
+- [Refund policy](https://jobs.quantumautomationlab.co.za/legal/refunds/)
