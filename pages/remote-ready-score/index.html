@@ -98,8 +98,21 @@
   .invite { background: var(--green); color: #fff; border-radius: var(--r); padding: var(--s6) var(--s5); margin-bottom: var(--s5); }
   .invite h2 { color: #fff; margin-bottom: var(--s3); }
   .invite p { color: #d9ebe2; max-width: 62ch; }
-  .optin { border: 2px solid var(--rule); border-radius: var(--r); padding: var(--s6) var(--s5); }
-  .optin h3 { font-size: 1.5rem; }
+  .unlock { background: var(--ink); color: #fff; border-radius: var(--r); padding: var(--s6) var(--s5); margin: var(--s5) 0 var(--s6); border-top: 6px solid var(--ochre); }
+  .unlock-kicker { margin: 0 0 var(--s2); color: var(--ochre-pale); font-size: .95rem; }
+  .unlock-kicker b { color: #fff; }
+  .unlock-hook { font: 900 clamp(1.7rem, 5.5vw, 2.4rem)/1.05 var(--display); text-transform: uppercase; color: #fff; margin: 0 0 var(--s3); }
+  .unlock-sub { color: #d7dbe6; max-width: 58ch; margin: 0 0 var(--s4); }
+  .unlock-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .unlock-row input { flex: 1 1 220px; min-width: 0; font-size: 16px; }
+  .unlock-go { margin-top: var(--s4); width: 100%; background: var(--ochre); color: var(--ink); border-color: var(--ochre); font-weight: 800; }
+  .unlock-go:hover { background: var(--ochre-pale); }
+  .unlock-checks { margin-top: var(--s4); display: grid; gap: var(--s3); }
+  .unlock .check { color: #fff; }
+  .unlock .check input { border-color: #fff; }
+  .unlock .note, .unlock .note a { color: #b9bfcf; }
+  .unlock .error { color: #ffb4a8; }
+  .unlock-msg { margin: var(--s3) 0 0; padding: var(--s3) var(--s4); background: var(--ochre-pale); color: var(--ink); border-radius: var(--r); font-weight: 700; }
   .check { display: flex; gap: var(--s3); align-items: flex-start; font-weight: 500; font-size: .98rem; cursor: pointer; }
   .check input { appearance: none; flex: none; width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; padding: 0; border: 2px solid var(--ink); border-radius: 4px; background: #fff; cursor: pointer; }
   .check input:checked { background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; border-color: var(--green); }
@@ -165,6 +178,28 @@
           </div>
           <p class="band-label" id="band"></p>
 
+          <form class="unlock" id="optin" action="#" method="post" novalidate>
+            <p class="unlock-kicker">Your weakest area: <b id="u-weak">&nbsp;</b></p>
+            <h3 class="unlock-hook" id="u-hook">This is the gap holding your score back.</h3>
+            <p class="unlock-sub">Get the free 2-minute video: how to get remote-ready for overseas companies that hire South Africans, what to fix first, and what the course covers. We email it to you now.</p>
+            <div class="unlock-row">
+              <label for="email" class="sr-only">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="Your email address" required>
+            </div>
+            <p class="error" id="email-err" hidden>Enter a valid email address.</p>
+            <input type="hidden" name="score" id="f-score">
+            <input type="hidden" name="weakest" id="f-weak">
+            <div class="field unlock-checks">
+              <label class="check"><input type="checkbox" name="consent_course" value="yes"> Email me the video and tips about the Remote-Ready SA course.</label>
+              <label class="check"><input type="checkbox" name="consent_jobs" value="yes"> Also send me the weekly list of SA-eligible remote jobs.</label>
+              <p class="error" id="consent-err" hidden>Tick the first box so we can email you the video.</p>
+            </div>
+            <button class="btn unlock-go" type="submit">Send me the video</button>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <p class="note">POPIA: we email you only what you ticked. Unsubscribe anytime, and we never sell your details. <a href="../legal/privacy/">Privacy notice</a>.</p>
+            <p class="unlock-msg" id="optin-msg" role="status" hidden></p>
+          </form>
+
           <h3>By area</h3>
           <div class="bars" id="bars"></div>
 
@@ -173,34 +208,10 @@
 
           <div class="invite">
             <h2>Want the full playbook?</h2>
-            <p>Watch how the course works (2 min). Remote-Ready SA covers every area above in 14 practical modules, with templates, a 30-day plan, and the SARB and SARS basics for getting paid. It costs R699 once and the PDF arrives straight after payment. Your score and next steps above stay free. We are not a recruiter, and no job is guaranteed.</p>
-            <video id="score-vsl" controls playsinline preload="none" poster="../video/course-vsl.jpg" style="width:100%;display:block;margin:16px 0;border-radius:6px;background:#14213d">
-              <source src="../video/course-vsl.mp4" type="video/mp4">
-            </video>
+            <p>Remote-Ready SA covers every area above in 14 practical modules, with templates, a 30-day plan, and the SARB and SARS basics for getting paid. R699 once, PDF straight after payment. We are not a recruiter, and no job is guaranteed.</p>
             <a class="btn" href="../course/order/" data-event="scorecard_to_buy">Buy the course, R699</a>
             <a class="btn ghost" href="../course/" data-event="scorecard_to_sales" style="margin-left:8px">See what's in the course</a>
           </div>
-
-          <form class="optin" id="optin" action="#" method="post" novalidate>
-            <h3>Get the weekly list of jobs open to South Africans</h3>
-            <p class="small">Optional. Tick only what you want.</p>
-            <div class="field">
-              <label for="email">Email address</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
-              <p class="error" id="email-err" hidden>Enter a valid email address.</p>
-            </div>
-            <input type="hidden" name="score" id="f-score">
-            <input type="hidden" name="weakest" id="f-weak">
-            <div class="field">
-              <label class="check"><input type="checkbox" name="consent_jobs" value="yes"> Send me the weekly list of SA-eligible remote jobs.</label>
-              <label class="check" style="margin-top:10px"><input type="checkbox" name="consent_course" value="yes"> Send me tips and offers about the Remote-Ready SA course.</label>
-              <p class="error" id="consent-err" hidden>Tick at least one box so we know what you'd like to receive.</p>
-            </div>
-            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-            <button class="btn dark" type="submit">Join the list</button>
-            <p class="note">We use your email only for what you ticked, in line with POPIA. Every email has an unsubscribe link and we never sell your details. <a href="../legal/privacy/">Privacy notice</a>.</p>
-            <p class="note" id="optin-msg" role="status" hidden></p>
-          </form>
         </section>
       </div>
 
@@ -296,7 +307,6 @@
     document.getElementById('intro').hidden = true;
     document.getElementById('stub').hidden = true;
     var res = document.getElementById('result'); res.classList.add('on');
-    var sv = document.getElementById('score-vsl'); if (sv && !sv.dataset.t) { sv.dataset.t = 1; sv.addEventListener('play', function () { if (window.otsTrack) otsTrack('scorecard_vsl_play'); }, { once: true }); }
     document.getElementById('score').textContent = total;
     document.getElementById('band').textContent =
       total >= 80 ? 'Strong foundation. Your next gains come from volume, referrals and negotiation.' :
@@ -319,6 +329,9 @@
     }).join('');
     document.getElementById('f-score').value = total;
     document.getElementById('f-weak').value = picks.map(function (p) { return Q[p.n].area; }).join('; ');
+    document.getElementById('u-weak').textContent = Q[picks[0].n].area;
+    document.getElementById('u-hook').textContent = total >= 80 ? 'You are close. One gap is still costing you offers.' :
+      total >= 50 ? 'This gap is likely costing you replies.' : 'Fix this first, or most applications go unanswered.';
     res.focus(); window.scrollTo({ top: 0 });
   }
 
@@ -328,7 +341,7 @@
     var email = f.email.value.trim(), valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     document.getElementById('email-err').hidden = valid; if (!valid) ok = false;
     f.email.setAttribute('aria-invalid', valid ? 'false' : 'true');
-    var ticked = f.consent_jobs.checked || f.consent_course.checked;
+    var ticked = f.consent_course.checked;
     document.getElementById('consent-err').hidden = ticked; if (!ticked) ok = false;
     var msg = document.getElementById('optin-msg');
     if (!ok) { e.preventDefault(); return; }
@@ -337,10 +350,7 @@
     var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Saving...';
     var consent = [f.consent_jobs.checked ? 'weekly jobs list' : null, f.consent_course.checked ? 'course tips and offers' : null].filter(Boolean).join(', ');
     var wantsCourse = f.consent_course.checked;
-    if (wantsCourse) {  // MailerLite group "OpenToSA: leads" (double opt-in), only for course-email consent
-      var ml = new URLSearchParams(); ml.append('fields[email]', email); ml.append('ml-submit', '1'); ml.append('anticsrf', 'true');
-      fetch('https://assets.mailerlite.com/jsonp/2426246/forms/206172966759695455/subscribe', { method: 'POST', mode: 'no-cors', body: ml }).catch(function () {});
-    }
+    // HQ copies course sign-ups into MailerLite within a minute; the video email goes out from there.
     fetch('https://ezyysveycgvoyfxyxked.supabase.co/rest/v1/opentosa_leads', {
       method: 'POST',
       headers: { 'apikey': 'sb_publishable_snuZt-I9KrzTZ1m1Ph1h6A_liKovJKI', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
@@ -348,11 +358,11 @@
         data: { score: f.score.value, weakest: f.weakest.value, jobs: f.consent_jobs.checked, course: f.consent_course.checked }, page: location.pathname })
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
-      msg.hidden = false; msg.textContent = wantsCourse ? "Nearly done: check your inbox and tap the confirm link so we can email you. Unsubscribe anytime." : "You're on the list. The first weekly email goes out in January 2027. Unsubscribe anytime.";
-      if (window.otsTrack) otsTrack('optin', { course: wantsCourse }); f.reset(); btn.textContent = 'Joined';
+      msg.hidden = false; msg.textContent = "Done. Check your email now: your video arrives within 2 minutes. Not there? Look in Promotions or Spam.";
+      if (window.otsTrack) otsTrack('optin', { course: wantsCourse }); f.reset(); btn.textContent = 'Sent';
     }).catch(function () {
       msg.hidden = false; msg.textContent = 'That did not save. Check your connection and try again.';
-      btn.disabled = false; btn.textContent = 'Join the list';
+      btn.disabled = false; btn.textContent = 'Send me the video';
     });
   });
   show();
