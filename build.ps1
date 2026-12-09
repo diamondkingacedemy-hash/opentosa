@@ -56,7 +56,7 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px;border-top:1px solid
 '@
 
 function Cta() {
-    $html = "<section class=""cta""><h2>Are you remote-ready?</h2><p>Free 2-minute check: get your score and the 3 next steps to land a remote job from South Africa.</p><a class=""btn"" href=""$base/remote-ready-score/"">Get my score</a></section>"
+    $html = "<section class=""cta""><h2>Are you remote-ready?</h2><p>Free 2-minute check: get your score and the 3 next steps to land a remote job from South Africa.</p><a class=""btn"" href=""$base/remote-ready-score/"">Get my score</a></section><section class=""cta""><h2>3 remote jobs every morning</h2><p>We post 3 live jobs that accept South Africans to our WhatsApp channel every day. Free, no sign-up.</p><a class=""btn"" href=""https://whatsapp.com/channel/0029Vb9MG3H5kg7DclH9EH2Z"" rel=""noopener"">Follow on WhatsApp</a></section>"
     if ($cfg.newsletterAction) {
         $html += "<section class=""cta""><h2>New jobs open to SA, every Monday</h2><p>One email a week. Only roles you can actually get from South Africa.</p><form method=""post"" action=""$(E $cfg.newsletterAction)""><input type=""email"" name=""email"" required placeholder=""you@email.com"" aria-label=""Email address""><button class=""btn"">Get the list</button></form></section>"
     }
