@@ -126,7 +126,7 @@ q.oninput=f;c.onchange=f;f();
 $body = @"
 <h1>Jobs you can get from South Africa</h1><p class="sub">$(E $cfg.tagline) $($items.Count) live roles from $(($items.company | Sort-Object -Unique).Count) companies, refreshed every hour.</p>
 <div class="bar"><input id="q" type="search" placeholder="Search title, company, location" aria-label="Search jobs"><select id="cat" aria-label="Category"><option value="">All categories</option>$opts</select></div>
-<p class="count" id="n" aria-live="polite"></p><ul class="jobs">$rows</ul>$(Cta)$js
+<p class="count" id="n" aria-live="polite"></p><ul class="jobs">$rows</ul><p class="sub"><a href="remote-jobs/">Browse remote jobs by type and company</a></p>$(Cta)$js
 "@
 Save (Join-Path $out 'index.html') (Page "$($cfg.name): remote and SA jobs open to South Africans" $cfg.tagline "$base/" $body)
 
@@ -140,6 +140,49 @@ New-Item -ItemType Directory -Force $feedDir | Out-Null
 $slim = @($jobs | Select-Object id, title, company, location, remote, url, posted, category, source, firstSeen)
 [IO.File]::WriteAllText((Join-Path $feedDir 'jobs.json'), (ConvertTo-Json $slim -Depth 3 -Compress), (New-Object Text.UTF8Encoding $false))
 
+# --- hub pages: one page per job type and per company (3+ live jobs), rebuilt from live data every run ---
+$hubDir = Join-Path $out 'remote-jobs'
+$hubs = @()
+function HubRows($list) { ($list | ForEach-Object {
+    "<li><a href=""$base/jobs/$($_.slug).html""><span class=""t"">$(E $_.title)</span><span class=""c"">$(E $_.company) &middot; $(E (ShortLoc $_.location))</span><span class=""when"">$(Ago $_.posted)</span></a></li>" }) -join "`n" }
+$groups = @()
+$groups += $items | Where-Object { $_.category -and $_.category -ne 'Other' } | Group-Object category | Where-Object { $_.Count -ge 3 } | ForEach-Object { @{ kind = 'type'; name = $_.Name; list = $_.Group } }
+$groups += $items | Group-Object company | Where-Object { $_.Count -ge 3 } | ForEach-Object { @{ kind = 'company'; name = $_.Name; list = $_.Group } }
+foreach ($g in $groups) {
+    $hs = Slug $g.name
+    $n = $g.list.Count
+    $cos = @($g.list.company | Sort-Object -Unique)
+    $newest = ($g.list | Sort-Object posted -Descending | Select-Object -First 1)
+    if ($g.kind -eq 'type') {
+        $h1 = "Remote $($g.name) jobs open to South Africans"
+        $sub = "$n live $($g.name) roles from $($cos.Count) companies that accept applicants in South Africa: $((($cos | Select-Object -First 6) -join ', ')). Newest: $($newest.title) at $($newest.company), posted $(Ago $newest.posted)."
+    } else {
+        $types = @($g.list.category | Sort-Object -Unique) -join ', '
+        $h1 = "$($g.name) remote jobs open to South Africans"
+        $sub = "$($g.name) has $n live roles that accept applicants in South Africa ($types). Newest: $($newest.title), posted $(Ago $newest.posted). Every link goes to $($g.name)'s own careers page."
+    }
+    $hubs += @{ slug = $hs; h1 = $h1; n = $n; kind = $g.kind; name = $g.name }
+    $g.h1 = $h1; $g.sub = $sub; $g.slug = $hs
+}
+foreach ($g in $groups) {
+    $others = ($hubs | Where-Object { $_.slug -ne $g.slug } | ForEach-Object { "<a href=""$base/remote-jobs/$($_.slug)/"">$(E $_.name) ($($_.n))</a>" }) -join ' &middot; '
+    $body = @"
+<p><a href="$base/">&larr; All jobs</a></p>
+<h1>$(E $g.h1)</h1><p class="sub">$(E $g.sub) Checked every hour; closed roles drop off.</p>
+<p><a class="btn" href="$base/remote-ready-score/?utm_source=site&utm_medium=hub&utm_campaign=$($g.slug)">Free 2-minute Remote-Ready Score</a></p>
+<ul class="jobs">$(HubRows ($g.list | Sort-Object posted -Descending))</ul>
+<p class="sub"><b>More remote jobs open to South Africans:</b> $others</p>$(Cta)
+"@
+    $d = Join-Path $hubDir $g.slug
+    New-Item -ItemType Directory -Force $d | Out-Null
+    Save (Join-Path $d 'index.html') (Page "$($g.h1) ($($g.list.Count) live) | $($cfg.name)" $g.sub "$base/remote-jobs/$($g.slug)/" $body)
+}
+if ($hubs.Count) {
+    $li = ($hubs | Sort-Object { $_.kind }, { -$_.n } | ForEach-Object { "<li><a href=""$base/remote-jobs/$($_.slug)/""><span class=""t"">$(E $_.h1)</span><span class=""c"">$($_.n) live roles</span></a></li>" }) -join "`n"
+    $body = "<p><a href=""$base/"">&larr; All jobs</a></p><h1>Remote jobs open to South Africans, by type and company</h1><p class=""sub"">$($items.Count) live roles from $(($items.company | Sort-Object -Unique).Count) companies, grouped so you can go straight to your field. Refreshed every hour.</p><ul class=""jobs"">$li</ul>$(Cta)"
+    Save (Join-Path $hubDir 'index.html') (Page "Remote jobs open to South Africans by type and company | $($cfg.name)" "Browse $($items.Count) live remote jobs open to South Africans by job type and by company." "$base/remote-jobs/" $body)
+}
+
 # --- sitemap, rss, robots ---
 $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
 # Every static page (course, guides, score...) except checkout steps, so Google and AI crawlers find them.
@@ -148,6 +191,7 @@ $static = if (Test-Path $pagesDir) { Get-ChildItem $pagesDir -Recurse -Filter in
 if (Test-Path (Join-Path $pagesDir 'guides')) { $static = @($static) + 'guides' }  # index generated below
 $sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url>" +
       (($static | Sort-Object | ForEach-Object { "<url><loc>$base/$_/</loc></url>" }) -join '') +
+      (($hubs | ForEach-Object { "<url><loc>$base/remote-jobs/$($_.slug)/</loc><lastmod>$now</lastmod></url>" }) -join '') + $(if ($hubs.Count) { "<url><loc>$base/remote-jobs/</loc><lastmod>$now</lastmod></url>" } else { '' }) +
       (($items | ForEach-Object { "<url><loc>$base/jobs/$($_.slug).html</loc></url>" }) -join '') + '</urlset>'
 Save (Join-Path $out 'sitemap.xml') $sm
 $rss = "<?xml version=""1.0"" encoding=""UTF-8""?><rss version=""2.0""><channel><title>$(E $cfg.name)</title><link>$base/</link><description>$(E $cfg.tagline)</description>" +
