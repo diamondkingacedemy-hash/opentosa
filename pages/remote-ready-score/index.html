@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Remote-Ready Score: free 2-minute check for South Africans</title>
-<meta name="description" content="10 quick questions. Find out how ready you are to land a remote job paid in dollars from South Africa, and get your 3 next steps.">
+<meta name="description" content="10 quick questions. Find out how ready you are to land a remote job paid in dollars from South Africa, and unlock your 3-step fix plan.">
 <meta name="theme-color" content="#14213d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../assets/route.css">
@@ -119,12 +119,17 @@
   .check input:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; box-shadow: none; }
   .note { font-size: .88rem; color: var(--ink-2); margin: var(--s3) 0 0; }
   #optin-msg { font-weight: 600; color: var(--ink); }
+  .plan-locked .steps { filter: blur(6px); user-select: none; pointer-events: none; }
+  .lock-note { margin: 0 0 var(--s4); padding: var(--s3) var(--s4); border: 2px dashed var(--ink); border-radius: var(--r); font-weight: 700; }
+  .plan-open .lock-note { display: none; }
+  .wa-box { margin: 0 0 var(--s6); padding: var(--s4) var(--s5); border: 2px solid var(--ink); border-radius: var(--r); }
+  .wa-box p { margin: 0 0 var(--s3); }
   .foot p { margin: 0; max-width: 60ch; }
   .foot nav { display: flex; gap: var(--s4); flex-wrap: wrap; }
 </style>
 <link rel="icon" href="https://jobs.quantumautomationlab.co.za/assets/brand/remote-ready/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://jobs.quantumautomationlab.co.za/assets/brand/remote-ready/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="https://jobs.quantumautomationlab.co.za/assets/brand/remote-ready/apple-touch-icon-180.png"><meta property="og:image" content="https://jobs.quantumautomationlab.co.za/assets/brand/remote-ready/score-photo-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website">
 <meta property="og:title" content="Could you get hired remotely and paid in dollars? Take the free 2-minute score">
-<meta property="og:description" content="10 honest questions for South Africans. See your Remote-Ready Score out of 100, your weakest areas and the 3 next steps that matter most. No sign-up needed.">
+<meta property="og:description" content="10 honest questions for South Africans. See your Remote-Ready Score out of 100 and your weakest areas free, then unlock your personal 3-step fix plan.">
 <meta property="og:url" content="https://jobs.quantumautomationlab.co.za/remote-ready-score/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jobs.quantumautomationlab.co.za/assets/brand/remote-ready/score-photo-og.png">
 </head>
 <body>
@@ -151,7 +156,7 @@
     </svg>
     <div class="narrow inner">
       <h1 class="arrive">How ready are you for a remote job paid in dollars?</h1>
-      <p class="lede arrive d2">10 quick questions, about 2 minutes. You get a score out of 100, your weakest areas, and the 3 next steps that matter most for you. Nothing is sent anywhere unless you choose to.</p>
+      <p class="lede arrive d2">10 quick questions, about 2 minutes. See your score out of 100 and your weakest area free, no sign-up. Then unlock your personal 3-step fix plan with your email if you want it.</p>
     </div>
   </div>
 
@@ -181,7 +186,7 @@
           <form class="unlock" id="optin" action="#" method="post" novalidate>
             <p class="unlock-kicker">Your weakest area: <b id="u-weak">&nbsp;</b></p>
             <h3 class="unlock-hook" id="u-hook">This is the gap holding your score back.</h3>
-            <p class="unlock-sub">Get the free 2-minute video: how to get remote-ready for overseas companies that hire South Africans, what to fix first, and what the course covers. We email it to you now.</p>
+            <p class="unlock-sub">Your personal 3-step fix plan is ready below. Enter your email to unlock it now, and we also send you the free 2-minute video on what to fix first.</p>
             <div class="unlock-row">
               <label for="email" class="sr-only">Email address</label>
               <input type="email" id="email" name="email" autocomplete="email" placeholder="Your email address" required>
@@ -190,11 +195,11 @@
             <input type="hidden" name="score" id="f-score">
             <input type="hidden" name="weakest" id="f-weak">
             <div class="field unlock-checks">
-              <label class="check"><input type="checkbox" name="consent_course" value="yes"> Email me the video and tips about the Remote-Ready SA course.</label>
+              <label class="check"><input type="checkbox" name="consent_course" value="yes"> Email me my plan, the video and tips about the Remote-Ready SA course.</label>
               <label class="check"><input type="checkbox" name="consent_jobs" value="yes"> Also send me the weekly list of SA-eligible remote jobs.</label>
-              <p class="error" id="consent-err" hidden>Tick the first box so we can email you the video.</p>
+              <p class="error" id="consent-err" hidden>Tick the first box so we can unlock your plan and email you the video.</p>
             </div>
-            <button class="btn unlock-go" type="submit">Send me the video</button>
+            <button class="btn unlock-go" type="submit">Unlock my 3-step plan</button>
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
             <p class="note">POPIA: we email you only what you ticked. Unsubscribe anytime, and we never sell your details. <a href="../legal/privacy/">Privacy notice</a>.</p>
             <p class="unlock-msg" id="optin-msg" role="status" hidden></p>
@@ -203,8 +208,16 @@
           <h3>By area</h3>
           <div class="bars" id="bars"></div>
 
-          <h3>Your 3 next steps</h3>
-          <ol class="steps" id="steps"></ol>
+          <div class="plan-locked" id="plan">
+            <h3>Your 3 next steps</h3>
+            <p class="lock-note">Locked. Enter your email above to see your plan.</p>
+            <ol class="steps" id="steps"></ol>
+          </div>
+
+          <div class="wa-box">
+            <p><b>New SA-eligible remote jobs every day, free on WhatsApp.</b> Follow the OpenToSA channel. No sign-up, nobody sees your number.</p>
+            <a class="btn" id="wa-cta" href="https://whatsapp.com/channel/0029Vb9MG3H5kg7DclH9EH2Z" target="_blank" rel="noopener">Follow on WhatsApp</a>
+          </div>
 
           <div class="invite">
             <h2>Want the full playbook?</h2>
@@ -297,6 +310,7 @@
   back.addEventListener('click', function () { if (i > 0) { i--; show(); } });
   next.addEventListener('click', function () {
     if (answers[i] === null) { err.hidden = false; return; }
+    if (i === 0 && window.otsTrack) otsTrack('score_start');
     if (i < Q.length - 1) { i++; show(); var f = document.querySelector('#q' + i + ' input'); if (f) f.focus(); }
     else finish();
   });
@@ -307,6 +321,7 @@
     document.getElementById('intro').hidden = true;
     document.getElementById('stub').hidden = true;
     var res = document.getElementById('result'); res.classList.add('on');
+    if (window.otsTrack) otsTrack('score_done', { score: total });
     document.getElementById('score').textContent = total;
     document.getElementById('band').textContent =
       total >= 80 ? 'Strong foundation. Your next gains come from volume, referrals and negotiation.' :
@@ -358,13 +373,16 @@
         data: { score: f.score.value, weakest: f.weakest.value, jobs: f.consent_jobs.checked, course: f.consent_course.checked }, page: location.pathname })
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
-      msg.hidden = false; msg.textContent = "Done. Check your email now: your video arrives within 2 minutes. Not there? Look in Promotions or Spam.";
+      msg.hidden = false; msg.textContent = "Unlocked. Your plan is below, and your video arrives by email within 2 minutes (check Promotions or Spam).";
+      var plan = document.getElementById('plan'); plan.classList.remove('plan-locked'); plan.classList.add('plan-open');
+      setTimeout(function () { plan.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
       if (window.otsTrack) otsTrack('optin', { course: wantsCourse }); f.reset(); btn.textContent = 'Sent';
     }).catch(function () {
       msg.hidden = false; msg.textContent = 'That did not save. Check your connection and try again.';
       btn.disabled = false; btn.textContent = 'Send me the video';
     });
   });
+  document.getElementById('wa-cta').addEventListener('click', function () { if (window.otsTrack) otsTrack('whatsapp_click', { from: 'scorecard' }); });
   show();
 })();
 </script>
