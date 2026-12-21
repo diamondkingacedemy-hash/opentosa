@@ -161,10 +161,11 @@ details > div { padding-top: var(--s3); color: var(--ink-2); max-width: 66ch; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: var(--s5) var(--s7); justify-content: space-between; }
 
 /* One authored moment: the train arrives (hero headline + ticket slide in once) */
-@keyframes arrive { from { transform: translateX(-28px); opacity: .001; filter: blur(4px); } to { transform: none; opacity: 1; filter: none; } }
+@keyframes arrive { from { transform: translateX(-28px); } to { transform: none; } }
 .arrive { animation: arrive .9s var(--ease) both; }
 .arrive.d2 { animation-delay: .12s; }
 .arrive.d3 { animation-delay: .24s; }
+.seller { font-size: .9rem; margin-top: .75rem; opacity: .85; }
 /* Mobile tap targets: links at least 44px tall on phones */
 @media (max-width: 720px) {
   .foot a { display: inline-block; min-height: 44px; padding: 12px 4px; line-height: 20px; }
