@@ -69,7 +69,7 @@
 <script>
   const s = new URLSearchParams(location.search).get('s') || 'square';
   document.body.className = s;
-  const rows = [['Target role', 10], ['International CV', 5, 1], ['Salary in USD', 0, 1], ['Getting paid and tax', 5, 1], ['Load-shedding backup', 10]]
+  const rows = [['Target role', 10], ['International CV', 5, 1], ['Salary in USD', 0, 1], ['Getting paid and tax', 5, 1], ['Power backup', 10]]
     .map(([n, v, w]) => `<div class="row${w ? ' weak' : ''}"><span>${n}</span><i style="--w:${v * 10}%"></i><span>${v}</span></div>`).join('');
   const card = `<div class="card"><div class="card-top"><div class="dial"><b>62<small>/100</small></b></div><div><h3>Your Remote-Ready Score</h3><span class="stamp">Good start: 3 gaps to fix</span></div></div><div class="rows">${rows}</div></div>`;
   const head = `<p class="kicker">Free · 2 minutes · South Africa</p><h1>Could you get hired remotely and paid in <em>dollars</em>?</h1><p class="sub">Answer 10 honest questions. See your score, your weakest areas and the 3 steps that matter most for you.</p>`;

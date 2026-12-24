@@ -187,7 +187,7 @@ if ($hubs.Count) {
 $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
 # Every static page (course, guides, score...) except checkout steps, so Google and AI crawlers find them.
 $static = if (Test-Path $pagesDir) { Get-ChildItem $pagesDir -Recurse -Filter index.html | ForEach-Object {
-  ($_.DirectoryName.Substring($pagesDir.Length) -replace '\\', '/').Trim('/') } | Where-Object { $_ -and $_ -notmatch '(^|/)(order|offer|start)$' } } else { @() }
+  ($_.DirectoryName.Substring($pagesDir.Length) -replace '\\', '/').Trim('/') } | Where-Object { $_ -and $_ -notmatch '(^|/)(order|offer|start)$' -and -not (Select-String -Quiet -SimpleMatch 'http-equiv="refresh"' (Join-Path $pagesDir "$_\index.html")) } } else { @() }
 if (Test-Path (Join-Path $pagesDir 'guides')) { $static = @($static) + 'guides' }  # index generated below
 $sm = "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9""><url><loc>$base/</loc><lastmod>$now</lastmod></url>" +
       (($static | Sort-Object | ForEach-Object { "<url><loc>$base/$_/</loc></url>" }) -join '') +
@@ -201,7 +201,7 @@ $rss = "<?xml version=""1.0"" encoding=""UTF-8""?><rss version=""2.0""><channel>
 Save (Join-Path $out 'feed.xml') $rss
 # --- guides: index page + RSS feed (Writer's articles land in pages\guides\<slug>\) ---
 $gdir = Join-Path $pagesDir 'guides'
-$guides = if (Test-Path $gdir) { Get-ChildItem $gdir -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'index.html') } | ForEach-Object {
+$guides = if (Test-Path $gdir) { Get-ChildItem $gdir -Directory | Where-Object { (Test-Path (Join-Path $_.FullName 'index.html')) -and -not (Select-String -Quiet -SimpleMatch 'http-equiv="refresh"' (Join-Path $_.FullName 'index.html')) } | ForEach-Object {
   $h = [IO.File]::ReadAllText((Join-Path $_.FullName 'index.html'))
   $d = [regex]::Match($h, '"datePublished":"(\d{4}-\d{2}-\d{2})"').Groups[1].Value; if (-not $d) { $d = $_.LastWriteTime.ToString('yyyy-MM-dd') }
   [pscustomobject]@{ slug = $_.Name; date = $d
