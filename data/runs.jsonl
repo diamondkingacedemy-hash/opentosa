@@ -1168,3 +1168,27 @@
 {"step":"Build site","start":"2026-12-25T07:52:47.7677324+00:00","secs":2,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
 {"step":"Fetch jobs","start":"2026-12-25T08:51:27.3044799+00:00","secs":56,"ok":true,"msg":"2026-12-25 08:52:23Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
 {"step":"Build site","start":"2026-12-25T08:52:23.2574621+00:00","secs":1,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T09:01:11.8771039+00:00","secs":86,"ok":true,"msg":"2026-12-25 09:02:37Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T09:02:37.6545632+00:00","secs":2,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T09:51:43.4479070+00:00","secs":76,"ok":true,"msg":"2026-12-25 09:52:58Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T09:52:58.9945170+00:00","secs":2,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T10:10:50.6203379+00:00","secs":58,"ok":true,"msg":"2026-12-25 10:11:48Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T10:11:48.2709273+00:00","secs":2,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T10:51:29.3789550+00:00","secs":45,"ok":true,"msg":"2026-12-25 10:52:14Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T10:52:14.5924736+00:00","secs":2,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T11:51:33.6414941+00:00","secs":41,"ok":true,"msg":"2026-12-25 11:52:14Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T11:52:14.2025994+00:00","secs":1,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T12:51:28.0566587+00:00","secs":85,"ok":true,"msg":"2026-12-25 12:52:53Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T12:52:53.5377392+00:00","secs":2,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T13:51:28.4627561+00:00","secs":67,"ok":true,"msg":"2026-12-25 13:52:35Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T13:52:35.6038327+00:00","secs":2,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T14:51:24.1861332+00:00","secs":76,"ok":true,"msg":"2026-12-25 14:52:39Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T14:52:39.7972061+00:00","secs":1,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T15:51:24.0529677+00:00","secs":49,"ok":true,"msg":"2026-12-25 15:52:13Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T15:52:13.5703617+00:00","secs":1,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T16:51:26.0155966+00:00","secs":38,"ok":true,"msg":"2026-12-25 16:52:04Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T16:52:04.1725987+00:00","secs":1,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T17:36:53.8047841+00:00","secs":48,"ok":true,"msg":"2026-12-25 17:37:42Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T17:37:42.1731168+00:00","secs":2,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-25T17:51:23.6721642+00:00","secs":69,"ok":true,"msg":"2026-12-25 17:52:32Z fetch done: 118 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-25T17:52:32.6026510+00:00","secs":1,"ok":true,"msg":"built 118 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
