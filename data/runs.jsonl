@@ -1366,3 +1366,5 @@
 {"step":"Build site","start":"2026-12-28T14:52:29.1844032+00:00","secs":1,"ok":true,"msg":"built 117 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
 {"step":"Fetch jobs","start":"2026-12-28T15:51:27.4945874+00:00","secs":61,"ok":true,"msg":"2026-12-28 15:52:28Z fetch done: 117 live jobs, 0 new, 2 sources failed"}
 {"step":"Build site","start":"2026-12-28T15:52:28.8652852+00:00","secs":1,"ok":true,"msg":"built 117 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
+{"step":"Fetch jobs","start":"2026-12-28T16:15:07.7986941+00:00","secs":81,"ok":true,"msg":"2026-12-28 16:16:28Z fetch done: 117 live jobs, 0 new, 2 sources failed"}
+{"step":"Build site","start":"2026-12-28T16:16:28.3523691+00:00","secs":2,"ok":true,"msg":"built 117 job pages -\u003e D:\\a\\opentosa\\opentosa\\site"}
